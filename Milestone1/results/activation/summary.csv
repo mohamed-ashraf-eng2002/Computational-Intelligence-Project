@@ -1,0 +1,5 @@
+run,study,optimizer,lr,batch_size,momentum,beta1,beta2,rho,act,seed,epochs_run,diverged,final_train_loss,final_val_loss,final_val_acc,best_val_loss,best_epoch,epoch_to_85,stability_std_last5,mean_epoch_time_s,peak_gpu_mem_mb,extra_floats_per_weight,test_loss,test_acc,run_file
+sgd_lr0.3_bs128_m0.9_b10.9_b20.999_rho0.9_tanh_seed42,activation,sgd,0.3,128,0.9,0.9,0.999,0.9,tanh,42,15,0,0.2426,0.30449,0.88867,0.28025,14,5,0.01771,1.3686,596.4,0,,,sgd_lr0.3_bs128_m0.9_b10.9_b20.999_rho0.9_tanh_seed42.csv
+adam_lr0.001_bs128_m0.9_b10.9_b20.999_rho0.9_tanh_seed42,activation,adam,0.001,128,0.9,0.9,0.999,0.9,tanh,42,15,0,0.20245,0.27454,0.898,0.26473,12,2,0.00903,1.3931,597.5,2,,,adam_lr0.001_bs128_m0.9_b10.9_b20.999_rho0.9_tanh_seed42.csv
+sgd_lr0.3_bs128_m0.9_b10.9_b20.999_rho0.9_elu_seed42,activation,sgd,0.3,128,0.9,0.9,0.999,0.9,elu,42,1,1,,,,,,,,1.2886,281.4,0,,,sgd_lr0.3_bs128_m0.9_b10.9_b20.999_rho0.9_elu_seed42.csv
+adam_lr0.001_bs128_m0.9_b10.9_b20.999_rho0.9_elu_seed42,activation,adam,0.001,128,0.9,0.9,0.999,0.9,elu,42,15,0,0.1258,0.25475,0.91267,0.24089,14,2,0.00991,1.4065,597.5,2,,,adam_lr0.001_bs128_m0.9_b10.9_b20.999_rho0.9_elu_seed42.csv

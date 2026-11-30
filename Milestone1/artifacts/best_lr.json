@@ -1,0 +1,8 @@
+{
+  "sgd": 0.3,
+  "momentum": 0.1,
+  "nesterov": 0.1,
+  "adagrad": 0.03,
+  "rmsprop": 0.003,
+  "adam": 0.001
+}

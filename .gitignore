@@ -1,0 +1,6 @@
+**/data/
+**/.venv/
+**/venv/
+**/*_smoke/
+**/__pycache__/
+*.pyc
