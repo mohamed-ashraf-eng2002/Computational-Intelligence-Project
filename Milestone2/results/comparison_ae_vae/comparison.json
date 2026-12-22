@@ -1,0 +1,20 @@
+{
+  "AE": {
+    "best_epoch": 78,
+    "selected_by": "validation BCE",
+    "val_reconstruction_bce": 211.1619,
+    "val_mse_per_pixel": 0.009529
+  },
+  "VAE": {
+    "best_epoch": 78,
+    "selected_by": "validation total (BCE + KL)",
+    "val_reconstruction_bce_mean_z": 215.4533,
+    "val_mse_per_pixel_mean_z": 0.011243,
+    "val_reconstruction_bce_sampled_z": 221.2233,
+    "val_kl": 16.9514,
+    "val_total": 238.1746,
+    "val_active_dims": 16
+  },
+  "note": "Compare AE and VAE only on reconstruction BCE and MSE (VAE decoded from z = mu). The VAE total includes KL and is not comparable with the AE's BCE.",
+  "test_set_used": false
+}

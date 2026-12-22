@@ -1,0 +1,46 @@
+{
+  "split reused": {
+    "pass": true,
+    "detail": "Milestone1/artifacts/split_seed42.pt sha256 11926da05eb1f97f..., train 48000, val 12000, test 10000, disjoint True, covers 0-59999 True, val per class [1159, 1164, 1253, 1172, 1240, 1261, 1195, 1212, 1151, 1193]"
+  },
+  "pixel range": {
+    "pass": true,
+    "detail": "min 0.0, max 1.0"
+  },
+  "shapes": {
+    "pass": true,
+    "detail": "input (64, 1, 28, 28) -> latent (64, 16) -> output (64, 1, 28, 28)"
+  },
+  "output range": {
+    "pass": true,
+    "detail": "untrained output min 0.5368, max 0.6399 (sigmoid)"
+  },
+  "determinism": {
+    "pass": true,
+    "detail": "max weight difference between two seed-42 runs after 50 steps: 0.00e+00 (losses 344.1989 / 344.1989)"
+  },
+  "finite losses": {
+    "pass": true,
+    "detail": "123 logged loss values, all finite"
+  },
+  "validation improved": {
+    "pass": true,
+    "detail": "val BCE 604.30 before training -> best 212.82 (64.8 % lower); val BCE fell in 29 of 30 epochs"
+  },
+  "best checkpoint": {
+    "pass": true,
+    "detail": "best.pt epoch 30 val BCE 212.8198 = history minimum (epoch 30)"
+  },
+  "checkpoint reloads": {
+    "pass": true,
+    "detail": "reloaded best.pt gives val BCE 212.8198"
+  },
+  "figures": {
+    "pass": true,
+    "detail": "found ['loss_curve.png', 'reconstructions.png']"
+  },
+  "test set not used": {
+    "pass": true,
+    "detail": "summary.json: test_set_used = false; the training script never evaluates data['test']"
+  }
+}

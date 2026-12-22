@@ -1,0 +1,82 @@
+epoch  0 (before training): train BCE 505.34 | val BCE 505.47 | val MSE 0.14635
+epoch  1: train BCE 279.85 | val BCE 279.89 | val MSE 0.03919 | 0.54s  <- best
+epoch  2: train BCE 273.67 | val BCE 273.88 | val MSE 0.03680 | 0.43s  <- best
+epoch  3: train BCE 271.07 | val BCE 271.24 | val MSE 0.03546 | 0.44s  <- best
+epoch  4: train BCE 268.61 | val BCE 268.94 | val MSE 0.03474 | 0.45s  <- best
+epoch  5: train BCE 266.36 | val BCE 266.72 | val MSE 0.03366 | 0.44s  <- best
+epoch  6: train BCE 264.96 | val BCE 265.33 | val MSE 0.03310 | 0.48s  <- best
+epoch  7: train BCE 264.27 | val BCE 264.68 | val MSE 0.03288 | 0.65s  <- best
+epoch  8: train BCE 263.70 | val BCE 264.13 | val MSE 0.03262 | 0.43s  <- best
+epoch  9: train BCE 262.46 | val BCE 263.04 | val MSE 0.03216 | 0.62s  <- best
+epoch 10: train BCE 262.37 | val BCE 263.00 | val MSE 0.03226 | 0.52s  <- best
+epoch 11: train BCE 261.33 | val BCE 262.11 | val MSE 0.03182 | 0.41s  <- best
+epoch 12: train BCE 261.22 | val BCE 262.09 | val MSE 0.03187 | 0.45s  <- best
+epoch 13: train BCE 260.85 | val BCE 261.72 | val MSE 0.03167 | 0.70s  <- best
+epoch 14: train BCE 261.40 | val BCE 262.20 | val MSE 0.03190 | 0.49s
+epoch 15: train BCE 260.16 | val BCE 261.20 | val MSE 0.03151 | 0.54s  <- best
+epoch 16: train BCE 259.83 | val BCE 260.82 | val MSE 0.03131 | 0.64s  <- best
+epoch 17: train BCE 260.89 | val BCE 262.02 | val MSE 0.03180 | 0.70s
+epoch 18: train BCE 259.62 | val BCE 260.74 | val MSE 0.03121 | 0.56s  <- best
+epoch 19: train BCE 259.44 | val BCE 260.85 | val MSE 0.03134 | 0.44s
+epoch 20: train BCE 258.83 | val BCE 260.21 | val MSE 0.03104 | 0.46s  <- best
+epoch 21: train BCE 258.63 | val BCE 260.12 | val MSE 0.03102 | 0.46s  <- best
+epoch 22: train BCE 258.32 | val BCE 259.92 | val MSE 0.03095 | 0.45s  <- best
+epoch 23: train BCE 257.89 | val BCE 259.58 | val MSE 0.03075 | 0.43s  <- best
+epoch 24: train BCE 258.50 | val BCE 260.07 | val MSE 0.03110 | 0.44s
+epoch 25: train BCE 257.49 | val BCE 259.26 | val MSE 0.03071 | 0.65s  <- best
+epoch 26: train BCE 258.26 | val BCE 260.06 | val MSE 0.03105 | 0.50s
+epoch 27: train BCE 257.39 | val BCE 259.22 | val MSE 0.03069 | 0.44s  <- best
+epoch 28: train BCE 257.21 | val BCE 259.14 | val MSE 0.03063 | 0.59s  <- best
+epoch 29: train BCE 257.18 | val BCE 259.09 | val MSE 0.03061 | 0.75s  <- best
+epoch 30: train BCE 257.53 | val BCE 259.51 | val MSE 0.03078 | 0.51s
+epoch 31: train BCE 256.74 | val BCE 258.85 | val MSE 0.03049 | 0.42s  <- best
+epoch 32: train BCE 256.68 | val BCE 258.71 | val MSE 0.03047 | 0.52s  <- best
+epoch 33: train BCE 256.87 | val BCE 259.03 | val MSE 0.03062 | 0.48s
+epoch 34: train BCE 256.41 | val BCE 258.71 | val MSE 0.03044 | 0.64s  <- best
+epoch 35: train BCE 256.67 | val BCE 258.83 | val MSE 0.03054 | 0.44s
+epoch 36: train BCE 256.23 | val BCE 258.58 | val MSE 0.03038 | 0.43s  <- best
+epoch 37: train BCE 255.85 | val BCE 258.27 | val MSE 0.03024 | 0.42s  <- best
+epoch 38: train BCE 256.08 | val BCE 258.49 | val MSE 0.03036 | 0.44s
+epoch 39: train BCE 256.23 | val BCE 258.75 | val MSE 0.03047 | 0.44s
+epoch 40: train BCE 256.02 | val BCE 258.51 | val MSE 0.03038 | 0.48s
+epoch 41: train BCE 255.92 | val BCE 258.56 | val MSE 0.03039 | 0.45s
+epoch 42: train BCE 255.73 | val BCE 258.43 | val MSE 0.03033 | 0.42s
+epoch 43: train BCE 255.61 | val BCE 258.30 | val MSE 0.03030 | 0.43s
+epoch 44: train BCE 255.98 | val BCE 258.76 | val MSE 0.03046 | 0.45s
+epoch 45: train BCE 255.70 | val BCE 258.35 | val MSE 0.03035 | 0.47s
+epoch 46: train BCE 255.25 | val BCE 258.01 | val MSE 0.03015 | 0.45s  <- best
+epoch 47: train BCE 255.78 | val BCE 258.58 | val MSE 0.03045 | 0.47s
+epoch 48: train BCE 255.29 | val BCE 258.06 | val MSE 0.03021 | 0.43s
+epoch 49: train BCE 255.57 | val BCE 258.49 | val MSE 0.03037 | 0.44s
+epoch 50: train BCE 255.15 | val BCE 257.97 | val MSE 0.03013 | 0.45s  <- best
+epoch 51: train BCE 254.88 | val BCE 257.90 | val MSE 0.03011 | 0.53s  <- best
+epoch 52: train BCE 254.83 | val BCE 257.95 | val MSE 0.03013 | 0.61s
+epoch 53: train BCE 254.90 | val BCE 258.04 | val MSE 0.03013 | 0.55s
+epoch 54: train BCE 254.50 | val BCE 257.61 | val MSE 0.02998 | 0.65s  <- best
+epoch 55: train BCE 254.78 | val BCE 258.04 | val MSE 0.03021 | 0.58s
+epoch 56: train BCE 255.04 | val BCE 258.11 | val MSE 0.03019 | 0.60s
+epoch 57: train BCE 254.58 | val BCE 257.73 | val MSE 0.03004 | 0.64s
+epoch 58: train BCE 254.35 | val BCE 257.59 | val MSE 0.02998 | 0.60s  <- best
+epoch 59: train BCE 254.47 | val BCE 257.76 | val MSE 0.03005 | 0.52s
+epoch 60: train BCE 254.62 | val BCE 257.99 | val MSE 0.03014 | 0.49s
+epoch 61: train BCE 254.17 | val BCE 257.62 | val MSE 0.02998 | 0.53s
+epoch 62: train BCE 254.39 | val BCE 257.84 | val MSE 0.03006 | 0.62s
+epoch 63: train BCE 254.25 | val BCE 257.67 | val MSE 0.02997 | 0.55s
+epoch 64: train BCE 254.22 | val BCE 257.71 | val MSE 0.02995 | 0.49s
+epoch 65: train BCE 254.49 | val BCE 258.16 | val MSE 0.03015 | 0.52s
+epoch 66: train BCE 254.09 | val BCE 257.56 | val MSE 0.02999 | 0.44s  <- best
+epoch 67: train BCE 254.02 | val BCE 257.58 | val MSE 0.02997 | 0.42s
+epoch 68: train BCE 254.04 | val BCE 257.66 | val MSE 0.03000 | 0.43s
+epoch 69: train BCE 254.00 | val BCE 257.61 | val MSE 0.03001 | 0.47s
+epoch 70: train BCE 253.93 | val BCE 257.54 | val MSE 0.02993 | 0.49s  <- best
+epoch 71: train BCE 253.97 | val BCE 257.55 | val MSE 0.02996 | 0.53s
+epoch 72: train BCE 254.62 | val BCE 258.40 | val MSE 0.03030 | 0.46s
+epoch 73: train BCE 254.41 | val BCE 258.28 | val MSE 0.03022 | 0.44s
+epoch 74: train BCE 253.75 | val BCE 257.50 | val MSE 0.02993 | 0.46s  <- best
+epoch 75: train BCE 253.70 | val BCE 257.61 | val MSE 0.02995 | 0.45s
+epoch 76: train BCE 253.90 | val BCE 257.88 | val MSE 0.03008 | 0.45s
+epoch 77: train BCE 253.90 | val BCE 257.72 | val MSE 0.03000 | 0.45s
+epoch 78: train BCE 253.52 | val BCE 257.38 | val MSE 0.02984 | 0.53s  <- best
+epoch 79: train BCE 253.76 | val BCE 257.86 | val MSE 0.03005 | 0.57s
+epoch 80: train BCE 253.85 | val BCE 257.83 | val MSE 0.03004 | 0.49s
+best epoch 78: val BCE 257.3834 (initial 505.4661) -> /home/mohamed-2002/Computational-Intelligence-Project/Milestone2/results/ae_latent2_seed42_es80

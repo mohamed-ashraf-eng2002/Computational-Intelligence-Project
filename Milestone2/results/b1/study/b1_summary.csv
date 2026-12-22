@@ -1,0 +1,7 @@
+study,model,arch,loss,parameters,best_epoch,epochs_trained,seeds_reaching_cap,time_per_epoch_s,val_bce,val_mse,val_mae
+Architecture comparison,conv (BCE),conv,bce,141073,79.3 ± 1.2,80.0 ± 0.0,3,0.563 ± 0.069,211.05 ± 0.10,0.00948 ± 0.00005,0.04693 ± 0.00020
+Architecture comparison,fully connected (BCE),mlp,bce,472608,78.3 ± 2.1,80.0 ± 0.0,3,0.458 ± 0.036,213.07 ± 0.28,0.01017 ± 0.00011,0.05018 ± 0.00042
+Architecture comparison,deeper conv (BCE),deepconv,bce,233425,78.3 ± 1.5,80.0 ± 0.0,3,0.993 ± 0.017,208.53 ± 0.09,0.00854 ± 0.00004,0.04360 ± 0.00024
+Reconstruction-loss comparison,conv (BCE),conv,bce,141073,79.3 ± 1.2,80.0 ± 0.0,3,0.563 ± 0.069,211.05 ± 0.10,0.00948 ± 0.00005,0.04693 ± 0.00020
+Reconstruction-loss comparison,conv (MSE),conv,mse,141073,79.3 ± 1.2,80.0 ± 0.0,3,0.505 ± 0.026,213.52 ± 0.20,0.00935 ± 0.00005,0.04664 ± 0.00021
+Reconstruction-loss comparison,conv (L1),conv,l1,141073,80.0 ± 0.0,80.0 ± 0.0,3,0.510 ± 0.006,225.38 ± 0.96,0.01010 ± 0.00005,0.04445 ± 0.00024

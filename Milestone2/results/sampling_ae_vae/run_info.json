@@ -1,0 +1,11 @@
+{
+  "written_at": "2026-12-22T02:06:07",
+  "file_sha256": {
+    "ae_samples.png": "9e5d6434f372918f4d9d168a7e27dfa41b344649494bedc0ae2ab38cf796c949",
+    "codes.pt": "60765d40cd57d17a5599391edd52614e9c46426aea3a670dfb9f8cd5d6b9d7da",
+    "fit.pt": "ee67b8586c3598e79a9359b725687a371eae37178c0e1f42cff86c1680e56934",
+    "samples.pt": "f5b6bc2c1fedbc9fece90675d92b344c8fa459e0a5c147a51c5581eebd975162",
+    "sampling_record.json": "60ee343cadf9a3ed9ad0915e812838c71904efae19e9dc203f678fcfb04e9b9a",
+    "vae_samples.png": "e355ffb2eba89ae3f1c787ab2c2449a3d942cc629a5f94d63aac855ff72ebffa"
+  }
+}

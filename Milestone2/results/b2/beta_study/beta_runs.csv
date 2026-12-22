@@ -1,0 +1,10 @@
+beta,seed,directory,best_epoch,epochs_run,reached_epoch_cap,time_per_epoch_s,val_bce_sampled_z,val_bce_mean_z,val_mse_mean_z,val_kl,val_beta_kl,val_own_objective,active_dims,sample_spread_ratio,near_duplicate_pairs
+0.5,42,results/b2/vae_latent16_beta0.5_seed42_es80,79,80,True,0.676,215.9564,212.3561,0.00996,24.5005,12.2503,228.2067,16,0.87,0
+0.5,123,results/b2/vae_latent16_beta0.5_seed123_es80,80,80,True,0.659,216.2996,212.3984,0.009988,23.9302,11.9651,228.2647,16,0.83,0
+0.5,2026,results/b2/vae_latent16_beta0.5_seed2026_es80,80,80,True,0.639,216.0468,212.5186,0.010034,24.4212,12.2106,228.2574,16,0.839,0
+1.0,42,results/vae_latent16_seed42_es80,78,80,True,0.825,221.2233,215.4533,0.011243,16.9514,16.9514,238.1746,16,0.872,0
+1.0,123,results/vae_latent16_seed123_es80,79,80,True,0.696,220.5329,215.1605,0.011144,17.4229,17.4229,237.9559,16,0.835,0
+1.0,2026,results/vae_latent16_seed2026_es80,76,80,True,0.666,220.8677,215.2931,0.011184,17.1849,17.1849,238.0526,16,0.843,0
+2.0,42,results/b2/vae_latent16_beta2_seed42_es80,75,80,True,0.665,229.2546,221.6677,0.013916,11.0509,22.1019,251.3565,15,0.87,0
+2.0,123,results/b2/vae_latent16_beta2_seed123_es80,79,80,True,0.66,229.4373,221.5451,0.013882,11.0679,22.1359,251.5732,15,0.846,0
+2.0,2026,results/b2/vae_latent16_beta2_seed2026_es80,79,80,True,0.664,229.6882,221.7969,0.013985,10.6249,21.2498,250.938,14,0.852,0

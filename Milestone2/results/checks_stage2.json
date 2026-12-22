@@ -1,0 +1,70 @@
+{
+  "Milestone 1 split used": {
+    "pass": true,
+    "detail": "sha256 11926da05eb1f97f... in both runs' summaries; train/val/test 48000/12000/10000"
+  },
+  "test set not used": {
+    "pass": true,
+    "detail": "summaries say test_set_used = false; training/comparison code never reads data['test']"
+  },
+  "30-epoch baseline unchanged": {
+    "pass": true,
+    "detail": "{'best.pt': 'b4521639e5953c14', 'history.csv': '5248719659a5fa2a', 'summary.json': '90ee71efdef906bd'}"
+  },
+  "VAE shapes": {
+    "pass": true,
+    "detail": "input (64, 1, 28, 28) -> mu (64, 16), logvar (64, 16) -> z (64, 16) -> output (64, 1, 28, 28); prior samples (8, 1, 28, 28)"
+  },
+  "AE shapes": {
+    "pass": true,
+    "detail": "input (64, 1, 28, 28) -> z (64, 16) -> output (64, 1, 28, 28)"
+  },
+  "output ranges": {
+    "pass": true,
+    "detail": "VAE reconstruction [0.236, 0.673], samples [0.287, 0.619] (sigmoid)"
+  },
+  "gradients through both heads (total loss)": {
+    "pass": true,
+    "detail": "|grad| sum: fc_mu 5.222e+02, fc_logvar 6.384e+02"
+  },
+  "gradient through reparameterization": {
+    "pass": true,
+    "detail": "reconstruction term alone reaches fc_logvar: |grad| sum 6.454e+02"
+  },
+  "reparameterization samples": {
+    "pass": true,
+    "detail": "two draws for the same images differ"
+  },
+  "VAE determinism": {
+    "pass": true,
+    "detail": "max weight difference between two seed-42 runs after 30 steps: 0.00e+00"
+  },
+  "finite losses": {
+    "pass": true,
+    "detail": "1454 logged values (AE 80 epochs, VAE 80 epochs), all finite"
+  },
+  "early stopping bookkeeping (AE)": {
+    "pass": true,
+    "detail": "80 epochs run, longest run without improvement 2 epochs (< 10), stopped_early=False"
+  },
+  "early stopping bookkeeping (VAE)": {
+    "pass": true,
+    "detail": "80 epochs run, longest run without improvement 5 epochs (< 10), stopped_early=False"
+  },
+  "AE checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 78: reloaded val BCE 211.1619 = history 211.1619"
+  },
+  "VAE checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 78: reloaded val total 238.1746 (BCE 221.2233 + KL 16.9514), mean-z BCE 215.4533 = history"
+  },
+  "near-zero KL / inactive latent dimensions": {
+    "flag_for_review": false,
+    "detail": "best-checkpoint validation KL 16.95 nats/image; 16 of 16 dimensions with KL > 0.01 nats (per-dimension KL 0.23-2.53); flag if KL < 1.0 or < 4 active"
+  },
+  "repetitive generated samples": {
+    "flag_for_review": false,
+    "detail": "mean pairwise L2 distance between the 64 best-checkpoint samples 9.48 vs 64 random validation images 10.88 (ratio 0.87); near-duplicate pairs 0; flag if ratio < 0.5 or any near-duplicate"
+  }
+}

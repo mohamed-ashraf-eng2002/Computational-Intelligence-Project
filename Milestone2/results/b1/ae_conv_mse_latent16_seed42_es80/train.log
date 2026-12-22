@@ -1,0 +1,81 @@
+epoch  1: val mse 14.698 | val BCE 235.11 MSE 0.01875 MAE 0.07696 | 0.57s  <- best
+epoch  2: val mse 12.156 | val BCE 227.29 MSE 0.01550 MAE 0.06788 | 0.54s  <- best
+epoch  3: val mse 11.154 | val BCE 224.29 MSE 0.01423 MAE 0.06388 | 0.50s  <- best
+epoch  4: val mse 10.560 | val BCE 222.35 MSE 0.01347 MAE 0.06130 | 0.46s  <- best
+epoch  5: val mse 10.137 | val BCE 221.24 MSE 0.01293 MAE 0.05948 | 0.45s  <- best
+epoch  6: val mse 9.800 | val BCE 220.26 MSE 0.01250 MAE 0.05786 | 0.47s  <- best
+epoch  7: val mse 9.538 | val BCE 219.51 MSE 0.01217 MAE 0.05674 | 0.49s  <- best
+epoch  8: val mse 9.332 | val BCE 218.98 MSE 0.01190 MAE 0.05568 | 0.49s  <- best
+epoch  9: val mse 9.179 | val BCE 218.50 MSE 0.01171 MAE 0.05501 | 0.69s  <- best
+epoch 10: val mse 8.993 | val BCE 218.01 MSE 0.01147 MAE 0.05422 | 0.54s  <- best
+epoch 11: val mse 8.876 | val BCE 217.76 MSE 0.01132 MAE 0.05373 | 0.45s  <- best
+epoch 12: val mse 8.776 | val BCE 217.47 MSE 0.01119 MAE 0.05319 | 0.43s  <- best
+epoch 13: val mse 8.663 | val BCE 217.13 MSE 0.01105 MAE 0.05284 | 0.43s  <- best
+epoch 14: val mse 8.588 | val BCE 217.00 MSE 0.01095 MAE 0.05235 | 0.49s  <- best
+epoch 15: val mse 8.534 | val BCE 216.80 MSE 0.01089 MAE 0.05222 | 0.51s  <- best
+epoch 16: val mse 8.481 | val BCE 216.70 MSE 0.01082 MAE 0.05187 | 0.49s  <- best
+epoch 17: val mse 8.410 | val BCE 216.53 MSE 0.01073 MAE 0.05150 | 0.94s  <- best
+epoch 18: val mse 8.368 | val BCE 216.40 MSE 0.01067 MAE 0.05140 | 0.56s  <- best
+epoch 19: val mse 8.261 | val BCE 216.11 MSE 0.01054 MAE 0.05088 | 0.51s  <- best
+epoch 20: val mse 8.210 | val BCE 216.03 MSE 0.01047 MAE 0.05057 | 0.50s  <- best
+epoch 21: val mse 8.176 | val BCE 215.98 MSE 0.01043 MAE 0.05033 | 0.46s  <- best
+epoch 22: val mse 8.117 | val BCE 215.76 MSE 0.01035 MAE 0.05021 | 0.48s  <- best
+epoch 23: val mse 8.130 | val BCE 215.84 MSE 0.01037 MAE 0.05014 | 0.45s
+epoch 24: val mse 8.103 | val BCE 215.69 MSE 0.01034 MAE 0.05013 | 0.44s  <- best
+epoch 25: val mse 7.999 | val BCE 215.45 MSE 0.01020 MAE 0.04972 | 0.49s  <- best
+epoch 26: val mse 7.986 | val BCE 215.39 MSE 0.01019 MAE 0.04958 | 0.46s  <- best
+epoch 27: val mse 7.971 | val BCE 215.42 MSE 0.01017 MAE 0.04946 | 0.44s  <- best
+epoch 28: val mse 7.910 | val BCE 215.20 MSE 0.01009 MAE 0.04934 | 0.45s  <- best
+epoch 29: val mse 7.892 | val BCE 215.19 MSE 0.01007 MAE 0.04920 | 0.46s  <- best
+epoch 30: val mse 7.881 | val BCE 215.17 MSE 0.01005 MAE 0.04906 | 0.43s  <- best
+epoch 31: val mse 7.849 | val BCE 215.09 MSE 0.01001 MAE 0.04890 | 0.43s  <- best
+epoch 32: val mse 7.838 | val BCE 215.01 MSE 0.01000 MAE 0.04895 | 0.43s  <- best
+epoch 33: val mse 7.807 | val BCE 214.84 MSE 0.00996 MAE 0.04888 | 0.45s  <- best
+epoch 34: val mse 7.760 | val BCE 214.84 MSE 0.00990 MAE 0.04862 | 0.46s  <- best
+epoch 35: val mse 7.774 | val BCE 214.78 MSE 0.00992 MAE 0.04873 | 0.47s
+epoch 36: val mse 7.776 | val BCE 214.77 MSE 0.00992 MAE 0.04873 | 0.45s
+epoch 37: val mse 7.712 | val BCE 214.60 MSE 0.00984 MAE 0.04843 | 0.44s  <- best
+epoch 38: val mse 7.699 | val BCE 214.69 MSE 0.00982 MAE 0.04830 | 0.47s  <- best
+epoch 39: val mse 7.697 | val BCE 214.60 MSE 0.00982 MAE 0.04833 | 0.45s  <- best
+epoch 40: val mse 7.682 | val BCE 214.50 MSE 0.00980 MAE 0.04826 | 0.45s  <- best
+epoch 41: val mse 7.654 | val BCE 214.53 MSE 0.00976 MAE 0.04811 | 0.43s  <- best
+epoch 42: val mse 7.667 | val BCE 214.52 MSE 0.00978 MAE 0.04816 | 0.45s
+epoch 43: val mse 7.625 | val BCE 214.46 MSE 0.00973 MAE 0.04792 | 0.45s  <- best
+epoch 44: val mse 7.649 | val BCE 214.41 MSE 0.00976 MAE 0.04822 | 0.45s
+epoch 45: val mse 7.608 | val BCE 214.33 MSE 0.00970 MAE 0.04794 | 0.48s  <- best
+epoch 46: val mse 7.622 | val BCE 214.44 MSE 0.00972 MAE 0.04787 | 0.49s
+epoch 47: val mse 7.613 | val BCE 214.33 MSE 0.00971 MAE 0.04794 | 0.56s
+epoch 48: val mse 7.591 | val BCE 214.26 MSE 0.00968 MAE 0.04781 | 0.45s  <- best
+epoch 49: val mse 7.572 | val BCE 214.23 MSE 0.00966 MAE 0.04771 | 0.43s  <- best
+epoch 50: val mse 7.561 | val BCE 214.29 MSE 0.00964 MAE 0.04767 | 0.46s  <- best
+epoch 51: val mse 7.524 | val BCE 214.13 MSE 0.00960 MAE 0.04750 | 0.43s  <- best
+epoch 52: val mse 7.562 | val BCE 214.26 MSE 0.00965 MAE 0.04773 | 0.45s
+epoch 53: val mse 7.545 | val BCE 214.16 MSE 0.00962 MAE 0.04791 | 0.44s
+epoch 54: val mse 7.509 | val BCE 214.13 MSE 0.00958 MAE 0.04735 | 0.44s  <- best
+epoch 55: val mse 7.525 | val BCE 214.16 MSE 0.00960 MAE 0.04757 | 0.43s
+epoch 56: val mse 7.549 | val BCE 214.10 MSE 0.00963 MAE 0.04763 | 0.55s
+epoch 57: val mse 7.500 | val BCE 214.02 MSE 0.00957 MAE 0.04745 | 0.50s  <- best
+epoch 58: val mse 7.485 | val BCE 214.07 MSE 0.00955 MAE 0.04729 | 0.49s  <- best
+epoch 59: val mse 7.467 | val BCE 214.04 MSE 0.00952 MAE 0.04715 | 0.46s  <- best
+epoch 60: val mse 7.466 | val BCE 213.96 MSE 0.00952 MAE 0.04723 | 0.50s  <- best
+epoch 61: val mse 7.482 | val BCE 214.05 MSE 0.00954 MAE 0.04726 | 0.52s
+epoch 62: val mse 7.446 | val BCE 213.88 MSE 0.00950 MAE 0.04714 | 0.49s  <- best
+epoch 63: val mse 7.458 | val BCE 213.91 MSE 0.00951 MAE 0.04727 | 0.59s
+epoch 64: val mse 7.464 | val BCE 213.95 MSE 0.00952 MAE 0.04706 | 0.46s
+epoch 65: val mse 7.449 | val BCE 213.93 MSE 0.00950 MAE 0.04724 | 0.50s
+epoch 66: val mse 7.421 | val BCE 213.94 MSE 0.00947 MAE 0.04689 | 0.52s  <- best
+epoch 67: val mse 7.414 | val BCE 213.75 MSE 0.00946 MAE 0.04702 | 0.43s  <- best
+epoch 68: val mse 7.425 | val BCE 213.89 MSE 0.00947 MAE 0.04702 | 0.43s
+epoch 69: val mse 7.414 | val BCE 213.85 MSE 0.00946 MAE 0.04696 | 0.44s
+epoch 70: val mse 7.420 | val BCE 213.90 MSE 0.00946 MAE 0.04691 | 0.45s
+epoch 71: val mse 7.393 | val BCE 213.85 MSE 0.00943 MAE 0.04684 | 0.45s  <- best
+epoch 72: val mse 7.392 | val BCE 213.75 MSE 0.00943 MAE 0.04691 | 0.45s  <- best
+epoch 73: val mse 7.386 | val BCE 213.74 MSE 0.00942 MAE 0.04683 | 0.49s  <- best
+epoch 74: val mse 7.406 | val BCE 213.82 MSE 0.00945 MAE 0.04698 | 0.72s
+epoch 75: val mse 7.394 | val BCE 213.81 MSE 0.00943 MAE 0.04691 | 0.52s
+epoch 76: val mse 7.386 | val BCE 213.76 MSE 0.00942 MAE 0.04697 | 0.50s
+epoch 77: val mse 7.384 | val BCE 213.87 MSE 0.00942 MAE 0.04674 | 0.50s  <- best
+epoch 78: val mse 7.374 | val BCE 213.75 MSE 0.00941 MAE 0.04678 | 0.73s  <- best
+epoch 79: val mse 7.387 | val BCE 213.80 MSE 0.00942 MAE 0.04678 | 0.59s
+epoch 80: val mse 7.378 | val BCE 213.71 MSE 0.00941 MAE 0.04696 | 0.46s
+best epoch 78 of 80: val mse 7.3738, BCE 213.7485, MSE 0.009405, MAE 0.046784 -> /home/mohamed-2002/Computational-Intelligence-Project/Milestone2/results/b1/ae_conv_mse_latent16_seed42_es80

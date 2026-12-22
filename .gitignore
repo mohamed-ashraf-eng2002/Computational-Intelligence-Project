@@ -4,3 +4,9 @@
 **/*_smoke/
 **/__pycache__/
 *.pyc
+# editor/OS and temporary files
+.~lock.*#
+*.tmp
+.DS_Store
+.ipynb_checkpoints/
+**/report/_pass1.*

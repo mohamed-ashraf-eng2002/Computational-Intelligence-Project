@@ -1,0 +1,82 @@
+epoch  0 (before training): train BCE 604.44 | val BCE 604.30 | val MSE 0.20879
+epoch  1: train BCE 232.66 | val BCE 232.82 | val MSE 0.01845 | 0.58s  <- best
+epoch  2: train BCE 225.08 | val BCE 225.33 | val MSE 0.01532 | 0.50s  <- best
+epoch  3: train BCE 222.20 | val BCE 222.50 | val MSE 0.01415 | 0.57s  <- best
+epoch  4: train BCE 220.28 | val BCE 220.62 | val MSE 0.01340 | 0.51s  <- best
+epoch  5: train BCE 218.97 | val BCE 219.34 | val MSE 0.01288 | 0.46s  <- best
+epoch  6: train BCE 217.94 | val BCE 218.33 | val MSE 0.01243 | 0.51s  <- best
+epoch  7: train BCE 217.15 | val BCE 217.55 | val MSE 0.01210 | 0.71s  <- best
+epoch  8: train BCE 216.63 | val BCE 217.06 | val MSE 0.01191 | 0.84s  <- best
+epoch  9: train BCE 216.19 | val BCE 216.63 | val MSE 0.01174 | 0.50s  <- best
+epoch 10: train BCE 215.63 | val BCE 216.08 | val MSE 0.01149 | 0.46s  <- best
+epoch 11: train BCE 215.20 | val BCE 215.67 | val MSE 0.01133 | 0.62s  <- best
+epoch 12: train BCE 214.94 | val BCE 215.43 | val MSE 0.01124 | 0.85s  <- best
+epoch 13: train BCE 214.58 | val BCE 215.09 | val MSE 0.01110 | 0.92s  <- best
+epoch 14: train BCE 214.44 | val BCE 214.99 | val MSE 0.01107 | 0.83s  <- best
+epoch 15: train BCE 214.07 | val BCE 214.62 | val MSE 0.01091 | 0.52s  <- best
+epoch 16: train BCE 214.01 | val BCE 214.61 | val MSE 0.01093 | 0.52s  <- best
+epoch 17: train BCE 213.77 | val BCE 214.38 | val MSE 0.01083 | 0.47s  <- best
+epoch 18: train BCE 213.46 | val BCE 214.08 | val MSE 0.01069 | 0.47s  <- best
+epoch 19: train BCE 213.29 | val BCE 213.94 | val MSE 0.01064 | 0.47s  <- best
+epoch 20: train BCE 213.12 | val BCE 213.77 | val MSE 0.01058 | 0.50s  <- best
+epoch 21: train BCE 213.01 | val BCE 213.69 | val MSE 0.01054 | 0.51s  <- best
+epoch 22: train BCE 212.83 | val BCE 213.51 | val MSE 0.01047 | 0.52s  <- best
+epoch 23: train BCE 212.81 | val BCE 213.52 | val MSE 0.01049 | 0.78s
+epoch 24: train BCE 212.64 | val BCE 213.35 | val MSE 0.01041 | 0.78s  <- best
+epoch 25: train BCE 212.43 | val BCE 213.15 | val MSE 0.01033 | 0.46s  <- best
+epoch 26: train BCE 212.32 | val BCE 213.05 | val MSE 0.01029 | 0.50s  <- best
+epoch 27: train BCE 212.25 | val BCE 213.01 | val MSE 0.01026 | 0.47s  <- best
+epoch 28: train BCE 212.21 | val BCE 212.97 | val MSE 0.01026 | 0.56s  <- best
+epoch 29: train BCE 212.11 | val BCE 212.87 | val MSE 0.01022 | 0.48s  <- best
+epoch 30: train BCE 212.05 | val BCE 212.82 | val MSE 0.01019 | 0.54s  <- best
+epoch 31: train BCE 212.14 | val BCE 212.95 | val MSE 0.01027 | 0.47s
+epoch 32: train BCE 211.77 | val BCE 212.56 | val MSE 0.01008 | 0.48s  <- best
+epoch 33: train BCE 211.72 | val BCE 212.52 | val MSE 0.01007 | 0.68s  <- best
+epoch 34: train BCE 211.72 | val BCE 212.53 | val MSE 0.01009 | 0.61s
+epoch 35: train BCE 211.55 | val BCE 212.39 | val MSE 0.01002 | 0.99s  <- best
+epoch 36: train BCE 211.57 | val BCE 212.41 | val MSE 0.01003 | 0.76s
+epoch 37: train BCE 211.54 | val BCE 212.39 | val MSE 0.01002 | 0.65s
+epoch 38: train BCE 211.48 | val BCE 212.35 | val MSE 0.01001 | 0.71s  <- best
+epoch 39: train BCE 211.37 | val BCE 212.25 | val MSE 0.00997 | 0.81s  <- best
+epoch 40: train BCE 211.27 | val BCE 212.15 | val MSE 0.00992 | 0.46s  <- best
+epoch 41: train BCE 211.25 | val BCE 212.15 | val MSE 0.00993 | 0.63s
+epoch 42: train BCE 211.30 | val BCE 212.22 | val MSE 0.00996 | 0.49s
+epoch 43: train BCE 211.12 | val BCE 212.02 | val MSE 0.00987 | 0.82s  <- best
+epoch 44: train BCE 211.12 | val BCE 212.03 | val MSE 0.00987 | 0.81s
+epoch 45: train BCE 211.04 | val BCE 211.95 | val MSE 0.00985 | 0.96s  <- best
+epoch 46: train BCE 211.06 | val BCE 211.99 | val MSE 0.00986 | 0.88s
+epoch 47: train BCE 211.06 | val BCE 212.00 | val MSE 0.00987 | 0.49s
+epoch 48: train BCE 210.89 | val BCE 211.84 | val MSE 0.00980 | 0.77s  <- best
+epoch 49: train BCE 210.86 | val BCE 211.80 | val MSE 0.00978 | 0.50s  <- best
+epoch 50: train BCE 210.84 | val BCE 211.80 | val MSE 0.00978 | 0.52s  <- best
+epoch 51: train BCE 210.97 | val BCE 211.95 | val MSE 0.00986 | 0.46s
+epoch 52: train BCE 210.74 | val BCE 211.71 | val MSE 0.00975 | 0.67s  <- best
+epoch 53: train BCE 210.74 | val BCE 211.70 | val MSE 0.00973 | 0.48s  <- best
+epoch 54: train BCE 210.67 | val BCE 211.67 | val MSE 0.00973 | 0.46s  <- best
+epoch 55: train BCE 210.74 | val BCE 211.76 | val MSE 0.00978 | 0.46s
+epoch 56: train BCE 210.65 | val BCE 211.67 | val MSE 0.00973 | 0.49s  <- best
+epoch 57: train BCE 210.58 | val BCE 211.58 | val MSE 0.00970 | 0.51s  <- best
+epoch 58: train BCE 210.66 | val BCE 211.69 | val MSE 0.00975 | 0.51s
+epoch 59: train BCE 210.53 | val BCE 211.56 | val MSE 0.00969 | 0.80s  <- best
+epoch 60: train BCE 210.50 | val BCE 211.53 | val MSE 0.00967 | 0.72s  <- best
+epoch 61: train BCE 210.47 | val BCE 211.52 | val MSE 0.00967 | 0.89s  <- best
+epoch 62: train BCE 210.41 | val BCE 211.46 | val MSE 0.00965 | 0.49s  <- best
+epoch 63: train BCE 210.48 | val BCE 211.55 | val MSE 0.00969 | 0.92s
+epoch 64: train BCE 210.40 | val BCE 211.44 | val MSE 0.00964 | 0.59s  <- best
+epoch 65: train BCE 210.39 | val BCE 211.43 | val MSE 0.00964 | 0.70s  <- best
+epoch 66: train BCE 210.27 | val BCE 211.34 | val MSE 0.00959 | 0.69s  <- best
+epoch 67: train BCE 210.35 | val BCE 211.40 | val MSE 0.00963 | 0.71s
+epoch 68: train BCE 210.27 | val BCE 211.36 | val MSE 0.00960 | 0.66s
+epoch 69: train BCE 210.24 | val BCE 211.32 | val MSE 0.00959 | 0.65s  <- best
+epoch 70: train BCE 210.25 | val BCE 211.31 | val MSE 0.00958 | 0.65s  <- best
+epoch 71: train BCE 210.16 | val BCE 211.27 | val MSE 0.00956 | 0.59s  <- best
+epoch 72: train BCE 210.18 | val BCE 211.28 | val MSE 0.00957 | 0.72s
+epoch 73: train BCE 210.20 | val BCE 211.32 | val MSE 0.00959 | 0.88s
+epoch 74: train BCE 210.13 | val BCE 211.24 | val MSE 0.00956 | 0.87s  <- best
+epoch 75: train BCE 210.27 | val BCE 211.40 | val MSE 0.00965 | 1.39s
+epoch 76: train BCE 210.05 | val BCE 211.19 | val MSE 0.00954 | 0.56s  <- best
+epoch 77: train BCE 210.05 | val BCE 211.18 | val MSE 0.00953 | 0.76s  <- best
+epoch 78: train BCE 210.03 | val BCE 211.16 | val MSE 0.00953 | 0.81s  <- best
+epoch 79: train BCE 210.03 | val BCE 211.17 | val MSE 0.00953 | 0.56s
+epoch 80: train BCE 210.13 | val BCE 211.27 | val MSE 0.00959 | 0.93s
+best epoch 78: val BCE 211.1619 (initial 604.2971) -> /home/mohamed-2002/Computational-Intelligence-Project/Milestone2/results/ae_latent16_seed42_es80

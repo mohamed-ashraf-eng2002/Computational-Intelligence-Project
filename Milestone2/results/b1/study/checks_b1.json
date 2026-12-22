@@ -1,0 +1,146 @@
+{
+  "split file": {
+    "pass": true,
+    "detail": "split_seed42.pt sha256 11926da05eb1f97f..."
+  },
+  "conv/bce/seed 42: directory and settings": {
+    "pass": true,
+    "detail": "results/ae_latent16_seed42_es80 (reused): files ['best.pt', 'history.csv', 'summary.json', 'train.log']; latent 16, seed 42, batch 128, lr 0.001, max 80, patience 10; split sha256 ok; test unused"
+  },
+  "conv/bce/seed 42: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 78 (= argmin of logged validation bce); reloaded val bce 211.1619, BCE 211.1619, MSE 0.009529, MAE 0.047092 = history; 80 epochs logged"
+  },
+  "conv/bce/seed 123: directory and settings": {
+    "pass": true,
+    "detail": "results/b1/ae_conv_bce_latent16_seed123_es80: files ['best.pt', 'history.csv', 'summary.json', 'train.log']; latent 16, seed 123, batch 128, lr 0.001, max 80, patience 10; split sha256 ok; test unused"
+  },
+  "conv/bce/seed 123: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 80 (= argmin of logged validation bce); reloaded val bce 210.9544, BCE 210.9544, MSE 0.009437, MAE 0.046714 = history; 80 epochs logged"
+  },
+  "conv/bce/seed 2026: directory and settings": {
+    "pass": true,
+    "detail": "results/b1/ae_conv_bce_latent16_seed2026_es80: files ['best.pt', 'history.csv', 'summary.json', 'train.log']; latent 16, seed 2026, batch 128, lr 0.001, max 80, patience 10; split sha256 ok; test unused"
+  },
+  "conv/bce/seed 2026: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 80 (= argmin of logged validation bce); reloaded val bce 211.0321, BCE 211.0321, MSE 0.009478, MAE 0.046995 = history; 80 epochs logged"
+  },
+  "mlp/bce/seed 42: directory and settings": {
+    "pass": true,
+    "detail": "results/b1/ae_mlp_bce_latent16_seed42_es80: files ['best.pt', 'history.csv', 'summary.json', 'train.log']; latent 16, seed 42, batch 128, lr 0.001, max 80, patience 10; split sha256 ok; test unused"
+  },
+  "mlp/bce/seed 42: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 79 (= argmin of logged validation bce); reloaded val bce 213.3448, BCE 213.3448, MSE 0.010280, MAE 0.050602 = history; 80 epochs logged"
+  },
+  "mlp/bce/seed 123: directory and settings": {
+    "pass": true,
+    "detail": "results/b1/ae_mlp_bce_latent16_seed123_es80: files ['best.pt', 'history.csv', 'summary.json', 'train.log']; latent 16, seed 123, batch 128, lr 0.001, max 80, patience 10; split sha256 ok; test unused"
+  },
+  "mlp/bce/seed 123: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 76 (= argmin of logged validation bce); reloaded val bce 213.0690, BCE 213.0690, MSE 0.010168, MAE 0.050180 = history; 80 epochs logged"
+  },
+  "mlp/bce/seed 2026: directory and settings": {
+    "pass": true,
+    "detail": "results/b1/ae_mlp_bce_latent16_seed2026_es80: files ['best.pt', 'history.csv', 'summary.json', 'train.log']; latent 16, seed 2026, batch 128, lr 0.001, max 80, patience 10; split sha256 ok; test unused"
+  },
+  "mlp/bce/seed 2026: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 80 (= argmin of logged validation bce); reloaded val bce 212.7889, BCE 212.7889, MSE 0.010062, MAE 0.049766 = history; 80 epochs logged"
+  },
+  "deepconv/bce/seed 42: directory and settings": {
+    "pass": true,
+    "detail": "results/b1/ae_deepconv_bce_latent16_seed42_es80: files ['best.pt', 'history.csv', 'summary.json', 'train.log']; latent 16, seed 42, batch 128, lr 0.001, max 80, patience 10; split sha256 ok; test unused"
+  },
+  "deepconv/bce/seed 42: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 78 (= argmin of logged validation bce); reloaded val bce 208.4368, BCE 208.4368, MSE 0.008499, MAE 0.043326 = history; 80 epochs logged"
+  },
+  "deepconv/bce/seed 123: directory and settings": {
+    "pass": true,
+    "detail": "results/b1/ae_deepconv_bce_latent16_seed123_es80: files ['best.pt', 'history.csv', 'summary.json', 'train.log']; latent 16, seed 123, batch 128, lr 0.001, max 80, patience 10; split sha256 ok; test unused"
+  },
+  "deepconv/bce/seed 123: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 80 (= argmin of logged validation bce); reloaded val bce 208.5421, BCE 208.5421, MSE 0.008539, MAE 0.043687 = history; 80 epochs logged"
+  },
+  "deepconv/bce/seed 2026: directory and settings": {
+    "pass": true,
+    "detail": "results/b1/ae_deepconv_bce_latent16_seed2026_es80: files ['best.pt', 'history.csv', 'summary.json', 'train.log']; latent 16, seed 2026, batch 128, lr 0.001, max 80, patience 10; split sha256 ok; test unused"
+  },
+  "deepconv/bce/seed 2026: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 77 (= argmin of logged validation bce); reloaded val bce 208.6229, BCE 208.6229, MSE 0.008573, MAE 0.043790 = history; 80 epochs logged"
+  },
+  "conv/mse/seed 42: directory and settings": {
+    "pass": true,
+    "detail": "results/b1/ae_conv_mse_latent16_seed42_es80: files ['best.pt', 'history.csv', 'summary.json', 'train.log']; latent 16, seed 42, batch 128, lr 0.001, max 80, patience 10; split sha256 ok; test unused"
+  },
+  "conv/mse/seed 42: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 78 (= argmin of logged validation mse); reloaded val mse 7.3738, BCE 213.7485, MSE 0.009405, MAE 0.046784 = history; 80 epochs logged"
+  },
+  "conv/mse/seed 123: directory and settings": {
+    "pass": true,
+    "detail": "results/b1/ae_conv_mse_latent16_seed123_es80: files ['best.pt', 'history.csv', 'summary.json', 'train.log']; latent 16, seed 123, batch 128, lr 0.001, max 80, patience 10; split sha256 ok; test unused"
+  },
+  "conv/mse/seed 123: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 80 (= argmin of logged validation mse); reloaded val mse 7.2906, BCE 213.4626, MSE 0.009299, MAE 0.046396 = history; 80 epochs logged"
+  },
+  "conv/mse/seed 2026: directory and settings": {
+    "pass": true,
+    "detail": "results/b1/ae_conv_mse_latent16_seed2026_es80: files ['best.pt', 'history.csv', 'summary.json', 'train.log']; latent 16, seed 2026, batch 128, lr 0.001, max 80, patience 10; split sha256 ok; test unused"
+  },
+  "conv/mse/seed 2026: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 80 (= argmin of logged validation mse); reloaded val mse 7.3190, BCE 213.3542, MSE 0.009335, MAE 0.046731 = history; 80 epochs logged"
+  },
+  "conv/l1/seed 42: directory and settings": {
+    "pass": true,
+    "detail": "results/b1/ae_conv_l1_latent16_seed42_es80: files ['best.pt', 'history.csv', 'summary.json', 'train.log']; latent 16, seed 42, batch 128, lr 0.001, max 80, patience 10; split sha256 ok; test unused"
+  },
+  "conv/l1/seed 42: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 80 (= argmin of logged validation l1); reloaded val l1 35.0575, BCE 224.4343, MSE 0.010152, MAE 0.044716 = history; 80 epochs logged"
+  },
+  "conv/l1/seed 123: directory and settings": {
+    "pass": true,
+    "detail": "results/b1/ae_conv_l1_latent16_seed123_es80: files ['best.pt', 'history.csv', 'summary.json', 'train.log']; latent 16, seed 123, batch 128, lr 0.001, max 80, patience 10; split sha256 ok; test unused"
+  },
+  "conv/l1/seed 123: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 80 (= argmin of logged validation l1); reloaded val l1 34.6943, BCE 226.3559, MSE 0.010066, MAE 0.044253 = history; 80 epochs logged"
+  },
+  "conv/l1/seed 2026: directory and settings": {
+    "pass": true,
+    "detail": "results/b1/ae_conv_l1_latent16_seed2026_es80: files ['best.pt', 'history.csv', 'summary.json', 'train.log']; latent 16, seed 2026, batch 128, lr 0.001, max 80, patience 10; split sha256 ok; test unused"
+  },
+  "conv/l1/seed 2026: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 80 (= argmin of logged validation l1); reloaded val l1 34.7884, BCE 225.3451, MSE 0.010068, MAE 0.044373 = history; 80 epochs logged"
+  },
+  "common metrics": {
+    "pass": true,
+    "detail": "BCE/image 557.5332 vs 557.5332; MSE/pixel 0.181862 vs 0.181862; MAE/pixel 0.395040 vs 0.395040 (explicit float64 sums)"
+  },
+  "training-loss reductions": {
+    "pass": true,
+    "detail": "each loss = per-image sum over 784 pixels, then mean over images: bce 557.5331 vs 557.5332, mse 142.5796 vs 142.5796, l1 309.7115 vs 309.7115"
+  },
+  "test set unused": {
+    "pass": true,
+    "detail": "ae_b1.py and b1_study.py never read data['test']"
+  },
+  "reused run documented": {
+    "pass": true,
+    "detail": "re-ran with ae_b1.py --arch conv --loss bce --seed 42 (same batch 128, Adam 1e-3, 80/10): all 81 history rows (running t..."
+  },
+  "earlier results unchanged": {
+    "pass": true,
+    "detail": "141 files from earlier stages, changed: none"
+  }
+}

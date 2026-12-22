@@ -1,0 +1,10 @@
+config,role,latent_dim,seed,checkpoint,best_pt_sha256,best_epoch,recon_bce,mse_per_pixel,mae_per_pixel,sampled_bce,kl,bce_plus_kl,active_dims,check_bce_mean_z,check_mse_mean_z
+ae16,matched-comparison AE,16,42,results/ae_latent16_seed42_es80/best.pt,b0635dd986fa078f86215e479826f77a1454023d944c4f44aaef07a6aa7e561c,78,212.756687,0.009634,0.047546,,,,,,
+ae16,matched-comparison AE,16,123,results/b1/ae_conv_bce_latent16_seed123_es80/best.pt,fcefe421e8e73b953f1efd8e51991d850735f4dcfad6f7c5c910720c22732512,80,212.563391,0.009543,0.04715,,,,,,
+ae16,matched-comparison AE,16,2026,results/b1/ae_conv_bce_latent16_seed2026_es80/best.pt,f893ef3c35783c56ff2df455035b510945fc5080ecfdc24b1baf220ff2b5e404,80,212.622675,0.009577,0.047408,,,,,,
+vae16,matched-comparison VAE,16,42,results/vae_latent16_seed42_es80/best.pt,b9362a45971bc764016c3c193638818b22d3bafa41ae5157c2833bf6f3248841,78,217.071109,0.011346,0.053841,222.837263,16.944258,239.78152,16,217.071109,0.011346
+vae16,matched-comparison VAE,16,123,results/vae_latent16_seed123_es80/best.pt,6cd1c416ff926aaab3293f5ffabcb9bd3649f65474f482249ceecad113759777,79,216.78155,0.011256,0.053154,222.096641,17.419031,239.515672,16,216.78155,0.011256
+vae16,matched-comparison VAE,16,2026,results/vae_latent16_seed2026_es80/best.pt,0909386d601cdc29f0c8b45f37d2d54d92f9b0e797a5c8774c5190b362c28002,76,216.892747,0.011285,0.053496,222.424672,17.183487,239.608159,16,216.892747,0.011285
+ae64,higher-reconstruction AE,64,42,results/ae_latent64_seed42_es80/best.pt,63e9566fe9763a856223de5bc94ad300e44e16b5a0ad6c03d9304757c0e8fb87,78,202.199909,0.005032,0.032907,,,,,,
+ae64,higher-reconstruction AE,64,123,results/ae_latent64_seed123_es80/best.pt,7882150613d6f0c77032115bc1d9f69a8559ea721b0be190532fcfbd93503920,79,202.118728,0.005002,0.032726,,,,,,
+ae64,higher-reconstruction AE,64,2026,results/ae_latent64_seed2026_es80/best.pt,de6fb5e2441ba497fff56d4b5e7b05fc509d19d1b3fdc4c6cddafe5ce68e43b3,80,202.273709,0.005055,0.032988,,,,,,

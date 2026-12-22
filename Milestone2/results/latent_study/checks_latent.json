@@ -1,0 +1,148 @@
+{
+  "split file": {
+    "pass": true,
+    "detail": "split_seed42.pt sha256 11926da05eb1f97f..."
+  },
+  "AE latent 2: dimension": {
+    "pass": true,
+    "detail": "summary 2, weight shapes ((2, 3136), (3136, 2)), encoder output 2"
+  },
+  "AE latent 2: split hash": {
+    "pass": true,
+    "detail": "summary split sha256 11926da05eb1f97f..., test_set_used False"
+  },
+  "AE latent 2: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 78 -> val BCE 257.3834, MSE 0.029838; history 257.3834, 0.029838"
+  },
+  "VAE latent 2: dimension": {
+    "pass": true,
+    "detail": "summary 2, weight shapes ((2, 3136), (2, 3136), (3136, 2)), encoder output 2"
+  },
+  "VAE latent 2: split hash": {
+    "pass": true,
+    "detail": "summary split sha256 11926da05eb1f97f..., test_set_used False"
+  },
+  "VAE latent 2: logged total = BCE + KL": {
+    "pass": true,
+    "detail": "max |total - BCE - KL| over 162 entries 0.0001 (rounding to 4 decimals)"
+  },
+  "VAE latent 2: generated range": {
+    "pass": true,
+    "detail": "256 prior samples: shape (1, 28, 28), values [0.0000, 0.9999]"
+  },
+  "VAE latent 2: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 79 -> val total 263.2843 (BCE 256.7113 + KL 6.5730), z=mu BCE 255.8219, MSE 0.029000 = history"
+  },
+  "AE latent 16: dimension": {
+    "pass": true,
+    "detail": "summary 16, weight shapes ((16, 3136), (3136, 16)), encoder output 16"
+  },
+  "AE latent 16: split hash": {
+    "pass": true,
+    "detail": "summary split sha256 11926da05eb1f97f..., test_set_used False"
+  },
+  "AE latent 16: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 78 -> val BCE 211.1619, MSE 0.009529; history 211.1619, 0.009529"
+  },
+  "VAE latent 16: dimension": {
+    "pass": true,
+    "detail": "summary 16, weight shapes ((16, 3136), (16, 3136), (3136, 16)), encoder output 16"
+  },
+  "VAE latent 16: split hash": {
+    "pass": true,
+    "detail": "summary split sha256 11926da05eb1f97f..., test_set_used False"
+  },
+  "VAE latent 16: logged total = BCE + KL": {
+    "pass": true,
+    "detail": "max |total - BCE - KL| over 162 entries 0.0001 (rounding to 4 decimals)"
+  },
+  "VAE latent 16: generated range": {
+    "pass": true,
+    "detail": "256 prior samples: shape (1, 28, 28), values [0.0000, 0.9946]"
+  },
+  "VAE latent 16: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 78 -> val total 238.1746 (BCE 221.2233 + KL 16.9514), z=mu BCE 215.4533, MSE 0.011243 = history"
+  },
+  "AE latent 64: dimension": {
+    "pass": true,
+    "detail": "summary 64, weight shapes ((64, 3136), (3136, 64)), encoder output 64"
+  },
+  "AE latent 64: split hash": {
+    "pass": true,
+    "detail": "summary split sha256 11926da05eb1f97f..., test_set_used False"
+  },
+  "AE latent 64: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 78 -> val BCE 200.5862, MSE 0.004931; history 200.5862, 0.004931"
+  },
+  "VAE latent 64: dimension": {
+    "pass": true,
+    "detail": "summary 64, weight shapes ((64, 3136), (64, 3136), (3136, 64)), encoder output 64"
+  },
+  "VAE latent 64: split hash": {
+    "pass": true,
+    "detail": "summary split sha256 11926da05eb1f97f..., test_set_used False"
+  },
+  "VAE latent 64: logged total = BCE + KL": {
+    "pass": true,
+    "detail": "max |total - BCE - KL| over 162 entries 0.0001 (rounding to 4 decimals)"
+  },
+  "VAE latent 64: generated range": {
+    "pass": true,
+    "detail": "256 prior samples: shape (1, 28, 28), values [0.0000, 0.9923]"
+  },
+  "VAE latent 64: checkpoint reload": {
+    "pass": true,
+    "detail": "best.pt epoch 78 -> val total 238.8419 (BCE 221.1568 + KL 17.6851), z=mu BCE 214.9683, MSE 0.011013 = history"
+  },
+  "loss reductions": {
+    "pass": true,
+    "detail": "BCE 519.1050 = mean over images of per-image pixel sums 519.1050 (AE function 519.1050); KL 0.0266 = mean of per-image sums over latent dims 0.0266; total = BCE + KL"
+  },
+  "epoch_cap": {
+    "AE latent 2": {
+      "epochs_run": 80,
+      "stopped_early": false,
+      "reached_epoch_cap": true,
+      "best_epoch": 78
+    },
+    "VAE latent 2": {
+      "epochs_run": 80,
+      "stopped_early": false,
+      "reached_epoch_cap": true,
+      "best_epoch": 79
+    },
+    "AE latent 16": {
+      "epochs_run": 80,
+      "stopped_early": false,
+      "reached_epoch_cap": true,
+      "best_epoch": 78
+    },
+    "VAE latent 16": {
+      "epochs_run": 80,
+      "stopped_early": false,
+      "reached_epoch_cap": true,
+      "best_epoch": 78
+    },
+    "AE latent 64": {
+      "epochs_run": 80,
+      "stopped_early": false,
+      "reached_epoch_cap": true,
+      "best_epoch": 78
+    },
+    "VAE latent 64": {
+      "epochs_run": 80,
+      "stopped_early": false,
+      "reached_epoch_cap": true,
+      "best_epoch": 78
+    }
+  },
+  "earlier results unchanged": {
+    "pass": true,
+    "detail": "50 files from earlier stages, changed: none"
+  }
+}

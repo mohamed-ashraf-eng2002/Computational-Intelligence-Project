@@ -1,0 +1,52 @@
+{
+  "vae_latent16_seed42_es80 (beta = 1)": {
+    "files_identical": {
+      "history.csv": false,
+      "kl_per_dim.json": true,
+      "fixed_latents.pt": true,
+      "samples/best.pt": true,
+      "samples/epoch_000.pt": true,
+      "samples/epoch_001.pt": true,
+      "samples/epoch_002.pt": true,
+      "samples/epoch_005.pt": true,
+      "samples/epoch_010.pt": true,
+      "samples/epoch_020.pt": true,
+      "samples/epoch_040.pt": true,
+      "samples/epoch_060.pt": true,
+      "samples/epoch_080.pt": true
+    },
+    "best_pt_weights_identical": true,
+    "best_val_identical": true,
+    "existing_config": {
+      "latent": 16,
+      "epochs": 80,
+      "patience": 10,
+      "batch_size": 128,
+      "lr": 0.001,
+      "seed": 42,
+      "out": "Milestone2/results/vae_latent16_seed42_es80"
+    },
+    "rerun_beta": 1.0
+  },
+  "b1/ae_conv_bce_latent16_seed123_es80 (as ae_latent16_seed123_es80)": {
+    "history_rows": 81,
+    "history_identical": true,
+    "best_pt_weights_identical": true,
+    "best_epoch": [
+      80,
+      80
+    ],
+    "settings": "latent 16, seed 123, batch 128, Adam 0.001, max 80, patience 10, BCE"
+  },
+  "b1/ae_conv_bce_latent16_seed2026_es80 (as ae_latent16_seed2026_es80)": {
+    "history_rows": 81,
+    "history_identical": true,
+    "best_pt_weights_identical": true,
+    "best_epoch": [
+      80,
+      80
+    ],
+    "settings": "latent 16, seed 2026, batch 128, Adam 0.001, max 80, patience 10, BCE"
+  },
+  "note": "Re-runs made in a scratch folder with the current vae.py (--beta default 1.0) and autoencoder.py. VAE: every file identical except history.csv, whose only differing column is epoch_time_s (wall-clock); all loss columns identical. AE latent 16 seeds 123/2026: the Part B.1 runs (ae_b1.py, conv, BCE) are reproduced exactly by autoencoder.py, so they serve as the AE latent-16 runs for these seeds."
+}

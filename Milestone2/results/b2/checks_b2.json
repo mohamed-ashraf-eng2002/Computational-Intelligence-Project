@@ -1,0 +1,186 @@
+{
+  "split file": {
+    "pass": true,
+    "detail": "split_seed42.pt sha256 11926da05eb1f97f..."
+  },
+  "result counts": {
+    "pass": true,
+    "detail": "15 distinct VAE runs (9 beta-study incl. 3 latent-16 beta-1 shared with the latent table, + 6 at latent 2/64) and 9 AE runs -> 9 beta-study runs, 18 latent-table runs"
+  },
+  "VAE latent 2 beta 1 seed 42: settings": {
+    "pass": true,
+    "detail": "results/vae_latent2_seed42_es80: files complete; latent 2, seed 42, batch 128, lr 0.001, max 80, patience 10, beta 1 (pre-beta run, default); split ok; test unused"
+  },
+  "VAE latent 2 beta 1 seed 42: checkpoint, objective, samples": {
+    "pass": true,
+    "detail": "best.pt epoch 79 = argmin logged val objective; reload reproduces logged total/BCE/KL/BCE(\u03bc)/MSE; 80 epochs (cap reached: True); max |total - (BCE + 1\u00b7KL)| = 0.00010 over 81 rows x train/val; 64 fixed-draw samples in [0.0000, 0.9995]"
+  },
+  "VAE latent 2 beta 1 seed 123: settings": {
+    "pass": true,
+    "detail": "results/vae_latent2_seed123_es80: files complete; latent 2, seed 123, batch 128, lr 0.001, max 80, patience 10, beta 1.0; split ok; test unused"
+  },
+  "VAE latent 2 beta 1 seed 123: checkpoint, objective, samples": {
+    "pass": true,
+    "detail": "best.pt epoch 66 = argmin logged val objective; reload reproduces logged total/BCE/KL/BCE(\u03bc)/MSE; 76 epochs (cap reached: False); max |total - (BCE + 1\u00b7KL)| = 0.00010 over 77 rows x train/val; 64 fixed-draw samples in [0.0000, 0.9954]"
+  },
+  "VAE latent 2 beta 1 seed 2026: settings": {
+    "pass": true,
+    "detail": "results/vae_latent2_seed2026_es80: files complete; latent 2, seed 2026, batch 128, lr 0.001, max 80, patience 10, beta 1.0; split ok; test unused"
+  },
+  "VAE latent 2 beta 1 seed 2026: checkpoint, objective, samples": {
+    "pass": true,
+    "detail": "best.pt epoch 75 = argmin logged val objective; reload reproduces logged total/BCE/KL/BCE(\u03bc)/MSE; 80 epochs (cap reached: True); max |total - (BCE + 1\u00b7KL)| = 0.00010 over 81 rows x train/val; 64 fixed-draw samples in [0.0000, 0.9980]"
+  },
+  "VAE latent 16 beta 0.5 seed 42: settings": {
+    "pass": true,
+    "detail": "results/b2/vae_latent16_beta0.5_seed42_es80: files complete; latent 16, seed 42, batch 128, lr 0.001, max 80, patience 10, beta 0.5; split ok; test unused"
+  },
+  "VAE latent 16 beta 0.5 seed 42: checkpoint, objective, samples": {
+    "pass": true,
+    "detail": "best.pt epoch 79 = argmin logged val objective; reload reproduces logged total/BCE/KL/BCE(\u03bc)/MSE; 80 epochs (cap reached: True); max |total - (BCE + 0.5\u00b7KL)| = 0.00010 over 81 rows x train/val; 64 fixed-draw samples in [0.0000, 0.9934]"
+  },
+  "VAE latent 16 beta 0.5 seed 123: settings": {
+    "pass": true,
+    "detail": "results/b2/vae_latent16_beta0.5_seed123_es80: files complete; latent 16, seed 123, batch 128, lr 0.001, max 80, patience 10, beta 0.5; split ok; test unused"
+  },
+  "VAE latent 16 beta 0.5 seed 123: checkpoint, objective, samples": {
+    "pass": true,
+    "detail": "best.pt epoch 80 = argmin logged val objective; reload reproduces logged total/BCE/KL/BCE(\u03bc)/MSE; 80 epochs (cap reached: True); max |total - (BCE + 0.5\u00b7KL)| = 0.00010 over 81 rows x train/val; 64 fixed-draw samples in [0.0000, 0.9874]"
+  },
+  "VAE latent 16 beta 0.5 seed 2026: settings": {
+    "pass": true,
+    "detail": "results/b2/vae_latent16_beta0.5_seed2026_es80: files complete; latent 16, seed 2026, batch 128, lr 0.001, max 80, patience 10, beta 0.5; split ok; test unused"
+  },
+  "VAE latent 16 beta 0.5 seed 2026: checkpoint, objective, samples": {
+    "pass": true,
+    "detail": "best.pt epoch 80 = argmin logged val objective; reload reproduces logged total/BCE/KL/BCE(\u03bc)/MSE; 80 epochs (cap reached: True); max |total - (BCE + 0.5\u00b7KL)| = 0.00010 over 81 rows x train/val; 64 fixed-draw samples in [0.0000, 0.9946]"
+  },
+  "VAE latent 16 beta 1 seed 42: settings": {
+    "pass": true,
+    "detail": "results/vae_latent16_seed42_es80: files complete; latent 16, seed 42, batch 128, lr 0.001, max 80, patience 10, beta 1 (pre-beta run, default); split ok; test unused"
+  },
+  "VAE latent 16 beta 1 seed 42: checkpoint, objective, samples": {
+    "pass": true,
+    "detail": "best.pt epoch 78 = argmin logged val objective; reload reproduces logged total/BCE/KL/BCE(\u03bc)/MSE; 80 epochs (cap reached: True); max |total - (BCE + 1\u00b7KL)| = 0.00010 over 81 rows x train/val; 64 fixed-draw samples in [0.0000, 0.9910]"
+  },
+  "VAE latent 16 beta 1 seed 123: settings": {
+    "pass": true,
+    "detail": "results/vae_latent16_seed123_es80: files complete; latent 16, seed 123, batch 128, lr 0.001, max 80, patience 10, beta 1.0; split ok; test unused"
+  },
+  "VAE latent 16 beta 1 seed 123: checkpoint, objective, samples": {
+    "pass": true,
+    "detail": "best.pt epoch 79 = argmin logged val objective; reload reproduces logged total/BCE/KL/BCE(\u03bc)/MSE; 80 epochs (cap reached: True); max |total - (BCE + 1\u00b7KL)| = 0.00010 over 81 rows x train/val; 64 fixed-draw samples in [0.0000, 0.9789]"
+  },
+  "VAE latent 16 beta 1 seed 2026: settings": {
+    "pass": true,
+    "detail": "results/vae_latent16_seed2026_es80: files complete; latent 16, seed 2026, batch 128, lr 0.001, max 80, patience 10, beta 1.0; split ok; test unused"
+  },
+  "VAE latent 16 beta 1 seed 2026: checkpoint, objective, samples": {
+    "pass": true,
+    "detail": "best.pt epoch 76 = argmin logged val objective; reload reproduces logged total/BCE/KL/BCE(\u03bc)/MSE; 80 epochs (cap reached: True); max |total - (BCE + 1\u00b7KL)| = 0.00010 over 81 rows x train/val; 64 fixed-draw samples in [0.0000, 0.9895]"
+  },
+  "VAE latent 16 beta 2 seed 42: settings": {
+    "pass": true,
+    "detail": "results/b2/vae_latent16_beta2_seed42_es80: files complete; latent 16, seed 42, batch 128, lr 0.001, max 80, patience 10, beta 2.0; split ok; test unused"
+  },
+  "VAE latent 16 beta 2 seed 42: checkpoint, objective, samples": {
+    "pass": true,
+    "detail": "best.pt epoch 75 = argmin logged val objective; reload reproduces logged total/BCE/KL/BCE(\u03bc)/MSE; 80 epochs (cap reached: True); max |total - (BCE + 2\u00b7KL)| = 0.00010 over 81 rows x train/val; 64 fixed-draw samples in [0.0000, 0.9872]"
+  },
+  "VAE latent 16 beta 2 seed 123: settings": {
+    "pass": true,
+    "detail": "results/b2/vae_latent16_beta2_seed123_es80: files complete; latent 16, seed 123, batch 128, lr 0.001, max 80, patience 10, beta 2.0; split ok; test unused"
+  },
+  "VAE latent 16 beta 2 seed 123: checkpoint, objective, samples": {
+    "pass": true,
+    "detail": "best.pt epoch 79 = argmin logged val objective; reload reproduces logged total/BCE/KL/BCE(\u03bc)/MSE; 80 epochs (cap reached: True); max |total - (BCE + 2\u00b7KL)| = 0.00010 over 81 rows x train/val; 64 fixed-draw samples in [0.0000, 0.9945]"
+  },
+  "VAE latent 16 beta 2 seed 2026: settings": {
+    "pass": true,
+    "detail": "results/b2/vae_latent16_beta2_seed2026_es80: files complete; latent 16, seed 2026, batch 128, lr 0.001, max 80, patience 10, beta 2.0; split ok; test unused"
+  },
+  "VAE latent 16 beta 2 seed 2026: checkpoint, objective, samples": {
+    "pass": true,
+    "detail": "best.pt epoch 79 = argmin logged val objective; reload reproduces logged total/BCE/KL/BCE(\u03bc)/MSE; 80 epochs (cap reached: True); max |total - (BCE + 2\u00b7KL)| = 0.00010 over 81 rows x train/val; 64 fixed-draw samples in [0.0000, 0.9898]"
+  },
+  "VAE latent 64 beta 1 seed 42: settings": {
+    "pass": true,
+    "detail": "results/vae_latent64_seed42_es80: files complete; latent 64, seed 42, batch 128, lr 0.001, max 80, patience 10, beta 1 (pre-beta run, default); split ok; test unused"
+  },
+  "VAE latent 64 beta 1 seed 42: checkpoint, objective, samples": {
+    "pass": true,
+    "detail": "best.pt epoch 78 = argmin logged val objective; reload reproduces logged total/BCE/KL/BCE(\u03bc)/MSE; 80 epochs (cap reached: True); max |total - (BCE + 1\u00b7KL)| = 0.00010 over 81 rows x train/val; 64 fixed-draw samples in [0.0000, 0.9835]"
+  },
+  "VAE latent 64 beta 1 seed 123: settings": {
+    "pass": true,
+    "detail": "results/vae_latent64_seed123_es80: files complete; latent 64, seed 123, batch 128, lr 0.001, max 80, patience 10, beta 1.0; split ok; test unused"
+  },
+  "VAE latent 64 beta 1 seed 123: checkpoint, objective, samples": {
+    "pass": true,
+    "detail": "best.pt epoch 80 = argmin logged val objective; reload reproduces logged total/BCE/KL/BCE(\u03bc)/MSE; 80 epochs (cap reached: True); max |total - (BCE + 1\u00b7KL)| = 0.00010 over 81 rows x train/val; 64 fixed-draw samples in [0.0000, 0.9939]"
+  },
+  "VAE latent 64 beta 1 seed 2026: settings": {
+    "pass": true,
+    "detail": "results/vae_latent64_seed2026_es80: files complete; latent 64, seed 2026, batch 128, lr 0.001, max 80, patience 10, beta 1.0; split ok; test unused"
+  },
+  "VAE latent 64 beta 1 seed 2026: checkpoint, objective, samples": {
+    "pass": true,
+    "detail": "best.pt epoch 77 = argmin logged val objective; reload reproduces logged total/BCE/KL/BCE(\u03bc)/MSE; 80 epochs (cap reached: True); max |total - (BCE + 1\u00b7KL)| = 0.00010 over 81 rows x train/val; 64 fixed-draw samples in [0.0000, 0.9660]"
+  },
+  "AE latent 2 seed 42: settings and checkpoint": {
+    "pass": true,
+    "detail": "results/ae_latent2_seed42_es80: conv AE, BCE, latent 2, seed 42, batch 128, lr 0.001, max 80, patience 10; split ok; best epoch 78, reload BCE 257.3834 MSE 0.029838 = history; 80 epochs (cap reached: True)"
+  },
+  "AE latent 2 seed 123: settings and checkpoint": {
+    "pass": true,
+    "detail": "results/ae_latent2_seed123_es80: conv AE, BCE, latent 2, seed 123, batch 128, lr 0.001, max 80, patience 10; split ok; best epoch 75, reload BCE 257.3264 MSE 0.029816 = history; 80 epochs (cap reached: True)"
+  },
+  "AE latent 2 seed 2026: settings and checkpoint": {
+    "pass": true,
+    "detail": "results/ae_latent2_seed2026_es80: conv AE, BCE, latent 2, seed 2026, batch 128, lr 0.001, max 80, patience 10; split ok; best epoch 71, reload BCE 255.8185 MSE 0.029009 = history; 80 epochs (cap reached: True)"
+  },
+  "AE latent 16 seed 42: settings and checkpoint": {
+    "pass": true,
+    "detail": "results/ae_latent16_seed42_es80: conv AE, BCE, latent 16, seed 42, batch 128, lr 0.001, max 80, patience 10; split ok; best epoch 78, reload BCE 211.1619 MSE 0.009529 = history; 80 epochs (cap reached: True)"
+  },
+  "AE latent 16 seed 123: settings and checkpoint": {
+    "pass": true,
+    "detail": "results/b1/ae_conv_bce_latent16_seed123_es80: conv AE, BCE, latent 16, seed 123, batch 128, lr 0.001, max 80, patience 10; split ok; best epoch 80, reload BCE 210.9544 MSE 0.009437 = history; 80 epochs (cap reached: True)"
+  },
+  "AE latent 16 seed 2026: settings and checkpoint": {
+    "pass": true,
+    "detail": "results/b1/ae_conv_bce_latent16_seed2026_es80: conv AE, BCE, latent 16, seed 2026, batch 128, lr 0.001, max 80, patience 10; split ok; best epoch 80, reload BCE 211.0321 MSE 0.009478 = history; 80 epochs (cap reached: True)"
+  },
+  "AE latent 64 seed 42: settings and checkpoint": {
+    "pass": true,
+    "detail": "results/ae_latent64_seed42_es80: conv AE, BCE, latent 64, seed 42, batch 128, lr 0.001, max 80, patience 10; split ok; best epoch 78, reload BCE 200.5862 MSE 0.004931 = history; 80 epochs (cap reached: True)"
+  },
+  "AE latent 64 seed 123: settings and checkpoint": {
+    "pass": true,
+    "detail": "results/ae_latent64_seed123_es80: conv AE, BCE, latent 64, seed 123, batch 128, lr 0.001, max 80, patience 10; split ok; best epoch 79, reload BCE 200.5112 MSE 0.004902 = history; 80 epochs (cap reached: True)"
+  },
+  "AE latent 64 seed 2026: settings and checkpoint": {
+    "pass": true,
+    "detail": "results/ae_latent64_seed2026_es80: conv AE, BCE, latent 64, seed 2026, batch 128, lr 0.001, max 80, patience 10; split ok; best epoch 80, reload BCE 200.6591 MSE 0.004950 = history; 80 epochs (cap reached: True)"
+  },
+  "tables contain exactly the expected runs": {
+    "pass": true,
+    "detail": "beta table 9 runs, latent table 18 runs; each (beta, seed) / (latent, model, seed) exactly once"
+  },
+  "metric reductions": {
+    "pass": true,
+    "detail": "BCE = per-image sum over 784 pixels then mean; KL = per-image sum over latent dims then mean; objective = BCE + beta\u00b7KL; MSE per pixel = total squared error / (images x 784): beta 0.5: total 529.1241 vs 529.1241; beta 1: total 529.1346 vs 529.1346; beta 2: total 529.1556 vs 529.1557; evaluate() MSE 0.157075 vs 0.157075"
+  },
+  "test set unused": {
+    "pass": true,
+    "detail": "vae.py, autoencoder.py and b2_study.py never read data['test']"
+  },
+  "reused runs verified": {
+    "pass": true,
+    "detail": "beta-1 seed-42 VAE: re-run with the current vae.py gives identical weights, samples, KL per dim and losses (history.csv differs only in wall-clock epoch_time_s); B.1 conv/BCE seeds 123/2026 = autoencoder.py runs exactly"
+  },
+  "earlier results unchanged": {
+    "pass": true,
+    "detail": "217 files from earlier stages, changed: none"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "reused_run": "Milestone2/results/ae_latent16_seed42_es80",
+  "as": "conv / bce / latent 16 / seed 42 / max 80 epochs / patience 10",
+  "verification": "re-ran with ae_b1.py --arch conv --loss bce --seed 42 (same batch 128, Adam 1e-3, 80/10): all 81 history rows (running train BCE, train/val BCE and MSE) identical; best epoch 78 in both; best.pt weights bit-identical",
+  "note": "the reused run's history has no MAE column; its MAE is evaluated from best.pt like every other run"
+}

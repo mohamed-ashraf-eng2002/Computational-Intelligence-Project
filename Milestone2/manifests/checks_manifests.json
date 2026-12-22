@@ -1,0 +1,47 @@
+{
+  "all_passed": true,
+  "results": [
+    {
+      "manifest": "results_snapshot_1_2026-12-22T0010.sha256",
+      "passed": true,
+      "detail": "50 files; missing 0; changed 0",
+      "missing": [],
+      "changed": []
+    },
+    {
+      "manifest": "results_snapshot_2_before_b1.sha256",
+      "passed": true,
+      "detail": "141 files; missing 0; changed 0",
+      "missing": [],
+      "changed": []
+    },
+    {
+      "manifest": "results_snapshot_3_before_b2.sha256",
+      "passed": true,
+      "detail": "217 files; missing 0; changed 0",
+      "missing": [],
+      "changed": []
+    },
+    {
+      "manifest": "results_snapshot_4_before_test.sha256",
+      "passed": true,
+      "detail": "633 files; missing 0; changed 0",
+      "missing": [],
+      "changed": []
+    },
+    {
+      "manifest": "selection_record_at_freeze.sha256",
+      "passed": true,
+      "detail": "2 files; missing 0; changed 0",
+      "missing": [],
+      "changed": []
+    },
+    {
+      "manifest": "final_results_before_report_v2.sha256",
+      "passed": true,
+      "detail": "4 files; missing 0; changed 0",
+      "missing": [],
+      "changed": []
+    }
+  ]
+}

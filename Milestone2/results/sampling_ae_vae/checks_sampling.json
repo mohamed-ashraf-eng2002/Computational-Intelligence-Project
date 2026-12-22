@@ -1,0 +1,110 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "ae16 seed-42 checkpoint matches frozen hash",
+      "passed": true,
+      "detail": "b0635dd986fa078f"
+    },
+    {
+      "check": "vae16 seed-42 checkpoint matches frozen hash",
+      "passed": true,
+      "detail": "b9362a45971bc764"
+    },
+    {
+      "check": "fit used the 48,000 training-split images",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "training and validation indices disjoint",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "sampling script loads only the training set (no train=False / test access)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "independent NumPy re-fit gives the same mean and covariance",
+      "passed": true,
+      "detail": "max |dm| 9.08e-10, max |dC| 6.48e-09"
+    },
+    {
+      "check": "no regularization needed: Cholesky of C succeeds and jitter_added = 0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "L L^T reproduces C",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "covariance positive definite",
+      "passed": true,
+      "detail": "eigenvalues 0.345 .. 37"
+    },
+    {
+      "check": "eps is the fixed seed-2026 draw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "VAE codes = eps",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "AE codes = m + eps L^T",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "z_ae finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "z_vae finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ae samples: shape 64x1x28x28, finite, pixels in [0, 1]",
+      "passed": true,
+      "detail": "min 0.0000, max 1.0000"
+    },
+    {
+      "check": "vae samples: shape 64x1x28x28, finite, pixels in [0, 1]",
+      "passed": true,
+      "detail": "min 0.0000, max 0.9910"
+    },
+    {
+      "check": "regenerated files byte-identical",
+      "passed": true,
+      "detail": "all 6"
+    },
+    {
+      "check": "run_info hashes match the saved files",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "VAE samples match the existing seed-42 VAE sample tensor (GPU vs CPU decoding)",
+      "passed": true,
+      "detail": "max 1.07e-03, mean 2.68e-05"
+    },
+    {
+      "check": "633 result files hashed before the test evaluation unchanged (results_snapshot_4_before_test.sha256)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "4 final selection and test result files unchanged (final_results_before_report_v2.sha256)",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

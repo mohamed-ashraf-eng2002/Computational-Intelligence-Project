@@ -1,0 +1,60 @@
+{
+  "model": "ConvVAE",
+  "latent_dim": 64,
+  "parameters": 642945,
+  "seed": 42,
+  "batch_size": 128,
+  "max_epochs": 80,
+  "patience": 10,
+  "epochs_run": 80,
+  "stopped_early": false,
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "loss": "total = BCE + KL; BCE summed over 784 pixels and KL summed over latent dims, both mean over images (nats/image); beta = 1",
+  "selection": "lowest validation total (BCE + KL, fixed evaluation noise)",
+  "initial_val_total": 597.0077,
+  "best_epoch": 78,
+  "best_val": {
+    "val_total": 238.8419,
+    "val_bce": 221.1568,
+    "val_kl": 17.6851,
+    "val_bce_mean_z": 214.9683,
+    "val_mse_mean_z": 0.011013,
+    "val_active_dims": 24
+  },
+  "final_val_total": 238.8755,
+  "mean_epoch_time_s": 0.757,
+  "eval_noise_seed": 1234,
+  "sample_seed": 2026,
+  "split": {
+    "split_file": "Milestone1/artifacts/split_seed42.pt",
+    "split_sha256": "11926da05eb1f97f07516f36e69b86cb67e4dec7b1eaa745881d8ee64e31f5d8",
+    "n_train": 48000,
+    "n_val": 12000,
+    "n_test": 10000,
+    "indices_disjoint": true,
+    "indices_cover_0_to_59999": true,
+    "val_per_class": [
+      1159,
+      1164,
+      1253,
+      1172,
+      1240,
+      1261,
+      1195,
+      1212,
+      1151,
+      1193
+    ],
+    "pixel_min": 0.0,
+    "pixel_max": 1.0
+  },
+  "test_set_used": false,
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "cudnn": 92600,
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  }
+}

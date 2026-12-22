@@ -1,0 +1,43 @@
+{
+  "ae_checkpoint": "results/ae_latent16_seed42_es80/best.pt",
+  "ae_sha256": "b0635dd986fa078f86215e479826f77a1454023d944c4f44aaef07a6aa7e561c",
+  "vae_checkpoint": "results/vae_latent16_seed42_es80/best.pt",
+  "vae_sha256": "b9362a45971bc764016c3c193638818b22d3bafa41ae5157c2833bf6f3248841",
+  "fit_images": "training split only",
+  "n_codes": 48000,
+  "train_idx_sha256": "dd84bea3b7fc15ff23593aea5c76fb4ca1dd56b67adf1d427ce7c18177308696",
+  "fit": "full-covariance Gaussian, float64, unbiased covariance (torch.cov)",
+  "regularization_rule": "add 1e-06 * trace(C)/16 * I only if Cholesky fails",
+  "jitter_added": 0.0,
+  "cov_eigenvalues_min_max": [
+    0.3449099665655702,
+    37.01343005657352
+  ],
+  "cov_condition_number": 107.31330968812976,
+  "code_mean_norm": 6.712560183084884,
+  "code_std_per_dim": [
+    2.4277401720021743,
+    2.130152636361798,
+    2.82274980534257,
+    1.6105583217179447,
+    2.2263494675539937,
+    3.0996608670466697,
+    2.4230564498440854,
+    1.856001891506002,
+    2.1940299708136237,
+    3.192924716331311,
+    3.851367440320532,
+    2.081430639014499,
+    2.839508886312282,
+    4.032658213680294,
+    3.133203277819216,
+    2.12565575612286
+  ],
+  "sample_seed": 2026,
+  "n_samples": 64,
+  "eps": "torch.randn(64, 16, generator=torch.Generator().manual_seed(2026)), shared by both models",
+  "ae_codes": "z = mean + eps @ chol.T",
+  "vae_codes": "z = eps (prior N(0, I))",
+  "device": "cpu, torch.use_deterministic_algorithms(True), 1 thread",
+  "torch": "2.15.0+cu132"
+}

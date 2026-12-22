@@ -1,0 +1,3 @@
+model,best_epoch,selected_by,val_reconstruction_bce,val_mse_per_pixel,val_kl,val_total
+AE,78,val BCE,211.1619,0.009529,,
+VAE (z = mu),78,val BCE + KL,215.4533,0.011243,16.9514,238.1746

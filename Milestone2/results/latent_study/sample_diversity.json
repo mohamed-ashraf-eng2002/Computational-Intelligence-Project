@@ -1,0 +1,21 @@
+{
+  "real_val_mean_pairwise_L2": 10.88,
+  "vae_samples": {
+    "2": {
+      "mean_pairwise_L2": 9.88,
+      "ratio_to_real": 0.91,
+      "near_duplicate_pairs": 5
+    },
+    "16": {
+      "mean_pairwise_L2": 9.48,
+      "ratio_to_real": 0.87,
+      "near_duplicate_pairs": 0
+    },
+    "64": {
+      "mean_pairwise_L2": 8.68,
+      "ratio_to_real": 0.8,
+      "near_duplicate_pairs": 0
+    }
+  },
+  "note": "Coarse collapse check only: pixel-space spread of 64 prior samples vs 64 random validation images. It does not measure sample quality."
+}

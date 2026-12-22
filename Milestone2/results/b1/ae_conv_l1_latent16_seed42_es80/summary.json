@@ -1,0 +1,56 @@
+{
+  "arch": "conv",
+  "loss": "l1",
+  "latent_dim": 16,
+  "parameters": 141073,
+  "seed": 42,
+  "batch_size": 128,
+  "max_epochs": 80,
+  "patience": 10,
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "epochs_run": 80,
+  "stopped_early": false,
+  "reached_epoch_cap": true,
+  "loss_definition": "l1 summed over 784 pixels, mean over images",
+  "selection": "lowest validation l1 (the run's own training loss)",
+  "best_epoch": 80,
+  "best_val": {
+    "val_obj": 35.0575,
+    "val_bce": 224.4343,
+    "val_mse": 0.010152,
+    "val_mae": 0.044716
+  },
+  "mean_epoch_time_s": 0.508,
+  "split": {
+    "split_file": "Milestone1/artifacts/split_seed42.pt",
+    "split_sha256": "11926da05eb1f97f07516f36e69b86cb67e4dec7b1eaa745881d8ee64e31f5d8",
+    "n_train": 48000,
+    "n_val": 12000,
+    "n_test": 10000,
+    "indices_disjoint": true,
+    "indices_cover_0_to_59999": true,
+    "val_per_class": [
+      1159,
+      1164,
+      1253,
+      1172,
+      1240,
+      1261,
+      1195,
+      1212,
+      1151,
+      1193
+    ],
+    "pixel_min": 0.0,
+    "pixel_max": 1.0
+  },
+  "test_set_used": false,
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "cudnn": 92600,
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  }
+}

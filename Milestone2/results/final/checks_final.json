@@ -1,0 +1,30 @@
+{
+  "selection frozen before test": {
+    "pass": true,
+    "detail": "selection_record.json sha256 bd9e62b71693e8ca... unchanged; written 2026-12-22T01:27:34, test evaluated 2026-12-22T01:28:13"
+  },
+  "test evaluation read exactly the frozen checkpoints": {
+    "pass": true,
+    "detail": "9 rows (ae16 / vae16 / ae64 x seeds 42, 123, 2026), each once; every row's checkpoint path and loaded-bytes sha256 equal the frozen record; checkpoint files unchanged"
+  },
+  "per-seed CSV matches JSON": {
+    "pass": true,
+    "detail": "test_results_per_seed.csv has the same 9 rows as test_results.json"
+  },
+  "test rows internally consistent": {
+    "pass": true,
+    "detail": "VAE: BCE + KL = sampled BCE + KL; z = \u03bc BCE and MSE agree between evaluate_frozen() and vae.evaluate()"
+  },
+  "metric definitions (validation set)": {
+    "pass": true,
+    "detail": "for all 9 frozen checkpoints evaluate_frozen() reproduces the logged validation values at the best epoch (largest difference = 1.00 x half a unit of the last logged decimal, i.e. equal up to rounding) and an independent float64 implementation of BCE/image, MSE/pixel, MAE/pixel, sampled-z BCE, KL and BCE + KL with the same noise (max relative difference 3.3e-08)"
+  },
+  "no training in test evaluation": {
+    "pass": true,
+    "detail": "test_eval.py has no optimizer, backward pass or torch.save; models are only evaluated"
+  },
+  "training results unaffected": {
+    "pass": true,
+    "detail": "633 result files from before the test evaluation byte-identical; files added outside results/final: none; removed: none"
+  }
+}

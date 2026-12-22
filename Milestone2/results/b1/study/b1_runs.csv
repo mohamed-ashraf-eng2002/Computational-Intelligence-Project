@@ -1,0 +1,16 @@
+arch,loss,seed,directory,best_epoch,epochs_run,reached_epoch_cap,parameters,time_per_epoch_s,val_bce,val_mse,val_mae,val_own_loss
+conv,bce,42,results/ae_latent16_seed42_es80,78,80,True,141073,0.643,211.1619,0.009529,0.047092,211.1619
+conv,bce,123,results/b1/ae_conv_bce_latent16_seed123_es80,80,80,True,141073,0.526,210.9544,0.009437,0.046714,210.9544
+conv,bce,2026,results/b1/ae_conv_bce_latent16_seed2026_es80,80,80,True,141073,0.521,211.0321,0.009478,0.046995,211.0321
+mlp,bce,42,results/b1/ae_mlp_bce_latent16_seed42_es80,79,80,True,472608,0.493,213.3448,0.01028,0.050602,213.3448
+mlp,bce,123,results/b1/ae_mlp_bce_latent16_seed123_es80,76,80,True,472608,0.461,213.069,0.010168,0.05018,213.069
+mlp,bce,2026,results/b1/ae_mlp_bce_latent16_seed2026_es80,80,80,True,472608,0.421,212.7889,0.010062,0.049766,212.7889
+deepconv,bce,42,results/b1/ae_deepconv_bce_latent16_seed42_es80,78,80,True,233425,1.013,208.4368,0.008499,0.043326,208.4368
+deepconv,bce,123,results/b1/ae_deepconv_bce_latent16_seed123_es80,80,80,True,233425,0.984,208.5421,0.008539,0.043687,208.5421
+deepconv,bce,2026,results/b1/ae_deepconv_bce_latent16_seed2026_es80,77,80,True,233425,0.983,208.6229,0.008573,0.04379,208.6229
+conv,mse,42,results/b1/ae_conv_mse_latent16_seed42_es80,78,80,True,141073,0.49,213.7485,0.009405,0.046784,7.3738
+conv,mse,123,results/b1/ae_conv_mse_latent16_seed123_es80,80,80,True,141073,0.489,213.4626,0.009299,0.046396,7.2906
+conv,mse,2026,results/b1/ae_conv_mse_latent16_seed2026_es80,80,80,True,141073,0.535,213.3542,0.009335,0.046731,7.319
+conv,l1,42,results/b1/ae_conv_l1_latent16_seed42_es80,80,80,True,141073,0.508,224.4343,0.010152,0.044716,35.0575
+conv,l1,123,results/b1/ae_conv_l1_latent16_seed123_es80,80,80,True,141073,0.506,226.3559,0.010066,0.044253,34.6943
+conv,l1,2026,results/b1/ae_conv_l1_latent16_seed2026_es80,80,80,True,141073,0.517,225.3451,0.010068,0.044373,34.7884

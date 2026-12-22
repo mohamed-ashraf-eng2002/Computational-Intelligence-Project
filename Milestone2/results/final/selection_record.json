@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-22",
+  "written_at": "2026-12-22T01:27:34",
+  "basis": "validation results only (12,000-image validation split); no test image has been evaluated by any model",
+  "split_sha256": "11926da05eb1f97f07516f36e69b86cb67e4dec7b1eaa745881d8ee64e31f5d8",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "training_settings": "Adam lr 0.001, batch 128, at most 80 epochs, patience 10; checkpoint = lowest validation value of each run's own objective",
+  "configurations": {
+    "ae16": {
+      "role": "matched-comparison AE",
+      "model": "ConvAutoencoder (Conv 32/64 stride 2 -> Linear 3136->16; mirrored decoder, sigmoid)",
+      "latent_dim": 16,
+      "loss": "BCE summed over 784 pixels, mean over images",
+      "reason": "Standard convolutional AE at the same latent size and widths as the VAE, so the AE/VAE comparison differs only in the probabilistic encoder and the KL term.",
+      "checkpoints": {
+        "42": {
+          "directory": "results/ae_latent16_seed42_es80",
+          "checkpoint": "results/ae_latent16_seed42_es80/best.pt",
+          "best_pt_sha256": "b0635dd986fa078f86215e479826f77a1454023d944c4f44aaef07a6aa7e561c",
+          "summary_sha256": "c7ab7555fcf08f7ffafdd18fb17aede1d32fcdaa3f71081a816e1586a9e0ef7f",
+          "history_sha256": "40cb8b93539e92a57f7074c843e06ae49202464aa7cfa515c7a52472472c2d5a",
+          "best_epoch": 78,
+          "epochs_run": 80,
+          "stopped_early": false,
+          "validation_at_best": {
+            "val_bce": 211.1619,
+            "val_mse": 0.009529
+          }
+        },
+        "123": {
+          "directory": "results/b1/ae_conv_bce_latent16_seed123_es80",
+          "checkpoint": "results/b1/ae_conv_bce_latent16_seed123_es80/best.pt",
+          "best_pt_sha256": "fcefe421e8e73b953f1efd8e51991d850735f4dcfad6f7c5c910720c22732512",
+          "summary_sha256": "d4e5f8996b5f893304575057b29419e0cc27b0a2f7b8607af9e78dca84fc08ae",
+          "history_sha256": "c94d131a47034686096eefa2797f1af1777ada0cb2c89a657db6c395a31ff8d1",
+          "best_epoch": 80,
+          "epochs_run": 80,
+          "stopped_early": false,
+          "validation_at_best": {
+            "val_obj": 210.9544,
+            "val_bce": 210.9544,
+            "val_mse": 0.009437,
+            "val_mae": 0.046714
+          }
+        },
+        "2026": {
+          "directory": "results/b1/ae_conv_bce_latent16_seed2026_es80",
+          "checkpoint": "results/b1/ae_conv_bce_latent16_seed2026_es80/best.pt",
+          "best_pt_sha256": "f893ef3c35783c56ff2df455035b510945fc5080ecfdc24b1baf220ff2b5e404",
+          "summary_sha256": "94d9cc36dacb473c208231e629c783e9603557e157b8e85db35a711fc19b19b6",
+          "history_sha256": "210ea890330cd143bc337a90563de08bbecd27aabae0a13c44cde97e7f833544",
+          "best_epoch": 80,
+          "epochs_run": 80,
+          "stopped_early": false,
+          "validation_at_best": {
+            "val_obj": 211.0321,
+            "val_bce": 211.0321,
+            "val_mse": 0.009478,
+            "val_mae": 0.046995
+          }
+        }
+      }
+    },
+    "vae16": {
+      "role": "matched-comparison VAE",
+      "model": "ConvVAE (same conv widths; separate mu / logvar heads 3136->16; same decoder)",
+      "latent_dim": 16,
+      "beta": 1.0,
+      "loss": "BCE + 1.0 * KL (negative ELBO)",
+      "reason": "Latent 16 rather than 64: latent 64 gave no consistent validation reconstruction gain across seeds (recon BCE from mu 215.30 \u00b1 0.15 at 16 vs 215.11 \u00b1 0.34 at 64; lower at 64 in 2/3 seeds) and used only [24, 24, 24] of 64 dimensions. beta = 1 is the standard VAE; beta 0.5 and 2 remain KL-weight experiments.",
+      "checkpoints": {
+        "42": {
+          "directory": "results/vae_latent16_seed42_es80",
+          "checkpoint": "results/vae_latent16_seed42_es80/best.pt",
+          "best_pt_sha256": "b9362a45971bc764016c3c193638818b22d3bafa41ae5157c2833bf6f3248841",
+          "summary_sha256": "24b1c452e6b1befc72bb02cac7d57cf7c7e93cd5169067e683ba8c0c7a69e692",
+          "history_sha256": "c7016bc1528b9238ddb84b95fb8683f8deee9aaba557378d31d31fc0aa7c8d95",
+          "best_epoch": 78,
+          "epochs_run": 80,
+          "stopped_early": false,
+          "validation_at_best": {
+            "val_total": 238.1746,
+            "val_bce": 221.2233,
+            "val_kl": 16.9514,
+            "val_bce_mean_z": 215.4533,
+            "val_mse_mean_z": 0.011243,
+            "val_active_dims": 16
+          }
+        },
+        "123": {
+          "directory": "results/vae_latent16_seed123_es80",
+          "checkpoint": "results/vae_latent16_seed123_es80/best.pt",
+          "best_pt_sha256": "6cd1c416ff926aaab3293f5ffabcb9bd3649f65474f482249ceecad113759777",
+          "summary_sha256": "d9eef5492b682196ef9e1222beb2c74b7a03c8ec43ba25b7e7af30159c6f19d1",
+          "history_sha256": "4f22f12efe23a18dfd6a90a2ea85a5c78c283aa1938aec24d35b0fc62420c913",
+          "best_epoch": 79,
+          "epochs_run": 80,
+          "stopped_early": false,
+          "validation_at_best": {
+            "val_total": 237.9559,
+            "val_bce": 220.5329,
+            "val_kl": 17.4229,
+            "val_bce_mean_z": 215.1605,
+            "val_mse_mean_z": 0.011144,
+            "val_active_dims": 16
+          }
+        },
+        "2026": {
+          "directory": "results/vae_latent16_seed2026_es80",
+          "checkpoint": "results/vae_latent16_seed2026_es80/best.pt",
+          "best_pt_sha256": "0909386d601cdc29f0c8b45f37d2d54d92f9b0e797a5c8774c5190b362c28002",
+          "summary_sha256": "d96535afb9ec8516c9c3bd4a07cf683b1f28ebea852fdf3af4f9646b72288f94",
+          "history_sha256": "a7c4641eabb975f4a83cd131611958784060c5bb3daab6263bc97bbb7c3f2e80",
+          "best_epoch": 76,
+          "epochs_run": 80,
+          "stopped_early": false,
+          "validation_at_best": {
+            "val_total": 238.0526,
+            "val_bce": 220.8677,
+            "val_kl": 17.1849,
+            "val_bce_mean_z": 215.2931,
+            "val_mse_mean_z": 0.011184,
+            "val_active_dims": 16
+          }
+        }
+      }
+    },
+    "ae64": {
+      "role": "higher-reconstruction AE",
+      "model": "ConvAutoencoder, latent 64",
+      "latent_dim": 64,
+      "loss": "BCE summed over 784 pixels, mean over images",
+      "reason": "Lowest validation reconstruction BCE among the AE latent-size runs (200.59 \u00b1 0.07 at 64 vs 211.05 \u00b1 0.10 at 16 and 256.84 \u00b1 0.89 at 2). Reported separately from the matched latent-16 comparison.",
+      "checkpoints": {
+        "42": {
+          "directory": "results/ae_latent64_seed42_es80",
+          "checkpoint": "results/ae_latent64_seed42_es80/best.pt",
+          "best_pt_sha256": "63e9566fe9763a856223de5bc94ad300e44e16b5a0ad6c03d9304757c0e8fb87",
+          "summary_sha256": "3d56ef41e4aa0733617e748bc871f4b6d52da0f84d4c77e100bff4499ebc80e3",
+          "history_sha256": "008ba7430027663fe0f66847d62836223497879be80c3b283213d6a9e9ecf9da",
+          "best_epoch": 78,
+          "epochs_run": 80,
+          "stopped_early": false,
+          "validation_at_best": {
+            "val_bce": 200.5862,
+            "val_mse": 0.004931
+          }
+        },
+        "123": {
+          "directory": "results/ae_latent64_seed123_es80",
+          "checkpoint": "results/ae_latent64_seed123_es80/best.pt",
+          "best_pt_sha256": "7882150613d6f0c77032115bc1d9f69a8559ea721b0be190532fcfbd93503920",
+          "summary_sha256": "6c5cdf1fb98c9ab1954e36156f4c3511b856b49db9da4affdc93016cf17bd632",
+          "history_sha256": "70e0d922de2ef816bfbf068d5843499c8410f57bf3465581e67df592153e0e5d",
+          "best_epoch": 79,
+          "epochs_run": 80,
+          "stopped_early": false,
+          "validation_at_best": {
+            "val_bce": 200.5112,
+            "val_mse": 0.004902
+          }
+        },
+        "2026": {
+          "directory": "results/ae_latent64_seed2026_es80",
+          "checkpoint": "results/ae_latent64_seed2026_es80/best.pt",
+          "best_pt_sha256": "de6fb5e2441ba497fff56d4b5e7b05fc509d19d1b3fdc4c6cddafe5ce68e43b3",
+          "summary_sha256": "aceb25262ef3368357e1a668a55abdc1ed268efae3ba7bf33b00c57e7b03ffb4",
+          "history_sha256": "157439bfb97e0b45ab9c5ffd9667d09e40184e02c1527202a819529e5a05923f",
+          "best_epoch": 80,
+          "epochs_run": 80,
+          "stopped_early": false,
+          "validation_at_best": {
+            "val_bce": 200.6591,
+            "val_mse": 0.00495
+          }
+        }
+      }
+    }
+  },
+  "not_selected": {
+    "vae_beta0.5": "KL-weight experiment",
+    "vae_beta2": "KL-weight experiment",
+    "vae_latent2/64, ae_latent2": "latent-size study runs",
+    "mlp / deepconv AEs, MSE / L1 AEs": "Part B.1 study runs"
+  },
+  "validation_evidence": {
+    "ae_latent_runs_val_recon_bce": {
+      "2": "256.84 \u00b1 0.89",
+      "16": "211.05 \u00b1 0.10",
+      "64": "200.59 \u00b1 0.07"
+    },
+    "vae_latent_runs_val_recon_bce_mean_z": {
+      "2": "256.15 \u00b1 0.85",
+      "16": "215.30 \u00b1 0.15",
+      "64": "215.11 \u00b1 0.34"
+    },
+    "vae_latent_runs_val_mse": {
+      "2": "0.02917 \u00b1 0.00042",
+      "16": "0.01119 \u00b1 0.00005",
+      "64": "0.01107 \u00b1 0.00012"
+    },
+    "vae_active_dims_per_seed": {
+      "2": [
+        2,
+        2,
+        2
+      ],
+      "16": [
+        16,
+        16,
+        16
+      ],
+      "64": [
+        24,
+        24,
+        24
+      ]
+    },
+    "vae64_better_than_vae16_recon_bce_per_seed": {
+      "42": true,
+      "123": true,
+      "2026": false
+    }
+  },
+  "beta_study_validation_note": "beta runs: beta 0.5: recon BCE (mu) 212.42 \u00b1 0.08, KL 24.28 \u00b1 0.31; beta 1: recon BCE (mu) 215.30 \u00b1 0.15, KL 17.19 \u00b1 0.24; beta 2: recon BCE (mu) 221.67 \u00b1 0.13, KL 10.91 \u00b1 0.25",
+  "test_protocol": "Each frozen checkpoint is evaluated exactly once on the 10,000-image test set with test_eval.py; no training or change of selection afterwards."
+}
