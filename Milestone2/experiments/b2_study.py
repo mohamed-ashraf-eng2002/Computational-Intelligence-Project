@@ -14,7 +14,7 @@
 2. latent-size table over seeds 42 / 123 / 2026 for AE and VAE (beta = 1) at latent sizes 2, 16 and 64, mean ± std.
    -> results/latent_study/three_seeds/   (the seed-42 table and 2-D plots in results/latent_study/ are kept as they are)
 
-The test set is not used. Usage (from the repository root):  .venv/bin/python Milestone2/b2_study.py
+The test set is not used. Usage (from the repository root):  .venv/bin/python Milestone2/experiments/b2_study.py
 """
 import csv
 import json
@@ -24,7 +24,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 import autoencoder as ae  # noqa: E402
 import vae as vaem  # noqa: E402
 from common import CLASSES, M2_DIR, check_split, get_device, load_data  # noqa: E402

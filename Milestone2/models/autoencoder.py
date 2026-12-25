@@ -15,9 +15,9 @@ Optimizer: Adam, lr 1e-3, betas (0.9, 0.999), no weight decay, no schedule.
 The best checkpoint is the epoch with the lowest validation BCE. The test set is not used.
 
 Usage (from the repository root):
-    .venv/bin/python Milestone2/autoencoder.py                      # baseline: latent 16, seed 42, batch 128, 30 epochs
-    .venv/bin/python Milestone2/autoencoder.py --latent 32 --out Milestone2/results/ae_latent32_seed42
-    .venv/bin/python Milestone2/autoencoder.py --epochs 80 --patience 10 --out Milestone2/results/ae_latent16_seed42_es80
+    .venv/bin/python Milestone2/models/autoencoder.py                      # baseline: latent 16, seed 42, batch 128, 30 epochs
+    .venv/bin/python Milestone2/models/autoencoder.py --latent 32 --out Milestone2/results/ae_latent32_seed42
+    .venv/bin/python Milestone2/models/autoencoder.py --epochs 80 --patience 10 --out Milestone2/results/ae_latent16_seed42_es80
 With --patience P, training stops after P consecutive epochs without a new lowest validation BCE
 (--epochs is then the maximum). Without --patience every epoch is run (the 30-epoch baseline).
 """
@@ -34,7 +34,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 from common import CLASSES, M2_DIR, REPO, check_split, get_device, load_data, set_determinism  # noqa: E402
 
 

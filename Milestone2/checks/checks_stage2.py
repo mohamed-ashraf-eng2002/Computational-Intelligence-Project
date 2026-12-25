@@ -1,7 +1,7 @@
 """Stage-2 checks: extended AE (80 epochs max, patience 10) and VAE (latent 16).
 
 Usage (from the repository root, after autoencoder.py, vae.py and compare.py have run):
-    .venv/bin/python Milestone2/checks_stage2.py
+    .venv/bin/python Milestone2/checks/checks_stage2.py
 
 Checks the Milestone 1 split is still used, model shapes and output ranges, gradients through both VAE
 latent heads (also from the reconstruction term alone, i.e. through the reparameterization), determinism,
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 import autoencoder as ae  # noqa: E402
 import vae as vaem  # noqa: E402
 from common import M2_DIR, SPLIT_SHA256, check_split, get_device, load_data, set_determinism  # noqa: E402
@@ -53,7 +53,7 @@ def main():
            and (f["n_train"], f["n_val"], f["n_test"]) == (48000, 12000, 10000),
            f"sha256 {SPLIT_SHA256[:16]}... in both runs' summaries; train/val/test {f['n_train']}/{f['n_val']}/{f['n_test']}")
     record("test set not used", all(s["test_set_used"] is False for s in sums.values()) and
-           all("data[\"test\"]" not in (M2_DIR / p).read_text() for p in ("autoencoder.py", "vae.py", "compare.py")),
+           all("data[\"test\"]" not in (M2_DIR / p).read_text() for p in ("models/autoencoder.py", "models/vae.py", "experiments/compare.py")),
            "summaries say test_set_used = false; training/comparison code never reads data['test']")
 
     # baseline preserved

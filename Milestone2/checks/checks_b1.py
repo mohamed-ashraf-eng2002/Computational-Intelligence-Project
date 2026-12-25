@@ -1,7 +1,7 @@
 """Checks for the Part B.1 studies (architecture and reconstruction loss, latent 16, seeds 42/123/2026).
 
 Usage (from the repository root, after b1_study.py):
-    .venv/bin/python Milestone2/checks_b1.py [--before <sha256 list of results/ made before this stage>]
+    .venv/bin/python Milestone2/checks/checks_b1.py [--before <sha256 list of results/ made before this stage>]
 
 Checks: split hash (file and every run's summary); every run directory complete and its saved configuration
 matching the study settings; checkpoint reloads reproduce the logged best validation values; history bookkeeping
@@ -19,7 +19,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 from ae_b1 import ARCHS, evaluate_all, train_loss  # noqa: E402
 from b1_study import ARCH_STUDY, LOSS_STUDY, SEEDS, directory  # noqa: E402
 from common import M2_DIR, SPLIT_FILE, SPLIT_SHA256, check_split, get_device, load_data, sha256  # noqa: E402
@@ -92,8 +92,8 @@ def main():
     record("training-loss reductions", all(rel(losses[k], manual_losses[k]) < 1e-4 for k in losses) and rel(ev["obj"], losses["mse"]) < 1e-4,
            "each loss = per-image sum over 784 pixels, then mean over images: " +
            ", ".join(f"{k} {losses[k]:.4f} vs {manual_losses[k]:.4f}" for k in losses))
-    record("test set unused", 'data["test"]' not in (M2_DIR / "ae_b1.py").read_text()
-           and 'data["test"]' not in (M2_DIR / "b1_study.py").read_text(), "ae_b1.py and b1_study.py never read data['test']")
+    record("test set unused", 'data["test"]' not in (M2_DIR / "models" / "ae_b1.py").read_text()
+           and 'data["test"]' not in (M2_DIR / "experiments" / "b1_study.py").read_text(), "ae_b1.py and b1_study.py never read data['test']")
     rc = json.loads((R / "b1" / "reuse_check.json").read_text())
     record("reused run documented", "bit-identical" in rc["verification"], rc["verification"][:120] + "...")
 

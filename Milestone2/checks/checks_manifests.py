@@ -4,14 +4,14 @@ The manifests are byte-for-byte copies of hash lists written during the study (s
 "<sha256>  <path>"; paths are relative to the base folder given in MANIFESTS below. A missing manifest, a missing file
 or a changed file is a failure. Writes manifests/checks_manifests.json.
 
-Usage (from the repository root):  .venv/bin/python Milestone2/checks_manifests.py
+Usage (from the repository root):  .venv/bin/python Milestone2/checks/checks_manifests.py
 """
 import hashlib
 import json
 import sys
 from pathlib import Path
 
-M2 = Path(__file__).resolve().parent
+M2 = Path(__file__).resolve().parents[1]
 REPO = M2.parent
 DIR = M2 / "manifests"
 # manifest file -> folder its paths are relative to

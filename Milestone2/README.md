@@ -1,7 +1,18 @@
 # CSE473 Milestone 2: Autoencoder (B.1) and VAE (B.2)
 
-Stage 1 (this folder so far): a convolutional autoencoder baseline with a 16-dimensional latent vector.
-The VAE and the latent-size comparison come after the baseline has been reviewed.
+## Folder layout
+
+| Folder | Contents |
+|---|---|
+| `models/` | shared helpers (`common.py`: data, split, seeds) and the models with their training loops: `autoencoder.py` (conv AE), `vae.py` (VAE), `ae_b1.py` (AE architecture and loss variants) |
+| `experiments/` | studies and analysis: `compare.py`, `latent_study.py`, `b1_study.py`, `b2_study.py`, `final_selection.py`, `test_eval.py`, `ae_vae_sampling.py` |
+| `checks/` | one check script per stage (`checks.py`, `checks_stage2.py`, `checks_latent.py`, `checks_b1.py`, `checks_b2.py`, `checks_final.py`, `checks_sampling.py`) and `checks_manifests.py` |
+| `results/` | every run (config, history CSV, checkpoints, figures) and the study tables |
+| `manifests/` | SHA-256 lists of the results recorded at each stage |
+| `report/` | final report (PDF and DOCX) |
+
+All commands below are run from the repository root. Scripts were moved into these folders after the runs; only their import and file paths were updated, so file names
+recorded in `results/` refer to the same scripts.
 
 ## Data (identical to Milestone 1)
 
@@ -43,8 +54,8 @@ The VAE and the latent-size comparison come after the baseline has been reviewed
 From the repository root, with the environment in `.venv/` (see Environment below):
 
 ```bash
-.venv/bin/python Milestone2/autoencoder.py      # baseline: latent 16, seed 42, batch 128, 30 epochs, Adam 1e-3
-.venv/bin/python Milestone2/checks.py           # split, shapes, ranges, determinism and run checks
+.venv/bin/python Milestone2/models/autoencoder.py      # baseline: latent 16, seed 42, batch 128, 30 epochs, Adam 1e-3
+.venv/bin/python Milestone2/checks/checks.py           # split, shapes, ranges, determinism and run checks
 ```
 
 Outputs in `Milestone2/results/ae_latent16_seed42/`:
@@ -61,7 +72,7 @@ Outputs in `Milestone2/results/ae_latent16_seed42/`:
 
 ## Baseline results (latent 16, seed 42, measured)
 
-Run on 2026-12-16 with `.venv/bin/python Milestone2/autoencoder.py`; full log in `results/ae_latent16_seed42/train.log`.
+Run on 2026-12-16 with `.venv/bin/python Milestone2/models/autoencoder.py`; full log in `results/ae_latent16_seed42/train.log`.
 
 | Quantity | Value |
 |---|---|
@@ -92,10 +103,8 @@ matplotlib 3.11.2, on an NVIDIA RTX 4050 Laptop GPU.
 ```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cu132
-uv pip install --python .venv/bin/python -r Milestone2/requirements.txt   # pinned versions (numpy, matplotlib, report tools)
+uv pip install --python .venv/bin/python -r Milestone2/requirements.txt   # pinned versions
 ```
-
-The report build also needs LibreOffice (`soffice`) and poppler-utils (`pdftotext`) on PATH.
 
 ## Stage 2: extended AE and VAE (latent 16)
 
@@ -104,10 +113,10 @@ The 30-epoch baseline in `results/ae_latent16_seed42/` is kept unchanged (its fi
 (re-run checked: identical losses and identical `best.pt` weights).
 
 ```bash
-.venv/bin/python Milestone2/autoencoder.py --epochs 80 --patience 10 --out Milestone2/results/ae_latent16_seed42_es80
-.venv/bin/python Milestone2/vae.py --epochs 80 --patience 10            # -> results/vae_latent16_seed42_es80
-.venv/bin/python Milestone2/compare.py                                  # -> results/comparison_ae_vae
-.venv/bin/python Milestone2/checks_stage2.py                            # -> results/checks_stage2.json
+.venv/bin/python Milestone2/models/autoencoder.py --epochs 80 --patience 10 --out Milestone2/results/ae_latent16_seed42_es80
+.venv/bin/python Milestone2/models/vae.py --epochs 80 --patience 10            # -> results/vae_latent16_seed42_es80
+.venv/bin/python Milestone2/experiments/compare.py                                  # -> results/comparison_ae_vae
+.venv/bin/python Milestone2/checks/checks_stage2.py                            # -> results/checks_stage2.json
 ```
 
 Both models: seed 42, batch size 128, Adam (lr 0.001), at most 80 epochs, early stopping after 10 epochs without a
@@ -168,11 +177,11 @@ Same split, seed 42, batch 128, Adam 0.001, at most 80 epochs, patience 10; one 
 
 ```bash
 for L in 2 64; do
-  .venv/bin/python Milestone2/autoencoder.py --latent $L --epochs 80 --patience 10 --out Milestone2/results/ae_latent${L}_seed42_es80
-  .venv/bin/python Milestone2/vae.py --latent $L --epochs 80 --patience 10
+  .venv/bin/python Milestone2/models/autoencoder.py --latent $L --epochs 80 --patience 10 --out Milestone2/results/ae_latent${L}_seed42_es80
+  .venv/bin/python Milestone2/models/vae.py --latent $L --epochs 80 --patience 10
 done
-.venv/bin/python Milestone2/latent_study.py        # table and figures -> results/latent_study/
-.venv/bin/python Milestone2/checks_latent.py --before <sha256 list of results before this stage>
+.venv/bin/python Milestone2/experiments/latent_study.py        # table and figures -> results/latent_study/
+.venv/bin/python Milestone2/checks/checks_latent.py --before <sha256 list of results before this stage>
 ```
 
 ### Validation results (each model's best checkpoint by its own objective)
@@ -220,9 +229,9 @@ with `ae_b1.py` reproduced all 81 history rows and bit-identical `best.pt` weigh
 All other runs are in `results/b1/ae_<arch>_<loss>_latent16_seed<S>_es80/`.
 
 ```bash
-.venv/bin/python Milestone2/ae_b1.py --arch {conv|mlp|deepconv} --loss {bce|mse|l1} --seed {42|123|2026} --epochs 80 --patience 10
-.venv/bin/python Milestone2/b1_study.py     # tables + separate figures -> results/b1/study/
-.venv/bin/python Milestone2/checks_b1.py --before <sha256 list of results before this stage>
+.venv/bin/python Milestone2/models/ae_b1.py --arch {conv|mlp|deepconv} --loss {bce|mse|l1} --seed {42|123|2026} --epochs 80 --patience 10
+.venv/bin/python Milestone2/experiments/b1_study.py     # tables + separate figures -> results/b1/study/
+.venv/bin/python Milestone2/checks/checks_b1.py --before <sha256 list of results before this stage>
 ```
 
 Architectures (`ae_b1.py`):
@@ -298,11 +307,11 @@ column differs. The Part B.1 conv/BCE runs at seeds 123 and 2026 are reproduced 
 they serve as the AE latent-16 runs (`results/b2/reuse_check.json`).
 
 ```bash
-.venv/bin/python Milestone2/vae.py --latent 16 --beta {0.5|2} --seed {42|123|2026}     # -> results/b2/vae_latent16_beta<B>_seed<S>_es80
-.venv/bin/python Milestone2/vae.py --latent {2|16|64} --seed {123|2026}                # -> results/vae_latent<L>_seed<S>_es80
-.venv/bin/python Milestone2/autoencoder.py --latent {2|64} --seed {123|2026} --epochs 80 --patience 10 --out Milestone2/results/ae_latent<L>_seed<S>_es80
-.venv/bin/python Milestone2/b2_study.py        # -> results/b2/beta_study/, results/latent_study/three_seeds/
-.venv/bin/python Milestone2/checks_b2.py --before <sha256 list of results before this stage>
+.venv/bin/python Milestone2/models/vae.py --latent 16 --beta {0.5|2} --seed {42|123|2026}     # -> results/b2/vae_latent16_beta<B>_seed<S>_es80
+.venv/bin/python Milestone2/models/vae.py --latent {2|16|64} --seed {123|2026}                # -> results/vae_latent<L>_seed<S>_es80
+.venv/bin/python Milestone2/models/autoencoder.py --latent {2|64} --seed {123|2026} --epochs 80 --patience 10 --out Milestone2/results/ae_latent<L>_seed<S>_es80
+.venv/bin/python Milestone2/experiments/b2_study.py        # -> results/b2/beta_study/, results/latent_study/three_seeds/
+.venv/bin/python Milestone2/checks/checks_b2.py --before <sha256 list of results before this stage>
 ```
 
 All runs: same split, BCE reconstruction term, Adam 0.001, batch 128, at most 80 epochs, patience 10. Each run's
@@ -403,8 +412,8 @@ the test results were not used to change any selection.
 ## Stage 7: AE vs VAE generated samples (latent 16, seed 42; no retraining)
 
 ```
-.venv/bin/python Milestone2/ae_vae_sampling.py     # -> results/sampling_ae_vae/ (refuses to overwrite)
-.venv/bin/python Milestone2/checks_sampling.py     # -> results/sampling_ae_vae/checks_sampling.json
+.venv/bin/python Milestone2/experiments/ae_vae_sampling.py     # -> results/sampling_ae_vae/ (refuses to overwrite)
+.venv/bin/python Milestone2/checks/checks_sampling.py     # -> results/sampling_ae_vae/checks_sampling.json
 ```
 
 - Uses the frozen `ae16` and `vae16` seed-42 checkpoints (sha256 checked against `results/final/selection_record.json`).
@@ -417,31 +426,27 @@ the test results were not used to change any selection.
   regeneration, VAE samples equal the stored seed-42 VAE samples up to GPU float noise, earlier/test results unchanged.
 - The test set is not used.
 
-Report: `report/build_report.py --version N` builds `CSE473_Milestone2_Report_vN.docx/.pdf`. The final report is v3
-(`report/CSE473_Milestone2_Report_v3.pdf`); the earlier drafts v1 and v2 were removed from the repository.
+Report: `report/CSE473_Milestone2_Report_v3.pdf` (editable `.docx` alongside).
 
-## Reproducing the checks and the report (from the repository root)
+## Reproducing the checks (from the repository root)
 
 Fashion-MNIST is downloaded automatically into `Milestone2/data/` (git-ignored). The fixed split is read from
-`Milestone1/artifacts/split_seed42.pt` (tracked). Training is not needed to check or rebuild anything: all runs,
+`Milestone1/artifacts/split_seed42.pt` (tracked). Training is not needed to run the checks: all runs,
 checkpoints and CSVs are in `Milestone2/results/`.
 
 ```bash
 # 1. results unchanged since each recorded snapshot (manifests/*.sha256; a missing manifest fails)
-.venv/bin/python Milestone2/checks_manifests.py
+.venv/bin/python Milestone2/checks/checks_manifests.py
 # 2. AE/VAE sampling stage (regenerates the samples in a temporary folder and compares bytes)
-.venv/bin/python Milestone2/checks_sampling.py
+.venv/bin/python Milestone2/checks/checks_sampling.py
 # 3. stage checks. NOTE: each one rewrites its own JSON report inside results/, which the manifests cover;
 #    run them on a copy of the repository if results/ must stay byte-identical.
-.venv/bin/python Milestone2/checks.py
-.venv/bin/python Milestone2/checks_stage2.py
-.venv/bin/python Milestone2/checks_latent.py --before Milestone2/manifests/results_snapshot_1_2026-12-22T0010.sha256
-.venv/bin/python Milestone2/checks_b1.py     --before Milestone2/manifests/results_snapshot_2_before_b1.sha256
-.venv/bin/python Milestone2/checks_b2.py     --before Milestone2/manifests/results_snapshot_3_before_b2.sha256
-.venv/bin/python Milestone2/checks_final.py  # default --before: manifests/results_snapshot_4_before_test.sha256
-# 4. report: refuses to overwrite an existing version; to rebuild v3, use a copy without the v3 files
-#    (CSE473_Milestone2_Report_v3.docx/.pdf, build_v3.json), or build a new version number
-.venv/bin/python Milestone2/report/build_report.py --version 3
+.venv/bin/python Milestone2/checks/checks.py
+.venv/bin/python Milestone2/checks/checks_stage2.py
+.venv/bin/python Milestone2/checks/checks_latent.py --before Milestone2/manifests/results_snapshot_1_2026-12-22T0010.sha256
+.venv/bin/python Milestone2/checks/checks_b1.py     --before Milestone2/manifests/results_snapshot_2_before_b1.sha256
+.venv/bin/python Milestone2/checks/checks_b2.py     --before Milestone2/manifests/results_snapshot_3_before_b2.sha256
+.venv/bin/python Milestone2/checks/checks_final.py  # default --before: manifests/results_snapshot_4_before_test.sha256
 ```
 
 Expected results: every check passes. `checks_final.py` verifies the 633 files of
@@ -449,9 +454,7 @@ Expected results: every check passes. `checks_final.py` verifies the 633 files o
 `manifests/selection_record_at_freeze.sha256`, and accepts additions outside `results/final` only for the 8 documented
 files of the later sampling stage (`results/sampling_ae_vae/`, hashes checked against its `run_info.json`). In `checks_latent.py` and `checks_b1.py` the reduction self-tests
 use an unseeded random model, so the numbers in their detail text change between runs while the checks still pass.
-Rebuilding v3 from a clean copy gives identical DOCX contents and PDF text, and the PDF link annotation for the
-GitHub URL (LibreOffice 7.3 here writes no PDF link annotations, so the build adds it with pypdf over the URL text).
 
 Re-training a run (not needed for the checks), for example:
-`.venv/bin/python Milestone2/vae.py --latent 16 --seed 42 --epochs 80 --patience 10 --out /tmp/vae_rerun`
+`.venv/bin/python Milestone2/models/vae.py --latent 16 --seed 42 --epochs 80 --patience 10 --out /tmp/vae_rerun`
 (always give a new `--out` folder so the recorded results are not overwritten; see the stage sections above).

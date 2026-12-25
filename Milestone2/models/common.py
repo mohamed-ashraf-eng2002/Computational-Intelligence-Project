@@ -13,7 +13,7 @@ from pathlib import Path
 
 import torch
 
-M2_DIR = Path(__file__).resolve().parent
+M2_DIR = Path(__file__).resolve().parents[1]
 REPO = M2_DIR.parent
 DATA_DIR = M2_DIR / "data"                                    # downloaded Fashion-MNIST (git-ignored)
 SPLIT_FILE = REPO / "Milestone1" / "artifacts" / "split_seed42.pt"

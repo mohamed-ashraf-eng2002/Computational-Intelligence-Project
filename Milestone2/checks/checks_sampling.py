@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 import ae_vae_sampling as S  # noqa: E402
 import checks_manifests as M  # noqa: E402
 import vae as vaem  # noqa: E402

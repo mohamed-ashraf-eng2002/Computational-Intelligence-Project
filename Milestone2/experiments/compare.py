@@ -8,7 +8,7 @@ The VAE's total (BCE + KL) is reported for the VAE only; it is not compared with
 Writes Milestone2/results/comparison_ae_vae/{comparison.json, comparison.csv, reconstructions_ae_vae.png}.
 The test set is not used.
 
-Usage (from the repository root):  .venv/bin/python Milestone2/compare.py
+Usage (from the repository root):  .venv/bin/python Milestone2/experiments/compare.py
 """
 import csv
 import json
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 import autoencoder as ae  # noqa: E402
 import vae as vaem  # noqa: E402
 from common import CLASSES, M2_DIR, check_split, get_device, load_data  # noqa: E402

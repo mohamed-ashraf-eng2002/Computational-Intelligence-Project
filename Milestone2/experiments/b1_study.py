@@ -13,7 +13,7 @@ MSE. Training losses of different scales are never compared directly. Mean ± sa
 Outputs in results/b1/study/: b1_runs.csv, b1_summary.csv, b1_tables.md, b1_results.json and separate figures.
 The test set is not used.
 
-Usage (from the repository root):  .venv/bin/python Milestone2/b1_study.py
+Usage (from the repository root):  .venv/bin/python Milestone2/experiments/b1_study.py
 """
 import csv
 import json
@@ -24,7 +24,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 from ae_b1 import ARCHS, evaluate_all, run_dir  # noqa: E402
 from common import CLASSES, M2_DIR, check_split, get_device, load_data  # noqa: E402
 

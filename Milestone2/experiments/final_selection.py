@@ -10,7 +10,7 @@ The record stores every checkpoint path and its sha256 (plus summary.json / hist
 numbers behind each choice. It refuses to overwrite an existing record. No test data is read here.
 -> results/final/selection_record.json and selection_record.md
 
-Usage (from the repository root):  .venv/bin/python Milestone2/final_selection.py
+Usage (from the repository root):  .venv/bin/python Milestone2/experiments/final_selection.py
 """
 import datetime
 import json
@@ -18,7 +18,7 @@ import statistics as st
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 from common import M2_DIR, SPLIT_SHA256, sha256  # noqa: E402
 
 R = M2_DIR / "results"

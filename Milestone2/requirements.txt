@@ -5,7 +5,3 @@ torchvision==0.29.2
 numpy==2.5.4
 matplotlib==3.11.2
 pillow==13.0.0
-# report build only (report/build_report.py); it also needs LibreOffice (soffice) and poppler-utils (pdftotext) on PATH
-python-docx==1.2.0
-lxml==6.2.1
-pypdf==7.4.2   # report build: adds the PDF link annotation

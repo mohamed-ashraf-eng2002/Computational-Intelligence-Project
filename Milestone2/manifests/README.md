@@ -2,7 +2,7 @@
 
 Byte-for-byte copies of hash lists written during the study (2026-12-22, local time). They were kept in a temporary
 folder at the time and copied here unchanged so the "results unchanged" checks are portable. Verify with
-`.venv/bin/python Milestone2/checks_manifests.py` (also used by `checks_sampling.py`; a missing manifest is a failure).
+`.venv/bin/python Milestone2/checks/checks_manifests.py` (also used by `checks_sampling.py`; a missing manifest is a failure).
 
 | File | Written | Lines | Paths relative to | Content |
 |---|---|---|---|---|

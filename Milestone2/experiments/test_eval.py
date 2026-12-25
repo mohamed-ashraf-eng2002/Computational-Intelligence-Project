@@ -11,7 +11,7 @@ For each configuration (ae16, vae16, ae64) and seed (42, 123, 2026):
 No training, no checkpoint selection. The script refuses to run if the selection record changed or if test results
 already exist. -> results/final/test_results_per_seed.csv, test_results.json, test_summary.md
 
-Usage (from the repository root):  .venv/bin/python Milestone2/test_eval.py
+Usage (from the repository root):  .venv/bin/python Milestone2/experiments/test_eval.py
 """
 import csv
 import datetime
@@ -25,7 +25,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 import autoencoder as ae  # noqa: E402
 import vae as vaem  # noqa: E402
 from common import M2_DIR, SPLIT_SHA256, check_split, get_device, load_data, sha256  # noqa: E402

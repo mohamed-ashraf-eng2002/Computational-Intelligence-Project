@@ -16,7 +16,7 @@
 -> results/final/checks_final.json
 
 Usage (from the repository root):
-    .venv/bin/python Milestone2/checks_final.py [--before <sha256 list of results/ made before the test evaluation>]
+    .venv/bin/python Milestone2/checks/checks_final.py [--before <sha256 list of results/ made before the test evaluation>]
     (default: Milestone2/manifests/results_snapshot_4_before_test.sha256)
 """
 import argparse
@@ -29,7 +29,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 from common import M2_DIR, check_split, get_device, load_data, sha256  # noqa: E402
 from test_eval import OUT, RECORD, RECORD_SHA256, evaluate_frozen, load_frozen  # noqa: E402
 
@@ -134,7 +134,7 @@ def main():
            f"(largest difference = {worst['logged']:.2f} x half a unit of the last logged decimal, i.e. equal up to rounding) and an independent float64 implementation of BCE/image, "
            f"MSE/pixel, MAE/pixel, sampled-z BCE, KL and BCE + KL with the same noise (max relative difference {worst['manual']:.1e})")
 
-    src = (M2_DIR / "test_eval.py").read_text()
+    src = (M2_DIR / "experiments" / "test_eval.py").read_text()
     record("no training in test evaluation", not any(s in src for s in ("optim", ".backward(", "torch.save(", "train(")),
            "test_eval.py has no optimizer, backward pass or torch.save; models are only evaluated")
 

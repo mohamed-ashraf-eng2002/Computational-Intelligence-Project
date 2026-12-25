@@ -22,7 +22,7 @@ deterministic cuDNN); for --arch conv --loss bce it reproduces autoencoder.py st
 The test set is not used.
 
 Usage (from the repository root):
-    .venv/bin/python Milestone2/ae_b1.py --arch mlp --loss bce --seed 123
+    .venv/bin/python Milestone2/models/ae_b1.py --arch mlp --loss bce --seed 123
 """
 import argparse
 import csv
@@ -37,7 +37,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 from autoencoder import ConvAutoencoder  # noqa: E402
 from common import M2_DIR, REPO, check_split, get_device, load_data, set_determinism  # noqa: E402
 

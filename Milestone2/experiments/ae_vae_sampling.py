@@ -20,7 +20,7 @@ samples.pt (decoded images), ae_samples.png, vae_samples.png, sampling_record.js
 run_info.json (time written and sha256 of each output file).
 The script refuses to overwrite existing outputs; checks_sampling.py regenerates them in a temporary folder and compares.
 
-Usage (from the repository root):  .venv/bin/python Milestone2/ae_vae_sampling.py
+Usage (from the repository root):  .venv/bin/python Milestone2/experiments/ae_vae_sampling.py
 """
 import datetime
 import hashlib
@@ -31,7 +31,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 import autoencoder as ae  # noqa: E402
 import vae as vaem  # noqa: E402
 from common import M2_DIR, load_split, sha256  # noqa: E402

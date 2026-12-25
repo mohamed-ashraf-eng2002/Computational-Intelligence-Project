@@ -1,7 +1,7 @@
 """Checks for the latent-dimensionality study (AE and VAE at latent sizes 2, 16, 64).
 
 Usage (from the repository root, after latent_study.py):
-    .venv/bin/python Milestone2/checks_latent.py [--before <sha256 list of results/ made before this stage>]
+    .venv/bin/python Milestone2/checks/checks_latent.py [--before <sha256 list of results/ made before this stage>]
 
 Checks per run: latent size in the summary, in the checkpoint's weight shapes and in the encoder output;
 the Milestone 1 split hash; checkpoint reload reproduces the logged best validation values; loss reductions
@@ -19,7 +19,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 import autoencoder as ae  # noqa: E402
 import vae as vaem  # noqa: E402
 from common import M2_DIR, SPLIT_SHA256, check_split, get_device, load_data, sha256  # noqa: E402

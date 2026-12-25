@@ -1,7 +1,7 @@
 """Checks for the Milestone 2 autoencoder baseline.
 
 Usage (from the repository root, after training):
-    .venv/bin/python Milestone2/checks.py [--run Milestone2/results/ae_latent16_seed42]
+    .venv/bin/python Milestone2/checks/checks.py [--run Milestone2/results/ae_latent16_seed42]
 
 Checks: (1) the Milestone 1 split is reused exactly (hash, 48,000/12,000/10,000, disjoint, complete),
 (2) pixel range [0, 1], (3) model input/latent/output shapes and output range, (4) determinism:
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 from autoencoder import ConvAutoencoder, recon_loss  # noqa: E402
 from common import REPO, check_split, get_device, load_data, set_determinism  # noqa: E402
 

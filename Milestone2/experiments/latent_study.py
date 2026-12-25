@@ -15,7 +15,7 @@ Outputs in Milestone2/results/latent_study/:
     latent2d_ae.png, latent2d_vae_mu.png      2-D validation latents coloured by class (labels used only for colour)
 The test set is not used.
 
-Usage (from the repository root):  .venv/bin/python Milestone2/latent_study.py
+Usage (from the repository root):  .venv/bin/python Milestone2/experiments/latent_study.py
 """
 import csv
 import json
@@ -24,7 +24,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 import autoencoder as ae  # noqa: E402
 import vae as vaem  # noqa: E402
 from common import CLASSES, M2_DIR, check_split, get_device, load_data  # noqa: E402

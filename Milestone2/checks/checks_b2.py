@@ -1,7 +1,7 @@
 """Checks for the Part B.2 analysis (beta study and three-seed latent table).
 
 Usage (from the repository root, after b2_study.py):
-    .venv/bin/python Milestone2/checks_b2.py [--before <sha256 list of results/ made before this stage>]
+    .venv/bin/python Milestone2/checks/checks_b2.py [--before <sha256 list of results/ made before this stage>]
 
 Checks:
   - split file hash, and the split hash / test_set_used flag in every run summary;
@@ -26,7 +26,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 import autoencoder as ae  # noqa: E402
 import vae as vaem  # noqa: E402
 from b2_study import BETAS, DIMS, OUT_B, OUT_L, SEEDS, ae_dir, fixed_draws, vae_dir  # noqa: E402
@@ -142,7 +142,7 @@ def main():
            "BCE + beta·KL; MSE per pixel = total squared error / (images x 784): " + "; ".join(details)
            + f"; evaluate() MSE {ev['mse_mean_z']:.6f} vs {mse_manual:.6f}")
 
-    record("test set unused", all('data["test"]' not in (M2_DIR / f).read_text() for f in ("vae.py", "autoencoder.py", "b2_study.py")),
+    record("test set unused", all('data["test"]' not in (M2_DIR / f).read_text() for f in ("models/vae.py", "models/autoencoder.py", "experiments/b2_study.py")),
            "vae.py, autoencoder.py and b2_study.py never read data['test']")
     rc = json.loads((R / "b2" / "reuse_check.json").read_text())
     v = rc["vae_latent16_seed42_es80 (beta = 1)"]

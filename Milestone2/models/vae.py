@@ -27,7 +27,7 @@ decoded before training (epoch 0), at epochs 1, 2, 5, 10, 20, 40, 60 and 80 (whe
 checkpoint, so the sample grids show how generation changes during training.
 
 Usage (from the repository root):
-    .venv/bin/python Milestone2/vae.py --epochs 80 --patience 10
+    .venv/bin/python Milestone2/models/vae.py --epochs 80 --patience 10
 """
 import argparse
 import csv
@@ -42,7 +42,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 from common import M2_DIR, REPO, check_split, get_device, load_data, set_determinism  # noqa: E402
 
 SNAPSHOT_EPOCHS = (0, 1, 2, 5, 10, 20, 40, 60, 80)
