@@ -12,7 +12,9 @@
   - all training results unchanged (manifests/results_snapshot_4_before_test.sha256, 633 files) and no file added or
     removed outside results/final, except the explicitly documented outputs of the later AE/VAE sampling stage
     (ae_vae_sampling.py, results/sampling_ae_vae/, listed in LATER_ADDITIONS); those must be exactly the listed files and
-    match the sha256 values in their own run_info.json (checks_sampling.json is a regenerated check report).
+    match the sha256 values in their own run_info.json (checks_sampling.json is a regenerated check report);
+    and the documented outputs of the later validation-only overcomplete study (results/overcomplete/), which must be
+    exactly the files listed in manifests/overcomplete_study.sha256 with the same sha256 values.
 -> results/final/checks_final.json
 
 Usage (from the repository root):
@@ -38,6 +40,8 @@ MANIFESTS = M2_DIR / "manifests"
 # files added to results/ after the test evaluation, by the documented sampling stage (no training, no test data)
 LATER_ADDITIONS = {f"./sampling_ae_vae/{n}" for n in ("ae_samples.png", "vae_samples.png", "codes.pt", "fit.pt", "samples.pt",
                                                      "sampling_record.json", "run_info.json", "checks_sampling.json")}
+# files added later by the validation-only overcomplete study (models/autoencoder.py --latent 1024, overcomplete_study.py)
+OVERCOMPLETE_MANIFEST = MANIFESTS / "overcomplete_study.sha256"
 
 
 @torch.no_grad()
@@ -156,16 +160,25 @@ def main():
         changed = [p for p in before if (R / p).exists() and hashlib.sha256((R / p).read_bytes()).hexdigest() != before[p]]
         now = {"./" + str(p.relative_to(R)) for p in R.rglob("*") if p.is_file()}
         added = sorted(p for p in now - set(before) if not p.startswith("./final/"))
+        oc_listed = dict(line.split()[::-1] for line in OVERCOMPLETE_MANIFEST.read_text().splitlines()) \
+            if OVERCOMPLETE_MANIFEST.exists() else {}
+        oc_added = [p for p in added if p.startswith("./overcomplete/")]
+        oc_bad = [p for p in oc_added if p not in oc_listed or sha256(R / p) != oc_listed[p]]
+        oc_missing = sorted(set(oc_listed) - set(oc_added))
+        added = [p for p in added if not p.startswith("./overcomplete/")]
         undocumented = [p for p in added if p not in LATER_ADDITIONS]
         later = [p for p in added if p in LATER_ADDITIONS]
         info = json.loads((R / "sampling_ae_vae" / "run_info.json").read_text()) if "./sampling_ae_vae/run_info.json" in later else {}
         bad_later = [p for p in later if Path(p).name in info.get("file_sha256", {})
                      and sha256(R / p) != info["file_sha256"][Path(p).name]]
         missing_later = sorted(LATER_ADDITIONS - set(later))
-        record("training results unaffected", not changed and not removed and not undocumented and not bad_later and not missing_later,
+        record("training results unaffected", not changed and not removed and not undocumented and not bad_later and not missing_later
+               and not oc_bad and not oc_missing,
                f"{len(before)} result files from before the test evaluation byte-identical (changed: {changed or 'none'}; "
                f"removed: {removed or 'none'}); files added outside results/final: {len(later)} documented sampling-stage files "
                f"(hashes match run_info.json: {'yes' if not bad_later else bad_later}; missing: {missing_later or 'none'}); "
+               f"{len(oc_added)} documented overcomplete-study files (match manifests/overcomplete_study.sha256: "
+               f"{'yes' if not oc_bad and not oc_missing else (oc_bad, oc_missing)}); "
                f"undocumented additions: {undocumented or 'none'}")
 
     (OUT / "checks_final.json").write_text(json.dumps(res, indent=2))

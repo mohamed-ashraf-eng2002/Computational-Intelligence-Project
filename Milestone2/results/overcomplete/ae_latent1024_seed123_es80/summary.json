@@ -1,0 +1,51 @@
+{
+  "model": "ConvAutoencoder",
+  "latent_dim": 1024,
+  "parameters": 6464257,
+  "seed": 123,
+  "batch_size": 128,
+  "epochs": 80,
+  "optimizer": "Adam",
+  "patience": 10,
+  "epochs_run": 80,
+  "stopped_early": false,
+  "lr": 0.001,
+  "loss": "BCE summed over 784 pixels, mean over images (nats/image)",
+  "initial_val_bce": 553.769,
+  "best_epoch": 77,
+  "best_val_bce": 190.1472,
+  "best_val_mse_per_pixel": 0.00049,
+  "final_val_bce": 190.1651,
+  "mean_epoch_time_s": 1.681,
+  "split": {
+    "split_file": "Milestone1/artifacts/split_seed42.pt",
+    "split_sha256": "11926da05eb1f97f07516f36e69b86cb67e4dec7b1eaa745881d8ee64e31f5d8",
+    "n_train": 48000,
+    "n_val": 12000,
+    "n_test": 10000,
+    "indices_disjoint": true,
+    "indices_cover_0_to_59999": true,
+    "val_per_class": [
+      1159,
+      1164,
+      1253,
+      1172,
+      1240,
+      1261,
+      1195,
+      1212,
+      1151,
+      1193
+    ],
+    "pixel_min": 0.0,
+    "pixel_max": 1.0
+  },
+  "test_set_used": false,
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "cudnn": 92600,
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  }
+}

@@ -22,6 +22,8 @@ MANIFESTS = {
     "results_snapshot_4_before_test.sha256": M2 / "results",
     "selection_record_at_freeze.sha256": REPO,
     "final_results_before_report_v2.sha256": REPO,
+    "results_snapshot_5_before_overcomplete.sha256": M2 / "results",
+    "overcomplete_study.sha256": M2 / "results",
 }
 
 

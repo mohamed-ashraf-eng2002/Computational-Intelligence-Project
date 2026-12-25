@@ -42,6 +42,20 @@
       "detail": "4 files; missing 0; changed 0",
       "missing": [],
       "changed": []
+    },
+    {
+      "manifest": "results_snapshot_5_before_overcomplete.sha256",
+      "passed": true,
+      "detail": "647 files; missing 0; changed 0",
+      "missing": [],
+      "changed": []
+    },
+    {
+      "manifest": "overcomplete_study.sha256",
+      "passed": true,
+      "detail": "26 files; missing 0; changed 0",
+      "missing": [],
+      "changed": []
     }
   ]
 }

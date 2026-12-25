@@ -20,8 +20,8 @@ and at most 80 epochs per run: latent size (2, 16, 64), encoder/decoder architec
 β, sampling from the VAE prior, and a post-hoc Gaussian sampler for the AE. Three configurations were frozen on
 validation results before a single test-set evaluation.
 
-- Final report: [`Milestone2/report/CSE473_Milestone2_Report_v3.pdf`](Milestone2/report/CSE473_Milestone2_Report_v3.pdf)
-  (editable [`.docx`](Milestone2/report/CSE473_Milestone2_Report_v3.docx))
+- Final report: [`Milestone2/report/CSE473_Milestone2_Report_v4.pdf`](Milestone2/report/CSE473_Milestone2_Report_v4.pdf)
+  (editable [`.docx`](Milestone2/report/CSE473_Milestone2_Report_v4.docx))
 - Methods and code: [`Milestone2/README.md`](Milestone2/README.md) (stage-by-stage description), models and training in
   [`Milestone2/models/`](Milestone2/models/), experiments and sampling in [`Milestone2/experiments/`](Milestone2/experiments/),
   checks in [`Milestone2/checks/`](Milestone2/checks/)

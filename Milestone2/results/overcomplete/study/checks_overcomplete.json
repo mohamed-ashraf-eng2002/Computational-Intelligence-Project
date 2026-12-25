@@ -1,0 +1,95 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "results before the study unchanged",
+      "passed": true,
+      "detail": "647 files byte-identical (changed: none; removed: none); 26 files added, all under results/overcomplete/ (yes)"
+    },
+    {
+      "check": "earlier manifests verify",
+      "passed": true,
+      "detail": "7 manifests; problems: none"
+    },
+    {
+      "check": "seed 42: files and settings",
+      "passed": true,
+      "detail": "results/overcomplete/ae_latent1024_seed42_es80: latent 1024 (> 784 pixels), batch 128, Adam 1e-3, max 80, patience 10, split hash ok"
+    },
+    {
+      "check": "seed 42: parameter count",
+      "passed": true,
+      "detail": "6,464,257 parameters"
+    },
+    {
+      "check": "seed 42: checkpoint reload and best epoch",
+      "passed": true,
+      "detail": "reloaded val BCE 189.9311 vs logged 189.9311; best epoch 80 = history minimum"
+    },
+    {
+      "check": "seed 42: study table reproduces",
+      "passed": true,
+      "detail": "table 189.9311, recomputed 189.9311"
+    },
+    {
+      "check": "seed 123: files and settings",
+      "passed": true,
+      "detail": "results/overcomplete/ae_latent1024_seed123_es80: latent 1024 (> 784 pixels), batch 128, Adam 1e-3, max 80, patience 10, split hash ok"
+    },
+    {
+      "check": "seed 123: parameter count",
+      "passed": true,
+      "detail": "6,464,257 parameters"
+    },
+    {
+      "check": "seed 123: checkpoint reload and best epoch",
+      "passed": true,
+      "detail": "reloaded val BCE 190.1472 vs logged 190.1472; best epoch 77 = history minimum"
+    },
+    {
+      "check": "seed 123: study table reproduces",
+      "passed": true,
+      "detail": "table 190.1472, recomputed 190.1472"
+    },
+    {
+      "check": "seed 2026: files and settings",
+      "passed": true,
+      "detail": "results/overcomplete/ae_latent1024_seed2026_es80: latent 1024 (> 784 pixels), batch 128, Adam 1e-3, max 80, patience 10, split hash ok"
+    },
+    {
+      "check": "seed 2026: parameter count",
+      "passed": true,
+      "detail": "6,464,257 parameters"
+    },
+    {
+      "check": "seed 2026: checkpoint reload and best epoch",
+      "passed": true,
+      "detail": "reloaded val BCE 190.0334 vs logged 190.0334; best epoch 80 = history minimum"
+    },
+    {
+      "check": "seed 2026: study table reproduces",
+      "passed": true,
+      "detail": "table 190.0334, recomputed 190.0334"
+    },
+    {
+      "check": "noise MSE recomputed in float64 (seed 42)",
+      "passed": true,
+      "detail": "table 0.033847, float64 CPU 0.033848"
+    },
+    {
+      "check": "code components recomputed with NumPy (seed 42)",
+      "passed": true,
+      "detail": "table 541, NumPy 541 (float32 vs float64 encoder may differ by at most 1)"
+    },
+    {
+      "check": "test set unused",
+      "passed": true,
+      "detail": "overcomplete_study.py and autoencoder.py never read data['test']; results record test_set_used = false"
+    },
+    {
+      "check": "all reported numbers finite",
+      "passed": true,
+      "detail": "12 runs (L = 2, 16, 64, 1024 x 3 seeds), 48 values"
+    }
+  ]
+}

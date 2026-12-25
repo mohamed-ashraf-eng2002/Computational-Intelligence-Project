@@ -5,8 +5,8 @@
 | Folder | Contents |
 |---|---|
 | `models/` | shared helpers (`common.py`: data, split, seeds) and the models with their training loops: `autoencoder.py` (conv AE), `vae.py` (VAE), `ae_b1.py` (AE architecture and loss variants) |
-| `experiments/` | studies and analysis: `compare.py`, `latent_study.py`, `b1_study.py`, `b2_study.py`, `final_selection.py`, `test_eval.py`, `ae_vae_sampling.py` |
-| `checks/` | one check script per stage (`checks.py`, `checks_stage2.py`, `checks_latent.py`, `checks_b1.py`, `checks_b2.py`, `checks_final.py`, `checks_sampling.py`) and `checks_manifests.py` |
+| `experiments/` | studies and analysis: `compare.py`, `latent_study.py`, `b1_study.py`, `b2_study.py`, `final_selection.py`, `test_eval.py`, `ae_vae_sampling.py`, `overcomplete_study.py` |
+| `checks/` | one check script per stage (`checks.py`, `checks_stage2.py`, `checks_latent.py`, `checks_b1.py`, `checks_b2.py`, `checks_final.py`, `checks_sampling.py`, `checks_overcomplete.py`) and `checks_manifests.py` |
 | `results/` | every run (config, history CSV, checkpoints, figures) and the study tables |
 | `manifests/` | SHA-256 lists of the results recorded at each stage |
 | `report/` | final report (PDF and DOCX) |
@@ -426,7 +426,41 @@ the test results were not used to change any selection.
   regeneration, VAE samples equal the stored seed-42 VAE samples up to GPU float noise, earlier/test results unchanged.
 - The test set is not used.
 
-Report: `report/CSE473_Milestone2_Report_v3.pdf` (editable `.docx` alongside).
+Report: `report/CSE473_Milestone2_Report_v4.pdf` (editable `.docx` alongside).
+
+## Stage 8: undercomplete versus overcomplete AE (validation only; added after the test evaluation)
+
+The brief asks for "undercomplete versus larger latent representations". Latent sizes 2, 16 and 64 are all
+undercomplete (smaller than the 784 pixels), so a conv AE with an **overcomplete** code (L = 1024) was added, with the
+same recipe as every other run. It does not change the frozen selection or the test results, and the test set is not used.
+
+```
+for s in 42 123 2026; do
+  .venv/bin/python Milestone2/models/autoencoder.py --latent 1024 --seed $s --epochs 80 --patience 10 \
+      --out Milestone2/results/overcomplete/ae_latent1024_seed${s}_es80
+done
+.venv/bin/python Milestone2/experiments/overcomplete_study.py   # -> results/overcomplete/study/ (refuses to overwrite)
+.venv/bin/python Milestone2/checks/checks_overcomplete.py       # -> results/overcomplete/study/checks_overcomplete.json
+```
+
+| Latent L | Type | Parameters | BCE / image | MSE / pixel | Noise MSE / pixel | Components for 99 % code variance |
+|---|---|---|---|---|---|---|
+| 2 | undercomplete | 53,251 | 256.84 ± 0.89 | 0.02955 ± 0.00047 | 0.1583 ± 0.0083 | 2/2/2 |
+| 16 | undercomplete | 141,073 | 211.05 ± 0.10 | 0.00948 ± 0.00005 | 0.1035 ± 0.0005 | 15/15/15 |
+| 64 | undercomplete | 442,177 | 200.59 ± 0.07 | 0.00493 ± 0.00002 | 0.0992 ± 0.0013 | 59/59/59 |
+| 1024 | overcomplete | 6,464,257 | 190.04 ± 0.11 | 0.00047 ± 0.00002 | 0.0354 ± 0.0015 | 541/565/560 |
+
+Validation set, mean ± std over seeds 42/123/2026 (full table: `results/overcomplete/study/overcomplete_table.md`).
+Noise MSE: 1,000 uniform-noise images (seed 0); outputting 0.5 everywhere gives 0.0833.
+
+- The overcomplete AE reconstructs validation images best (lower BCE than L = 64 in every seed) and keeps fine textures.
+- It also reproduces random noise (0.0354), while the undercomplete AEs turn noise into clothing-like shapes (about
+  0.10, worse than a constant grey image): without a bottleneck the AE moves towards copying its input.
+- Its codes need 541–565 principal components for 99 % of their variance, so not all 1024 values are used independently.
+- Checks (all passed): results from `manifests/results_snapshot_5_before_overcomplete.sha256` unchanged and additions only
+  under `results/overcomplete/`; earlier manifests verify; settings, parameter count, checkpoint reloads; table, noise MSE
+  (float64) and component count (NumPy) recomputed independently; test set unused. The study files are listed in
+  `manifests/overcomplete_study.sha256`.
 
 ## Reproducing the checks (from the repository root)
 
@@ -439,7 +473,9 @@ checkpoints and CSVs are in `Milestone2/results/`.
 .venv/bin/python Milestone2/checks/checks_manifests.py
 # 2. AE/VAE sampling stage (regenerates the samples in a temporary folder and compares bytes)
 .venv/bin/python Milestone2/checks/checks_sampling.py
-# 3. stage checks. NOTE: each one rewrites its own JSON report inside results/, which the manifests cover;
+# 3. overcomplete study (rewrites its own JSON report with identical content)
+.venv/bin/python Milestone2/checks/checks_overcomplete.py
+# 4. stage checks. NOTE: each one rewrites its own JSON report inside results/, which the manifests cover;
 #    run them on a copy of the repository if results/ must stay byte-identical.
 .venv/bin/python Milestone2/checks/checks.py
 .venv/bin/python Milestone2/checks/checks_stage2.py
@@ -452,7 +488,8 @@ checkpoints and CSVs are in `Milestone2/results/`.
 Expected results: every check passes. `checks_final.py` verifies the 633 files of
 `manifests/results_snapshot_4_before_test.sha256` and the selection record against
 `manifests/selection_record_at_freeze.sha256`, and accepts additions outside `results/final` only for the 8 documented
-files of the later sampling stage (`results/sampling_ae_vae/`, hashes checked against its `run_info.json`). In `checks_latent.py` and `checks_b1.py` the reduction self-tests
+files of the later sampling stage (`results/sampling_ae_vae/`, hashes checked against its `run_info.json`) and for the
+files of the overcomplete study (`results/overcomplete/`, hashes checked against `manifests/overcomplete_study.sha256`). In `checks_latent.py` and `checks_b1.py` the reduction self-tests
 use an unseeded random model, so the numbers in their detail text change between runs while the checks still pass.
 
 Re-training a run (not needed for the checks), for example:
