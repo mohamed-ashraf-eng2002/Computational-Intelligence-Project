@@ -82,17 +82,20 @@ def replay(opt_name, lr, seed, data, device):
 
 @torch.no_grad()
 def predict(model, x, bs=2000):
+    """Predicted class (argmax of the scores) for every image in x, in batches."""
     model.eval()
     return torch.cat([model(x[i:i + bs]).argmax(1) for i in range(0, len(x), bs)]).cpu().numpy()
 
 
 def confusion(y_true, y_pred, k=10):
+    """10 x 10 count matrix: entry [t, p] = images of true class t predicted as p."""
     cm = np.zeros((k, k), dtype=np.int64)
     np.add.at(cm, (y_true, y_pred), 1)
     return cm                                   # rows = true class, columns = predicted class
 
 
 def metrics(cm):
+    """Accuracy and per-class / macro precision, recall and F1 from a confusion matrix."""
     tp = np.diag(cm).astype(float)
     precision = np.divide(tp, cm.sum(0), out=np.zeros_like(tp), where=cm.sum(0) > 0)
     recall = tp / cm.sum(1)
@@ -103,6 +106,7 @@ def metrics(cm):
 
 
 def main():
+    """Replay the 18 runs, check them against the recorded results, then save all metrics."""
     OUT.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     data = p1.load_data(device)
@@ -148,6 +152,7 @@ def main():
 
 
 def report(runs):
+    """Write the CSV / Markdown tables and the three figures from the per-run results."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -190,6 +195,7 @@ def report(runs):
     (OUT / "metrics_tables.md").write_text("\n".join(md) + "\n")
 
     def draw(ax, cm, title, normalise):
+        """Draw one confusion matrix (counts, or rows divided by their total) with labels."""
         m = cm / cm.sum(1, keepdims=True) if normalise else cm
         ax.imshow(m, cmap="Blues", vmin=0, vmax=1 if normalise else None)
         thr = m.max() / 2

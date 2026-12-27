@@ -24,12 +24,14 @@ LABEL = {"sgd": "SGD", "momentum": "SGD + Momentum", "nesterov": "Nesterov",
 COLOR = {"sgd": "#4C72B0", "momentum": "#DD8452", "nesterov": "#55A868",
          "adagrad": "#C44E52", "rmsprop": "#8172B3", "adam": "#937860"}
 
+# Same fonts and light grid for every figure
 plt.rcParams.update({"font.size": 13, "axes.titlesize": 14, "axes.labelsize": 13,
                      "legend.fontsize": 11, "figure.dpi": 100, "axes.grid": True,
                      "grid.alpha": 0.3})
 
 
 def load_study(res, study):
+    """Read one study's summary.csv and per-epoch histories; None if the study was not run."""
     f = res / study / "summary.csv"
     if not f.exists():
         return None
@@ -39,6 +41,7 @@ def load_study(res, study):
 
 
 def save(fig, out, name):
+    """Save a figure as PNG (200 dpi) and close it."""
     out.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
     fig.savefig(out / name, dpi=200)
@@ -47,6 +50,7 @@ def save(fig, out, name):
 
 
 def fig_lr(df, out):
+    """Figure 1: final validation loss against learning rate for each optimizer (log-log)."""
     fig, ax = plt.subplots(figsize=(8, 5.5))
     for opt in OPTIMIZERS:
         d = df[df.optimizer == opt].sort_values("lr")
@@ -55,6 +59,7 @@ def fig_lr(df, out):
         if len(bad):
             ax.plot(bad.lr, [df.final_val_loss.max()] * len(bad), "x", color=COLOR[opt],
                     markersize=11, markeredgewidth=2)
+    # Loss of random guessing over 10 classes = ln 10
     ax.axhline(2.3026, color="gray", linestyle="--", linewidth=1)
     ax.text(df.lr.min(), 2.3026 * 1.08, "random guessing (ln 10 = 2.30)", color="gray", fontsize=10)
     ax.set_xscale("log")
@@ -75,6 +80,7 @@ def curves(ax, histories, col, color, label):
 
 
 def fig_main(df, out):
+    """Figures 2a-2c (mean ± std curves over seeds) and the main comparison table."""
     for col, ylabel, name in [("train_loss", "Training loss", "fig2a_main_train_loss.png"),
                               ("val_loss", "Validation loss", "fig2b_main_val_loss.png"),
                               ("val_acc", "Validation accuracy", "fig2c_main_val_acc.png")]:
@@ -92,6 +98,7 @@ def fig_main(df, out):
 
     # summary table: mean ± std over seeds
     def ms(x, digits=4, pct=False):
+        """Format a column as 'mean ± std' (population std); pct=True converts to %."""
         x = pd.to_numeric(x, errors="coerce").dropna()
         if pct:
             x = x * 100
@@ -125,6 +132,7 @@ def fig_main(df, out):
 
 
 def fig_momentum(df, out):
+    """Figure 3: validation loss for each momentum value (Momentum, Nesterov, Adam beta1)."""
     opts = [o for o in ["momentum", "nesterov", "adam"] if o in set(df.optimizer)]
     fig, axes = plt.subplots(1, len(opts), figsize=(5.5 * len(opts), 5), sharey=True)
     axes = [axes] if len(opts) == 1 else axes
@@ -142,6 +150,7 @@ def fig_momentum(df, out):
 
 
 def fig_adaptive(df, out):
+    """Figure 4: effective step size (left) and validation loss (right) of the adaptive settings."""
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(14, 5.5))
     for _, r in df.iterrows():
         lab = {"adagrad": "Adagrad", "rmsprop": f"RMSProp ρ={r.rho:g}",
@@ -160,6 +169,7 @@ def fig_adaptive(df, out):
 
 
 def fig_batch(df, out):
+    """Figure 5: final validation accuracy and time per epoch against batch size."""
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(14, 5.5))
     for opt in OPTIMIZERS:
         d = df[df.optimizer == opt].sort_values("batch_size")
@@ -179,6 +189,7 @@ def fig_batch(df, out):
 
 
 def fig_activation(df, out):
+    """Figure 6: validation loss with tanh (solid) and ELU (dashed) for SGD and Adam."""
     fig, ax = plt.subplots(figsize=(8, 5.5))
     for _, r in df.iterrows():
         tag = f"  (DIVERGED at epoch {int(r.epochs_run)})" if r.diverged else ""
@@ -193,6 +204,7 @@ def fig_activation(df, out):
 
 
 def main():
+    """Make every figure whose study has results; skip the studies that were not run."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--smoke", action="store_true")
     args = ap.parse_args()

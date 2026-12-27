@@ -52,16 +52,22 @@ def expected_runs(best):
 
 
 def sha(p):
+    """SHA-256 hash of a file (used for the manifest)."""
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
 def load(study):
+    """Read a study's summary.csv and attach every run's per-epoch history."""
     df = pd.read_csv(RES / study / "summary.csv")
     df["history"] = [pd.read_csv(RES / study / f) for f in df["run_file"]]
     return df
 
 
 def verify(best):
+    """Check that every planned run exists exactly once, with the right epochs and test use.
+
+    Returns the loaded studies, an inventory table, a list of problems and the number of planned runs.
+    """
     plan = expected_runs(best)
     studies = {s: load(s) for s in ["lr", "momentum", "adaptive", "batch", "main", "activation"]}
     problems, rows = [], []
@@ -95,11 +101,13 @@ def verify(best):
 
 
 def ms(x, d=4, scale=1.0):
+    """Format a column as 'mean ± std' (population std, as in the report)."""
     x = pd.to_numeric(x, errors="coerce").dropna() * scale
     return f"{x.mean():.{d}f} ± {x.std(ddof=0):.{d}f}" if len(x) else "-"
 
 
 def main():
+    """Verify the runs, write the report tables, the validation-only recommendation and the manifest."""
     OUT.mkdir(exist_ok=True)
     MAN.mkdir(exist_ok=True)
     best = json.loads((ART / ("best_lr_smoke.json" if SMOKE else "best_lr.json")).read_text())

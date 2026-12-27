@@ -54,12 +54,14 @@ DEFAULT = dict(momentum=0.9, beta1=0.9, beta2=0.999, rho=0.9, eps=1e-8,
 # Reproducibility
 # --------------------------------------------------------------------------
 def set_determinism(seed):
+    """Seed PyTorch and force deterministic cuDNN kernels, so a run can be repeated exactly."""
     torch.manual_seed(seed)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
 
 
 def sync(device):
+    """Wait for the GPU to finish its queued work, so the timings are correct."""
     if device.type == "cuda":
         torch.cuda.synchronize()
 
@@ -85,6 +87,7 @@ def get_split(n_total, n_val, split_file):
 
 
 def load_data(device, smoke=False):
+    """Return the train / validation / test tensors on `device` (Fashion-MNIST, or random data with smoke=True)."""
     if smoke:  # small random dataset, only for testing the code
         g = torch.Generator().manual_seed(0)
         x = torch.rand(2000, 1, 28, 28, generator=g)
@@ -120,6 +123,7 @@ class AllConvNet(nn.Module):
     """
 
     def __init__(self, act="tanh"):
+        """Build the five convolutions and the final linear layer, and initialise the weights."""
         super().__init__()
         self.convs = nn.ModuleList([
             nn.Conv2d(1, 32, 3, stride=1, padding=1),    # 28x28x32
@@ -139,6 +143,7 @@ class AllConvNet(nn.Module):
             nn.init.zeros_(layer.bias)
 
     def forward(self, x):
+        """Return the 10 raw class scores (logits) for a batch of images."""
         for conv in self.convs:
             x = self.act(conv(x))
         x = x.mean(dim=(2, 3))   # global average pool: 7x7x128 -> 128
@@ -157,6 +162,7 @@ def initial_weights(seed, act, smoke=False):
 
 
 def print_summary():
+    """Print the layer table of the network (output shape and parameters per layer)."""
     model = AllConvNet()
     x = torch.zeros(1, 1, 28, 28)
     print(f"{'Layer':<34}{'Output shape':<16}{'Params':>10}")
@@ -180,19 +186,23 @@ def print_summary():
 # Hand-written optimizers (same update rules as torch.optim; see --check)
 # --------------------------------------------------------------------------
 class Optimizer:
+    """Base class: keeps the weights and calls update() for every weight tensor at each step."""
     extra_floats = 0  # extra numbers stored per weight (memory cost)
 
     def __init__(self, params, lr):
+        """Store the trainable weights, the learning rate and the step counter t."""
         self.params = [p for p in params if p.requires_grad]
         self.lr = lr
         self.t = 0
 
     def zero_grad(self):
+        """Clear the gradients before the next backward pass."""
         for p in self.params:
             p.grad = None
 
     @torch.no_grad()
     def step(self):
+        """Increase t and update every weight tensor that has a gradient."""
         self.t += 1
         for i, p in enumerate(self.params):
             if p.grad is not None:
@@ -203,83 +213,102 @@ class Optimizer:
         return self.lr
 
     def _median_step(self, denominators, scale):
+        """Median over all weights of scale / denominator (the effective step size)."""
         d = torch.cat([x.flatten() for x in denominators])
         return scale / d.median().item()
 
 
 class SGD(Optimizer):
+    """Plain SGD: theta = theta - lr * g."""
     # w <- w - lr * g
     def update(self, i, p, g):
+        """Step against the gradient with the same learning rate for every weight."""
         p.add_(g, alpha=-self.lr)
 
 
 class Momentum(Optimizer):
+    """SGD with (heavy-ball) momentum: v = beta * v + g; theta = theta - lr * v."""
     # v <- beta * v + g ;  w <- w - lr * v
     extra_floats = 1
 
     def __init__(self, params, lr, beta=0.9):
+        """Store beta and one velocity tensor per weight tensor (starts at 0)."""
         super().__init__(params, lr)
         self.beta = beta
         self.v = [torch.zeros_like(p) for p in self.params]
 
     def update(self, i, p, g):
+        """Add the gradient to the decayed velocity, then step along the velocity."""
         self.v[i].mul_(self.beta).add_(g)
         p.add_(self.v[i], alpha=-self.lr)
 
 
 class Nesterov(Momentum):
+    """Nesterov momentum (PyTorch form): same velocity, step = g + beta * v (look-ahead)."""
     # v <- beta * v + g ;  w <- w - lr * (g + beta * v)   ("look-ahead" step)
     def update(self, i, p, g):
+        """Update the velocity, then step along g + beta * v."""
         self.v[i].mul_(self.beta).add_(g)
         p.add_(g.add(self.v[i], alpha=self.beta), alpha=-self.lr)
 
 
 class Adagrad(Optimizer):
+    """Adagrad: divide each weight's step by the root of the sum of its past squared gradients."""
     # G <- G + g^2 ;  w <- w - lr * g / (sqrt(G) + eps)
     extra_floats = 1
 
     def __init__(self, params, lr, eps=1e-8):
+        """Store eps and the running sum G of squared gradients (starts at 0)."""
         super().__init__(params, lr)
         self.eps = eps
         self.G = [torch.zeros_like(p) for p in self.params]
 
     def update(self, i, p, g):
+        """G = G + g^2; theta = theta - lr * g / (sqrt(G) + eps)."""
         self.G[i].addcmul_(g, g)
         p.addcdiv_(g, self.G[i].sqrt().add_(self.eps), value=-self.lr)
 
     def effective_lr(self):
+        """Median effective step size lr / (sqrt(G) + eps) over all weights."""
         return self._median_step([G.sqrt() + self.eps for G in self.G], self.lr)
 
 
 class RMSProp(Optimizer):
+    """RMSProp: like Adagrad but with a moving average E, so old gradients are forgotten."""
     # E <- rho * E + (1 - rho) * g^2 ;  w <- w - lr * g / (sqrt(E) + eps)
     extra_floats = 1
 
     def __init__(self, params, lr, rho=0.9, eps=1e-8):
+        """Store rho, eps and the moving average E of squared gradients (starts at 0)."""
         super().__init__(params, lr)
         self.rho, self.eps = rho, eps
         self.E = [torch.zeros_like(p) for p in self.params]
 
     def update(self, i, p, g):
+        """E = rho * E + (1 - rho) * g^2; theta = theta - lr * g / (sqrt(E) + eps)."""
         self.E[i].mul_(self.rho).addcmul_(g, g, value=1 - self.rho)
         p.addcdiv_(g, self.E[i].sqrt().add_(self.eps), value=-self.lr)
 
     def effective_lr(self):
+        """Median effective step size lr / (sqrt(E) + eps) over all weights."""
         return self._median_step([E.sqrt() + self.eps for E in self.E], self.lr)
 
 
 class Adam(Optimizer):
+    """Adam: momentum average m plus RMSProp average v, both bias-corrected."""
     # m <- b1*m + (1-b1)*g ;  v <- b2*v + (1-b2)*g^2
     # m_hat = m/(1-b1^t) ;  v_hat = v/(1-b2^t) ;  w <- w - lr * m_hat / (sqrt(v_hat) + eps)
     extra_floats = 2
 
     def __init__(self, params, lr, beta1=0.9, beta2=0.999, eps=1e-8):
+        """Store beta1, beta2, eps and the averages m and v (start at 0)."""
         super().__init__(params, lr)
         self.b1, self.b2, self.eps = beta1, beta2, eps
         self.m = [torch.zeros_like(p) for p in self.params]
         self.v = [torch.zeros_like(p) for p in self.params]
 
     def update(self, i, p, g):
+        """Update m and v, correct them for starting at 0, then take the Adam step."""
         self.m[i].lerp_(g, 1 - self.b1)            # = b1*m + (1-b1)*g
         self.v[i].mul_(self.b2).addcmul_(g, g, value=1 - self.b2)
         bc1 = 1 - self.b1 ** self.t
@@ -288,11 +317,13 @@ class Adam(Optimizer):
         p.addcdiv_(self.m[i], denom, value=-self.lr / bc1)
 
     def effective_lr(self):
+        """Median effective step size lr / (sqrt(v_hat) + eps) over all weights."""
         bc2 = 1 - self.b2 ** max(self.t, 1)
         return self._median_step([v.sqrt() / math.sqrt(bc2) + self.eps for v in self.v], self.lr)
 
 
 def make_optimizer(name, params, lr, cfg):
+    """Return our own optimizer object for the given name and settings."""
     if name == "sgd":
         return SGD(params, lr)
     if name == "momentum":
@@ -309,6 +340,7 @@ def make_optimizer(name, params, lr, cfg):
 
 
 def make_torch_optimizer(name, params, lr, cfg):
+    """Return the matching torch.optim optimizer (used only to check our versions)."""
     o = torch.optim
     return {
         # foreach=False: use PyTorch's plain per-tensor code path (same arithmetic order as ours)
@@ -363,6 +395,7 @@ def check_optimizers(device, smoke):
 # --------------------------------------------------------------------------
 @torch.no_grad()
 def evaluate(model, x, y, bs=2000):
+    """Return (mean cross-entropy loss, accuracy) of the model on x, y, in batches of `bs`."""
     model.eval()
     loss, correct = 0.0, 0
     for i in range(0, len(x), bs):
@@ -373,11 +406,17 @@ def evaluate(model, x, y, bs=2000):
 
 
 def run_name(opt, lr, cfg, seed):
+    """Unique run name built from all the settings; it is also the CSV file name."""
     return (f"{opt}_lr{lr:g}_bs{cfg['batch_size']}_m{cfg['momentum']:g}_b1{cfg['beta1']:g}"
             f"_b2{cfg['beta2']:g}_rho{cfg['rho']:g}_{cfg['act']}_seed{seed}")
 
 
 def train_run(study, opt_name, lr, cfg, seed, epochs, data, device, smoke, test=False):
+    """Train one configuration, write its per-epoch CSV and append one row to the study summary.
+
+    A run that is already in the summary is skipped. The test set is evaluated only when test=True
+    (the main comparison), after training has finished.
+    """
     out_dir = RES_DIR / study
     out_dir.mkdir(parents=True, exist_ok=True)
     name = run_name(opt_name, lr, cfg, seed)
@@ -481,6 +520,7 @@ def train_run(study, opt_name, lr, cfg, seed, epochs, data, device, smoke, test=
 # Studies
 # --------------------------------------------------------------------------
 def best_lrs(smoke):
+    """Read the best learning rate of each optimizer chosen by Study 1."""
     path = ART_DIR / ("best_lr_smoke.json" if smoke else "best_lr.json")
     if not path.exists():
         raise SystemExit("Run the learning-rate study first:  python phase1.py --study lr")
@@ -488,6 +528,7 @@ def best_lrs(smoke):
 
 
 def save_best_lrs(smoke):
+    """Pick each optimizer's learning rate with the lowest validation loss in Study 1 and save it."""
     with open(RES_DIR / "lr" / "summary.csv") as f:
         rows = [r for r in csv.DictReader(f) if r["diverged"] == "0"]
     best = {}
@@ -506,6 +547,7 @@ def save_best_lrs(smoke):
 
 
 def main():
+    """Parse the command line and run the requested study (see the usage at the top of the file)."""
     ap = argparse.ArgumentParser(description="CSE473 Phase One optimizer study")
     ap.add_argument("--study", choices=["lr", "momentum", "adaptive", "batch", "main",
                                         "activation", "single"])

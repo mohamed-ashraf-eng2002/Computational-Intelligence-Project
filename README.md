@@ -10,7 +10,7 @@ This project compares SGD, Momentum, Nesterov, Adagrad, RMSProp, and Adam on the
 - `Milestone1/confusion_matrix.py`: test-set confusion matrices, precision, recall and F1 of the 18 final models (added after the submission)
 - `Milestone1/results/`: per-run CSVs and study summaries; `results/confusion/` holds the confusion-matrix results
 - `Milestone1/artifacts/`: saved split, initial weights, and learning rates
-- `Milestone1/report/`: milestone report ([`CSE473_Milestone1_Phase1_Report_v5.pdf`](Milestone1/report/CSE473_Milestone1_Phase1_Report_v5.pdf), editable [`.docx`](Milestone1/report/CSE473_Milestone1_Phase1_Report_v5.docx))
+- `Milestone1/report/`: milestone report ([`CSE473_Milestone1_Phase1_Report_v6.pdf`](Milestone1/report/CSE473_Milestone1_Phase1_Report_v6.pdf), editable [`.docx`](Milestone1/report/CSE473_Milestone1_Phase1_Report_v6.docx))
 
 To run the scripts, use an environment with PyTorch and torchvision; plotting also needs pandas and matplotlib. Fashion-MNIST downloads automatically into `Milestone1/data/`. Existing completed runs are skipped by `phase1.py`.
 
@@ -37,8 +37,8 @@ replayed run is checked against its recorded history (`results/main/*.csv`, all 
 Mean ± std over the 3 seeds (Fashion-MNIST test set, 10,000 images, 1,000 per class). Shirt is the hardest class for
 every optimizer (F1 0.72–0.73 for the five good ones); most errors are Shirt ↔ T-shirt/top, Pullover ↔ Coat and
 Ankle boot ↔ Sneaker. Outputs: `confusion_results.json` (matrices and per-class metrics of every run, match check),
-`metrics_tables.md`, `overall_metrics.csv`, `per_class_metrics.csv`, `test_predictions.npz` and three figures. Report v5
-adds these results as Section 3.11 (Table 11, Figure 10, Table 12) and the script as Appendix A.4.
+`metrics_tables.md`, `overall_metrics.csv`, `per_class_metrics.csv`, `test_predictions.npz` and three figures. The report (v6)
+includes these results in Section 3.11 (Table 11, Figure 10, Table 12) and the script in Appendix A.4.
 
 ## Milestone 2: Autoencoders and variational autoencoders (Phase Two, Part B)
 
@@ -47,8 +47,8 @@ and at most 80 epochs per run: latent size (2, 16, 64), encoder/decoder architec
 β, sampling from the VAE prior, and a post-hoc Gaussian sampler for the AE. Three configurations were frozen on
 validation results before a single test-set evaluation.
 
-- Final report: [`Milestone2/report/CSE473_Milestone2_Report_v4.pdf`](Milestone2/report/CSE473_Milestone2_Report_v4.pdf)
-  (editable [`.docx`](Milestone2/report/CSE473_Milestone2_Report_v4.docx))
+- Final report: [`Milestone2/report/CSE473_Milestone2_Report_v5.pdf`](Milestone2/report/CSE473_Milestone2_Report_v5.pdf)
+  (editable [`.docx`](Milestone2/report/CSE473_Milestone2_Report_v5.docx))
 - Methods and code: [`Milestone2/README.md`](Milestone2/README.md) (stage-by-stage description), models and training in
   [`Milestone2/models/`](Milestone2/models/), experiments and sampling in [`Milestone2/experiments/`](Milestone2/experiments/),
   checks in [`Milestone2/checks/`](Milestone2/checks/)
