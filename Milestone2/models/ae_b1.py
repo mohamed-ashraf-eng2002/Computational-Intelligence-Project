@@ -38,27 +38,28 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
-from autoencoder import ConvAutoencoder  # noqa: E402
+from autoencoder import ConvAutoencoder  # noqa: E402   (reuse the baseline model, unchanged)
 from common import M2_DIR, REPO, check_split, get_device, load_data, set_determinism  # noqa: E402
 
 
 class MLPAutoencoder(nn.Module):
     """Fully connected AE: 784 -> 256 -> 128 -> L -> 128 -> 256 -> 784 (no convolutions)."""
+    # only Linear layers, no convolutions
     def __init__(self, latent_dim=16):
         """Build the fully connected encoder and decoder (decoder ends in sigmoid)."""
         super().__init__()
         self.latent_dim = latent_dim
         self.encoder = nn.Sequential(
-            nn.Flatten(),
-            nn.Linear(784, 256), nn.ReLU(),
-            nn.Linear(256, 128), nn.ReLU(),
-            nn.Linear(128, latent_dim),
+            nn.Flatten(),                       # 1 x 28 x 28 image -> 784 numbers in a row
+            nn.Linear(784, 256), nn.ReLU(),     # 784 -> 256
+            nn.Linear(256, 128), nn.ReLU(),     # 256 -> 128
+            nn.Linear(128, latent_dim),         # 128 -> 16 = the code z
         )
         self.decoder = nn.Sequential(
-            nn.Linear(latent_dim, 128), nn.ReLU(),
-            nn.Linear(128, 256), nn.ReLU(),
-            nn.Linear(256, 784), nn.Sigmoid(),
-            nn.Unflatten(1, (1, 28, 28)),
+            nn.Linear(latent_dim, 128), nn.ReLU(),   # 16 -> 128
+            nn.Linear(128, 256), nn.ReLU(),          # 128 -> 256
+            nn.Linear(256, 784), nn.Sigmoid(),       # 256 -> 784 pixels, each in 0..1
+            nn.Unflatten(1, (1, 28, 28)),            # 784 -> back to an image 1 x 28 x 28
         )
 
     def encode(self, x):
@@ -76,6 +77,7 @@ class MLPAutoencoder(nn.Module):
 
 class DeepConvAutoencoder(nn.Module):
     """Deeper conv AE: the baseline plus an extra stride-1 convolution after each resolution change (4 extra layers)."""
+    # ConvAutoencoder + 4 extra stride-1 convs (size unchanged)
     def __init__(self, latent_dim=16):
         """Build the deeper encoder and the mirrored decoder."""
         super().__init__()
@@ -111,6 +113,7 @@ class DeepConvAutoencoder(nn.Module):
         return self.decode(self.encode(x))
 
 
+# --arch / --loss name -> model class / loss function
 ARCHS = {"conv": ConvAutoencoder, "mlp": MLPAutoencoder, "deepconv": DeepConvAutoencoder}
 LOSS_FN = {"bce": F.binary_cross_entropy, "mse": F.mse_loss, "l1": F.l1_loss}
 
@@ -123,8 +126,9 @@ def train_loss(name, x_hat, x):
 @torch.no_grad()
 def evaluate_all(model, x, loss, bs=2000):
     """Common metrics: BCE per image, MSE per pixel, MAE per pixel; plus the run's own objective per image."""
+    # every model gets all 3 metrics, whatever loss it trained with
     model.eval()
-    bce = sse = sae = 0.0
+    bce = sse = sae = 0.0   # sse = sum of squared errors, sae = sum of absolute errors
     for i in range(0, len(x), bs):
         xb = x[i:i + bs]
         out = model(xb)
@@ -132,7 +136,8 @@ def evaluate_all(model, x, loss, bs=2000):
         sse += F.mse_loss(out, xb, reduction="sum").item()
         sae += F.l1_loss(out, xb, reduction="sum").item()
     n = len(x)
-    m = {"bce": bce / n, "mse": sse / (n * 784), "mae": sae / (n * 784)}
+    m = {"bce": bce / n, "mse": sse / (n * 784), "mae": sae / (n * 784)}   # the 3 common metrics
+    # obj = this run's own loss (for early stopping)
     m["obj"] = {"bce": bce / n, "mse": sse / n, "l1": sae / n}[loss]
     return m
 
@@ -157,7 +162,7 @@ def train(args):
     xtr, xva = data["train"][0], data["val"][0]
 
     set_determinism(args.seed)
-    model = ARCHS[args.arch](args.latent).to(device)
+    model = ARCHS[args.arch](args.latent).to(device)        # build the chosen architecture
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
     order = torch.Generator().manual_seed(args.seed)
     n_params = sum(p.numel() for p in model.parameters())
@@ -170,6 +175,7 @@ def train(args):
                     val_mse=round(va["mse"], 6), val_mae=round(va["mae"], 6),
                     epoch_time_s=round(dt, 3) if dt is not None else "", is_best=int(is_best))
 
+    # epoch 0 = before training
     tr, va = evaluate_all(model, xtr, args.loss), evaluate_all(model, xva, args.loss)
     history = [row(0, None, tr, va, None, False)]
     best, since_best, stopped_early = math.inf, 0, False
@@ -181,7 +187,7 @@ def train(args):
         sync(device); t0 = time.perf_counter()
         for i in range(0, len(xtr), args.batch_size):
             xb = xtr[perm[i:i + args.batch_size]]
-            loss = train_loss(args.loss, model(xb), xb)
+            loss = train_loss(args.loss, model(xb), xb)   # the chosen loss (bce / mse / l1)
             opt.zero_grad()
             loss.backward()
             opt.step()
@@ -209,13 +215,14 @@ def train(args):
             print(f"early stopping: no validation improvement for {args.patience} epochs")
             break
 
+    # summary of the run
     b = min(history[1:], key=lambda h: h["val_obj"])
     epochs_run = len(history) - 1
     summary = {
         "arch": args.arch, "loss": args.loss, "latent_dim": args.latent, "parameters": n_params, "seed": args.seed,
         "batch_size": args.batch_size, "max_epochs": args.epochs, "patience": args.patience, "optimizer": "Adam",
         "lr": args.lr, "epochs_run": epochs_run, "stopped_early": stopped_early,
-        "reached_epoch_cap": epochs_run == args.epochs and not stopped_early,
+        "reached_epoch_cap": epochs_run == args.epochs and not stopped_early,   # True = ran all 80 epochs
         "loss_definition": f"{args.loss} summed over 784 pixels, mean over images",
         "selection": f"lowest validation {args.loss} (the run's own training loss)",
         "best_epoch": b["epoch"],
@@ -239,8 +246,8 @@ def run_dir(arch, loss, seed, latent=16, epochs=80):
 def main():
     """Parse the command line and train one run."""
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--arch", choices=ARCHS, default="conv")
-    ap.add_argument("--loss", choices=LOSS_FN, default="bce")
+    ap.add_argument("--arch", choices=ARCHS, default="conv")     # conv / mlp / deepconv
+    ap.add_argument("--loss", choices=LOSS_FN, default="bce")    # bce / mse / l1
     ap.add_argument("--latent", type=int, default=16)
     ap.add_argument("--epochs", type=int, default=80, help="maximum number of epochs")
     ap.add_argument("--patience", type=int, default=10)

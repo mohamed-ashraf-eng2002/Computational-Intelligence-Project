@@ -42,10 +42,11 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+# allow imports from the other Milestone 2 folders
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("models", "experiments", "checks")]
 from common import M2_DIR, REPO, check_split, get_device, load_data, set_determinism  # noqa: E402
 
-SNAPSHOT_EPOCHS = (0, 1, 2, 5, 10, 20, 40, 60, 80)
+SNAPSHOT_EPOCHS = (0, 1, 2, 5, 10, 20, 40, 60, 80)   # epochs where we save a picture of generated samples
 EVAL_NOISE_SEED = 1234      # fixed reparameterization noise for evaluation
 SAMPLE_SEED = 2026          # fixed prior draws for the sample grids
 
@@ -56,11 +57,13 @@ class ConvVAE(nn.Module):
         """Build the shared conv features, the mu and log-variance heads and the decoder (same as the AE)."""
         super().__init__()
         self.latent_dim = latent_dim
+        # same conv layers as the AE encoder
         self.features = nn.Sequential(
             nn.Conv2d(1, 32, 3, stride=2, padding=1), nn.ReLU(),           # 32 x 14 x 14
             nn.Conv2d(32, 64, 3, stride=2, padding=1), nn.ReLU(),          # 64 x 7 x 7
             nn.Flatten(),                                                  # 3136
         )
+        # two heads instead of one: mu and log(sigma^2)
         self.fc_mu = nn.Linear(64 * 7 * 7, latent_dim)                     # mean head
         self.fc_logvar = nn.Linear(64 * 7 * 7, latent_dim)                 # log-variance head
         self.decoder = nn.Sequential(                                      # same as the AE decoder
@@ -73,13 +76,15 @@ class ConvVAE(nn.Module):
 
     def encode(self, x):
         """Image batch -> (mu, logvar) of the approximate posterior q(z|x)."""
-        h = self.features(x)
-        return self.fc_mu(h), self.fc_logvar(h)
+        h = self.features(x)                     # 3136 numbers per image
+        return self.fc_mu(h), self.fc_logvar(h)  # 16 centres and 16 log-widths per image
 
-    @staticmethod
+    @staticmethod   # does not use any layer of the model, so it does not need "self"
     def reparameterize(mu, logvar, generator=None):
         """Reparameterization trick: z = mu + sigma * eps with eps ~ N(0, I), so gradients reach mu and sigma."""
+        # eps ~ N(0, 1)
         eps = torch.randn(mu.shape, device=mu.device, generator=generator)
+        # z = mu + sigma * eps, sigma = exp(0.5 * logvar)
         return mu + torch.exp(0.5 * logvar) * eps
 
     def decode(self, z):
@@ -88,25 +93,29 @@ class ConvVAE(nn.Module):
 
     def forward(self, x, generator=None):
         """Encode, sample z with the reparameterization trick, decode; returns (x_hat, mu, logvar)."""
-        mu, logvar = self.encode(x)
-        z = self.reparameterize(mu, logvar, generator)
+        mu, logvar = self.encode(x)                       # 1. image -> mu, logvar
+        z = self.reparameterize(mu, logvar, generator)    # 2. pick a random z near mu
+        # 3. decode (mu, logvar also returned for the KL)
         return self.decode(z), mu, logvar
 
     @torch.no_grad()
     def sample(self, z):
         """Decode given prior draws z ~ N(0, I)."""
+        # generation: z ~ N(0, 1) -> new images
         return self.decode(z)
 
 
 def kl_per_image(mu, logvar):
     """KL(N(mu, sigma^2) || N(0, I)) summed over latent dims -> one value per image (nats)."""
+    # -0.5 * sum(1 + log sigma^2 - mu^2 - sigma^2), summed over latent dims (dim=1)
     return -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp(), dim=1)
 
 
 def vae_loss(x_hat, x, mu, logvar, beta=1.0):
     """Returns (total = bce + beta * kl, bce, kl), each in nats per image (sum over pixels / latent dims, mean over images)."""
-    bce = F.binary_cross_entropy(x_hat, x, reduction="sum") / x.shape[0]
-    kl = kl_per_image(mu, logvar).mean()
+    bce = F.binary_cross_entropy(x_hat, x, reduction="sum") / x.shape[0]   # same reconstruction loss as the AE
+    kl = kl_per_image(mu, logvar).mean()                                   # average KL per image
+    # train on total; bce and kl only logged
     return bce + beta * kl, bce, kl
 
 
@@ -114,24 +123,31 @@ def vae_loss(x_hat, x, mu, logvar, beta=1.0):
 def evaluate(model, x, bs=2000, beta=1.0):
     """Objective terms with fixed sampling noise, plus mean-z reconstruction metrics. All per image / per pixel."""
     model.eval()
+    # fixed noise (seed 1234) -> same eps every epoch
     g = torch.Generator(device=x.device).manual_seed(EVAL_NOISE_SEED)
     bce = kl = bce_mu = mse_mu = 0.0
-    kl_dim = torch.zeros(model.latent_dim, device=x.device)
+    kl_dim = torch.zeros(model.latent_dim, device=x.device)   # KL of each of the 16 dimensions separately
     for i in range(0, len(x), bs):
         xb = x[i:i + bs]
         mu, logvar = model.encode(xb)
+        # sampled z -> objective
         x_hat = model.decode(model.reparameterize(mu, logvar, g))
+        # z = mu -> compared with the AE
         x_mu = model.decode(mu)
         bce += F.binary_cross_entropy(x_hat, xb, reduction="sum").item()
-        kl_terms = -0.5 * (1 + logvar - mu.pow(2) - logvar.exp())
+        kl_terms = -0.5 * (1 + logvar - mu.pow(2) - logvar.exp())   # KL for every image AND every dimension
         kl += kl_terms.sum().item()
-        kl_dim += kl_terms.sum(0)
+        kl_dim += kl_terms.sum(0)                                   # add up per dimension
         bce_mu += F.binary_cross_entropy(x_mu, xb, reduction="sum").item()
         mse_mu += F.mse_loss(x_mu, xb, reduction="sum").item()
     n = len(x)
-    kl_dim = (kl_dim / n).cpu()
-    return {"total": (bce + beta * kl) / n, "bce": bce / n, "kl": kl / n, "bce_mean_z": bce_mu / n,
-            "mse_mean_z": mse_mu / (n * 784), "active_dims": int((kl_dim > 0.01).sum()), "kl_per_dim": kl_dim.tolist()}
+    kl_dim = (kl_dim / n).cpu()   # average KL of each dimension
+    return {"total": (bce + beta * kl) / n,         # the objective (used for early stopping)
+            "bce": bce / n, "kl": kl / n,
+            "bce_mean_z": bce_mu / n,               # reconstruction with z = mu  -> compare with the AE
+            "mse_mean_z": mse_mu / (n * 784),
+            "active_dims": int((kl_dim > 0.01).sum()),   # how many dimensions are really used (KL > 0.01)
+            "kl_per_dim": kl_dim.tolist()}
 
 
 def sync(device):
@@ -163,23 +179,26 @@ def train(args):
 
     Saves best.pt, history.csv, summary.json, fixed-z samples and figures.
     """
+    # output folder and data
     device = get_device()
     out = Path(args.out)
     out = out if out.is_absolute() else REPO / out
     (out / "samples").mkdir(parents=True, exist_ok=True)
     data = load_data(device)
     split_facts = check_split(data)
-    xtr, xva = data["train"][0], data["val"][0]
+    xtr, xva = data["train"][0], data["val"][0]   # images only, no labels
 
+    # 64 fixed z (seed 2026), decoded at several epochs
     z_fixed = torch.randn(64, args.latent, generator=torch.Generator().manual_seed(SAMPLE_SEED))
     torch.save(z_fixed, out / "fixed_latents.pt")
     z_fixed = z_fixed.to(device)
 
+    # model and optimizer
     set_determinism(args.seed)
     model = ConvVAE(args.latent).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
-    order = torch.Generator().manual_seed(args.seed)
-    n_params = sum(p.numel() for p in model.parameters())
+    order = torch.Generator().manual_seed(args.seed)          # fixed batch order for this seed
+    n_params = sum(p.numel() for p in model.parameters())    # 191,265 for latent 16
 
     def row(epoch, run, tr, va, dt, is_best):
         """One history.csv row: running and end-of-epoch train/validation terms for this epoch."""
@@ -201,31 +220,32 @@ def train(args):
         save_grid(imgs, out / "samples" / f"{tag or f'epoch_{epoch:03d}'}.png",
                   f"VAE samples from 64 fixed z ~ N(0, I), {'best checkpoint' if tag else f'epoch {epoch}'}")
 
+    # epoch 0 = untrained model
     tr, va = evaluate(model, xtr, beta=args.beta), evaluate(model, xva, beta=args.beta)
     history = [row(0, None, tr, va, None, False)]
     kl_dims = {0: va["kl_per_dim"]}
-    snapshot(0)
+    snapshot(0)   # what the untrained model "generates" (just grey noise)
     print(f"epoch  0: val total {va['total']:.2f} = BCE {va['bce']:.2f} + KL {va['kl']:.2f}")
     best, since_best, stopped_early = math.inf, 0, False
     # One epoch = one pass over the 48,000 training images in a new random order (seeded)
     for epoch in range(1, args.epochs + 1):
         model.train()
         perm = torch.randperm(len(xtr), generator=order).to(device)
-        run = torch.zeros(3, device=device)
+        run = torch.zeros(3, device=device)   # running totals of [total, bce, kl]
         sync(device); t0 = time.perf_counter()
         for i in range(0, len(xtr), args.batch_size):
-            xb = xtr[perm[i:i + args.batch_size]]
-            x_hat, mu, logvar = model(xb)
-            total, bce, kl = vae_loss(x_hat, xb, mu, logvar, args.beta)
-            opt.zero_grad()
-            total.backward()
-            opt.step()
+            xb = xtr[perm[i:i + args.batch_size]]                        # 128 images
+            x_hat, mu, logvar = model(xb)                                # forward: rebuilt images + mu + logvar
+            total, bce, kl = vae_loss(x_hat, xb, mu, logvar, args.beta)  # loss = BCE + beta * KL
+            opt.zero_grad()                                              # clear old gradients
+            total.backward()                                             # gradients of the TOTAL loss
+            opt.step()                                                   # Adam updates the weights
             run += torch.stack([total.detach(), bce.detach(), kl.detach()]) * len(xb)
         sync(device); dt = time.perf_counter() - t0
-        run = (run / len(xtr)).tolist()
+        run = (run / len(xtr)).tolist()   # averages over the epoch
         tr, va = evaluate(model, xtr, beta=args.beta), evaluate(model, xva, beta=args.beta)
         vals = run + [tr["total"], va["total"], va["bce"], va["kl"], va["mse_mean_z"]]
-        if not all(math.isfinite(v) for v in vals):
+        if not all(math.isfinite(v) for v in vals):   # stop if anything became NaN / infinite
             raise RuntimeError(f"non-finite loss at epoch {epoch}")
         # Early stopping on the validation objective (BCE + beta * KL), evaluated
         # with fixed sampling noise so epochs are comparable
@@ -237,25 +257,26 @@ def train(args):
                         "config": vars(args)}, out / "best.pt")
         history.append(row(epoch, run, tr, va, dt, is_best))
         kl_dims[epoch] = va["kl_per_dim"]
-        with open(out / "history.csv", "w", newline="") as f:
+        with open(out / "history.csv", "w", newline="") as f:   # rewrite the history every epoch
             w = csv.DictWriter(f, fieldnames=list(history[0].keys()))
             w.writeheader()
             w.writerows(history)
-        if epoch in SNAPSHOT_EPOCHS:
+        if epoch in SNAPSHOT_EPOCHS:   # at epochs 1, 2, 5, 10 ... save a picture of generated images
             snapshot(epoch)
         print(f"epoch {epoch:2d}: val total {va['total']:.2f} = BCE {va['bce']:.2f} + KL {va['kl']:.2f} | "
               f"mean-z BCE {va['bce_mean_z']:.2f} MSE {va['mse_mean_z']:.5f} | active dims {va['active_dims']} | "
               f"{dt:.2f}s{'  <- best' if is_best else ''}")
-        if args.patience is not None and since_best >= args.patience:
+        if args.patience is not None and since_best >= args.patience:   # 10 epochs without improvement -> stop
             stopped_early = True
             print(f"early stopping: no validation improvement for {args.patience} epochs")
             break
 
+    # reload the best checkpoint and save the outputs
     ck = torch.load(out / "best.pt", weights_only=False)
     model.load_state_dict(ck["model"])
-    snapshot(ck["epoch"], tag="best")
+    snapshot(ck["epoch"], tag="best")                    # generated images of the best model
     (out / "kl_per_dim.json").write_text(json.dumps({str(k): v for k, v in kl_dims.items()}))
-    b = min(history[1:], key=lambda h: h["val_total"])
+    b = min(history[1:], key=lambda h: h["val_total"])   # the best epoch's row
     summary = {
         "model": "ConvVAE", "latent_dim": args.latent, "parameters": n_params, "seed": args.seed,
         "batch_size": args.batch_size, "max_epochs": args.epochs, "patience": args.patience,
@@ -270,7 +291,7 @@ def train(args):
         "final_val_total": history[-1]["val_total"],
         "mean_epoch_time_s": round(sum(h["epoch_time_s"] for h in history[1:]) / (len(history) - 1), 3),
         "eval_noise_seed": EVAL_NOISE_SEED, "sample_seed": SAMPLE_SEED,
-        "split": split_facts, "test_set_used": False,
+        "split": split_facts, "test_set_used": False,   # written down: test set NOT used
         "environment": {"python": platform.python_version(), "torch": torch.__version__,
                         "cuda": torch.version.cuda, "cudnn": torch.backends.cudnn.version(),
                         "device": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu"},
@@ -289,6 +310,7 @@ def make_figures(out, history, beta=1.0):
     ep = [h["epoch"] for h in history[1:]]
     best = min(history[1:], key=lambda h: h["val_total"])["epoch"]
     tot = "BCE + KL" if beta == 1 else f"BCE + {beta:g} x KL"
+    # three curves: total, BCE, KL
     for key, label, fname in [("total", f"Total loss: {tot} (nats per image)", "loss_total.png"),
                               ("bce", "Reconstruction BCE, sampled z (nats per image)", "loss_bce.png"),
                               ("kl", "KL divergence (nats per image)", "loss_kl.png")]:
@@ -322,13 +344,13 @@ def make_figures(out, history, beta=1.0):
 def main():
     """Parse the command line and train one run (see the usage at the top of the file)."""
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--latent", type=int, default=16)
+    ap.add_argument("--latent", type=int, default=16)                       # size of z
     ap.add_argument("--epochs", type=int, default=80, help="maximum number of epochs")
-    ap.add_argument("--patience", type=int, default=10)
+    ap.add_argument("--patience", type=int, default=10)                     # early stopping patience
     ap.add_argument("--batch-size", type=int, default=128)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--beta", type=float, default=1.0, help="KL weight (1 = standard VAE)")
+    ap.add_argument("--beta", type=float, default=1.0, help="KL weight (1 = standard VAE)")   # 0.5 / 1 / 2 in the beta study
     ap.add_argument("--out", default=None, help="output folder (default Milestone2/results/vae_latent<L>_seed<S>_es<E>; "
                     "beta != 1: Milestone2/results/b2/vae_latent<L>_beta<B>_seed<S>_es<E>)")
     args = ap.parse_args()

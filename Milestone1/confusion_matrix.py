@@ -36,7 +36,7 @@ M2_DATA = M1.parent / "Milestone2" / "data"
 if not (p1.DATA_DIR / "FashionMNIST" / "raw").exists() and (M2_DATA / "FashionMNIST" / "raw").exists():
     p1.DATA_DIR = M2_DATA
 
-OUT = M1 / "results" / "confusion"
+OUT = M1 / "results" / "confusion"   # where the results of this script go
 CLASSES = ["T-shirt/top", "Trouser", "Pullover", "Dress", "Coat",
            "Sandal", "Shirt", "Sneaker", "Bag", "Ankle boot"]
 SEEDS = [42, 123, 2026]
@@ -48,12 +48,13 @@ LABEL = {"sgd": "SGD", "momentum": "Momentum", "nesterov": "Nesterov",
 
 def replay(opt_name, lr, seed, data, device):
     """Same steps as phase1.train_run (main study); returns history and the model."""
+    # same training loop as phase1.train_run
     cfg = dict(p1.DEFAULT)
     p1.set_determinism(seed)
     model = p1.AllConvNet(cfg["act"]).to(device)
-    model.load_state_dict(p1.initial_weights(seed, cfg["act"]))
+    model.load_state_dict(p1.initial_weights(seed, cfg["act"]))      # the SAME saved starting weights
     opt = p1.make_optimizer(opt_name, list(model.parameters()), lr, cfg)
-    order_gen = torch.Generator().manual_seed(seed)
+    order_gen = torch.Generator().manual_seed(seed)                  # the SAME batch order
     x, y = data["train"]
     xv, yv = data["val"]
     n, bs = len(x), cfg["batch_size"]
@@ -66,18 +67,19 @@ def replay(opt_name, lr, seed, data, device):
         for i in range(0, n, bs):
             idx = perm[i:i + bs]
             xb, yb = x[idx], y[idx]
-            out = model(xb)
-            loss = F.cross_entropy(out, yb)
-            opt.zero_grad()
-            loss.backward()
-            opt.step()
+            out = model(xb)                     # guess
+            loss = F.cross_entropy(out, yb)     # how wrong
+            opt.zero_grad()                     # clear
+            loss.backward()                     # gradients
+            opt.step()                          # update
             run_loss += loss.detach() * len(idx)
             run_correct += (out.argmax(1) == yb).sum()
         val_loss, val_acc = p1.evaluate(model, xv, yv)
+        # to compare with the recorded CSV
         hist.append(dict(epoch=epoch, train_loss=run_loss.item() / n,
                          train_acc=run_correct.item() / n,
                          val_loss=val_loss, val_acc=val_acc))
-    return hist, model
+    return hist, model   # the numbers of every epoch + the trained model
 
 
 @torch.no_grad()
@@ -89,18 +91,22 @@ def predict(model, x, bs=2000):
 
 def confusion(y_true, y_pred, k=10):
     """10 x 10 count matrix: entry [t, p] = images of true class t predicted as p."""
-    cm = np.zeros((k, k), dtype=np.int64)
+    cm = np.zeros((k, k), dtype=np.int64)    # start with a 10 x 10 table of zeros
+    # +1 at [true class, predicted class] for every image
     np.add.at(cm, (y_true, y_pred), 1)
     return cm                                   # rows = true class, columns = predicted class
 
 
 def metrics(cm):
     """Accuracy and per-class / macro precision, recall and F1 from a confusion matrix."""
-    tp = np.diag(cm).astype(float)
+    tp = np.diag(cm).astype(float)   # the diagonal = correct guesses of each class
+    # precision = correct / column total (predicted as that class)
     precision = np.divide(tp, cm.sum(0), out=np.zeros_like(tp), where=cm.sum(0) > 0)
+    # recall = correct / row total (really that class)
     recall = tp / cm.sum(1)
     f1 = np.divide(2 * precision * recall, precision + recall,
                    out=np.zeros_like(tp), where=(precision + recall) > 0)
+    # macro = average over the 10 classes
     return dict(accuracy=tp.sum() / cm.sum(), precision=precision, recall=recall, f1=f1,
                 macro_precision=precision.mean(), macro_recall=recall.mean(), macro_f1=f1.mean())
 
@@ -109,27 +115,29 @@ def main():
     """Replay the 18 runs, check them against the recorded results, then save all metrics."""
     OUT.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    data = p1.load_data(device)
-    y_test = data["test"][1].cpu().numpy()
-    best_lr = json.load(open(M1 / "artifacts" / "best_lr.json"))
+    data = p1.load_data(device)                          # same data and split as Milestone 1
+    y_test = data["test"][1].cpu().numpy()               # the true classes of the 10,000 test images
+    best_lr = json.load(open(M1 / "artifacts" / "best_lr.json"))   # the learning rates chosen in Study 1
+    # recorded results
     summary = {r["run"]: r for r in csv.DictReader(open(M1 / "results" / "main" / "summary.csv"))}
 
     runs, preds, all_ok = [], {}, True
-    for seed in SEEDS:
-        for opt_name in p1.OPTIMIZERS:
+    for seed in SEEDS:                                   # 3 seeds
+        for opt_name in p1.OPTIMIZERS:                   # x 6 optimizers = 18 runs
             lr = float(best_lr[opt_name])
             name = p1.run_name(opt_name, lr, p1.DEFAULT, seed)
-            rec_summary = summary[name]
-            recorded = list(csv.DictReader(open(M1 / "results" / "main" / f"{name}.csv")))
+            rec_summary = summary[name]                                                  # old summary row
+            recorded = list(csv.DictReader(open(M1 / "results" / "main" / f"{name}.csv")))   # old per-epoch numbers
             print(f"replaying {name} ...", flush=True)
-            hist, model = replay(opt_name, lr, seed, data, device)
+            hist, model = replay(opt_name, lr, seed, data, device)                       # retrain
 
+            # max difference vs the recorded history
             max_diff = max(abs(h[k] - float(r[k])) for h, r in zip(hist, recorded)
                            for k in ("train_loss", "train_acc", "val_loss", "val_acc"))
-            pred = predict(model, data["test"][0])
-            cm = confusion(y_test, pred)
+            pred = predict(model, data["test"][0])     # guesses on the test images
+            cm = confusion(y_test, pred)               # the confusion matrix
             m = metrics(cm)
-            test_diff = abs(m["accuracy"] - float(rec_summary["test_acc"]))
+            test_diff = abs(m["accuracy"] - float(rec_summary["test_acc"]))   # test accuracy must match too
             ok = len(hist) == len(recorded) and max_diff <= TOL and test_diff <= TOL
             all_ok &= ok
             print(f"  history max |diff| {max_diff:.2e} | test acc {m['accuracy']:.4f} "
@@ -158,7 +166,7 @@ def report(runs):
     import matplotlib.pyplot as plt
 
     opts = p1.OPTIMIZERS
-    by = {(r["optimizer"], r["seed"]): r for r in runs}
+    by = {(r["optimizer"], r["seed"]): r for r in runs}   # find a run by (optimizer, seed)
 
     # Table 1: overall metrics, mean +- std over 3 seeds (population std, as in the Milestone 1 report)
     rows = []
@@ -182,6 +190,7 @@ def report(runs):
                 vals = [np.mean([by[(o, s)][k][c] for s in SEEDS]) for k in ("precision", "recall", "f1")]
                 w.writerow([o, cname] + [f"{v:.4f}" for v in vals])
 
+    # The same tables as a Markdown file
     md = ["# Milestone 1 - test-set classification metrics (mean ± std over seeds 42/123/2026)", "",
           "| Optimizer | Accuracy | Macro precision | Macro recall | Macro F1 |", "|---|---|---|---|---|"]
     for r in rows:
@@ -196,8 +205,9 @@ def report(runs):
 
     def draw(ax, cm, title, normalise):
         """Draw one confusion matrix (counts, or rows divided by their total) with labels."""
+        # normalise=True: divide each row by its total -> the diagonal shows recall (0..1)
         m = cm / cm.sum(1, keepdims=True) if normalise else cm
-        ax.imshow(m, cmap="Blues", vmin=0, vmax=1 if normalise else None)
+        ax.imshow(m, cmap="Blues", vmin=0, vmax=1 if normalise else None)   # darker blue = bigger number
         thr = m.max() / 2
         for i in range(10):
             for j in range(10):
