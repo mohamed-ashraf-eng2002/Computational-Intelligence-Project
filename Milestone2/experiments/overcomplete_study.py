@@ -45,6 +45,7 @@ INDEX_FILE = R / "ae_latent16_seed42" / "reconstruction_indices.json"   # same 2
 
 
 def run_dir(L, seed):
+    """Result folder of the conv AE run with latent size L and a seed."""
     if L == 1024:
         return R / "overcomplete" / f"ae_latent1024_seed{seed}_es80"
     if L == 16 and seed == 42:
@@ -55,6 +56,7 @@ def run_dir(L, seed):
 
 
 def load(L, seed, device):
+    """Load an AE run at its best checkpoint, with its summary."""
     d = run_dir(L, seed)
     ck = torch.load(d / "best.pt", weights_only=False)
     m = ae.ConvAutoencoder(L).to(device)
@@ -65,6 +67,7 @@ def load(L, seed, device):
 
 @torch.no_grad()
 def metrics(model, x, bs=2000):
+    """Validation BCE per image, MSE and MAE per pixel, and the latent codes of all images."""
     bce = sse = sae = 0.0
     codes = []
     for i in range(0, len(x), bs):
@@ -89,10 +92,12 @@ def components_99(codes):
 
 
 def ms(v, d):
+    """Format values as 'mean ± sample std' over the seeds."""
     return f"{statistics.mean(v):.{d}f} ± {statistics.stdev(v):.{d}f}"
 
 
 def main():
+    """Undercomplete (L = 2, 16, 64) vs overcomplete (L = 1024) AE on validation data: table, noise test, figures."""
     device = get_device()
     if OUT.exists() and any(OUT.iterdir()):
         raise SystemExit(f"{OUT} already exists; refusing to overwrite")
@@ -156,6 +161,7 @@ def main():
     import matplotlib.pyplot as plt
 
     def bar(key, ylabel, path, ref=None):
+        """Bar chart of one metric per latent size (mean, std error bar, seeds as dots); optional reference line."""
         fig, ax = plt.subplots(figsize=(5.2, 3.2))
         for i, L in enumerate(DIMS):
             v = [x[key] for x in rows if x["latent_dim"] == L]

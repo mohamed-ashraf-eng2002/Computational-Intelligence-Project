@@ -15,6 +15,7 @@ M2 = Path(__file__).resolve().parents[1]
 REPO = M2.parent
 DIR = M2 / "manifests"
 # manifest file -> folder its paths are relative to
+# Each manifest and the folder its paths are relative to
 MANIFESTS = {
     "results_snapshot_1_2026-12-22T0010.sha256": M2 / "results",
     "results_snapshot_2_before_b1.sha256": M2 / "results",
@@ -28,6 +29,7 @@ MANIFESTS = {
 
 
 def sha256(p):
+    """SHA-256 hash of a file."""
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
@@ -53,7 +55,9 @@ def verify(name, base=None):
 
 
 def main():
+    """Verify every manifest, write checks_manifests.json and exit with an error code on any failure."""
     res, ok = [], True
+    # A manifest passes if none of its files is missing or has a different hash
     for name in MANIFESTS:
         try:
             n, missing, changed = verify(name)

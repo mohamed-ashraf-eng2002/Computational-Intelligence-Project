@@ -24,6 +24,7 @@ from common import REPO, check_split, get_device, load_data, set_determinism  # 
 
 
 def main():
+    """Run the baseline AE checks (data split, model, determinism, saved run) and write the JSON report."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="Milestone2/results/ae_latent16_seed42")
     args = ap.parse_args()
@@ -32,6 +33,7 @@ def main():
     results, ok = {}, True
 
     def record(name, passed, detail):
+        """Store one check result (pass/fail with a detail text) and print it."""
         nonlocal ok
         ok &= bool(passed)
         results[name] = {"pass": bool(passed), "detail": detail}
@@ -60,6 +62,7 @@ def main():
 
     # 4. determinism: two fresh runs, 50 steps each, same seed -> identical weights
     def short_run():
+        """Train a fresh seed-42 AE for 50 steps and return its weights and last loss (determinism test)."""
         set_determinism(42)
         mm = ConvAutoencoder(L).to(device)
         opt = torch.optim.Adam(mm.parameters(), lr=1e-3)

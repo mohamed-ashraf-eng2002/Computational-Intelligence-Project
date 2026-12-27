@@ -33,17 +33,20 @@ DIRS = {
 
 
 def main():
+    """Freeze the final configurations and checkpoints from validation results only (refuses to overwrite)."""
     OUT.mkdir(parents=True, exist_ok=True)
     rec_path = OUT / "selection_record.json"
     if rec_path.exists():
         sys.exit(f"{rec_path} already exists; the selection is frozen and will not be rewritten.")
 
+    # Read the validation results of the latent-size and KL-weight studies (no test data)
     lat = json.loads((R / "latent_study" / "three_seeds" / "latent_results_3seeds.json").read_text())
     beta = json.loads((R / "b2" / "beta_study" / "beta_results.json").read_text())
     v = lambda L, mod, key: [r[key] for r in lat["runs"] if r["latent_dim"] == L and r["model"] == mod]
     ms = lambda x, d: f"{st.mean(x):.{d}f} ± {st.stdev(x):.{d}f}"
     vae64_vs_16 = [b < a for a, b in zip(v(16, "VAE", "val_recon_bce"), v(64, "VAE", "val_recon_bce"))]
 
+    # The validation evidence that the choice is based on
     evidence = {
         "ae_latent_runs_val_recon_bce": {L: ms(v(L, "AE", "val_recon_bce"), 2) for L in (2, 16, 64)},
         "vae_latent_runs_val_recon_bce_mean_z": {L: ms(v(L, "VAE", "val_recon_bce"), 2) for L in (2, 16, 64)},
@@ -51,6 +54,7 @@ def main():
         "vae_active_dims_per_seed": {L: v(L, "VAE", "active_dims") for L in (2, 16, 64)},
         "vae64_better_than_vae16_recon_bce_per_seed": dict(zip(map(str, SEEDS), vae64_vs_16)),
     }
+    # The three frozen configurations and the reason for each one
     configs = {
         "ae16": {"role": "matched-comparison AE",
                  "model": "ConvAutoencoder (Conv 32/64 stride 2 -> Linear 3136->16; mirrored decoder, sigmoid)",
@@ -73,6 +77,7 @@ def main():
                            "matched latent-16 comparison."},
     }
     for key, cfg in configs.items():
+        # Record each seed's checkpoint with its SHA-256, so it cannot be swapped later
         cfg["checkpoints"] = {}
         for s in SEEDS:
             d = M2_DIR / DIRS[key][s]
@@ -84,6 +89,7 @@ def main():
                 "best_epoch": summ["best_epoch"], "epochs_run": summ["epochs_run"], "stopped_early": summ["stopped_early"],
                 "validation_at_best": summ.get("best_val") or {"val_bce": summ["best_val_bce"], "val_mse": summ["best_val_mse_per_pixel"]},
             }
+    # The selection record: written once, never rewritten
     record = {
         "date": datetime.date.today().isoformat(),
         "written_at": datetime.datetime.now().isoformat(timespec="seconds"),
@@ -103,6 +109,7 @@ def main():
                          "no training or change of selection afterwards.",
     }
     rec_path.write_text(json.dumps(record, indent=2))
+    # Readable Markdown copy of the record
     md = [f"# Final selection record ({record['date']})", "", f"Basis: {record['basis']}.", "",
           f"Split sha256: `{SPLIT_SHA256}`. Seeds: 42, 123, 2026. {record['training_settings']}.", ""]
     for key, cfg in configs.items():

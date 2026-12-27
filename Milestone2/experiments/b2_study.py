@@ -40,16 +40,19 @@ COL = {0.5: "#DD8452", 1.0: "#4C72B0", 2.0: "#55A868", "AE": "#4C72B0", "VAE": "
 
 
 def beta_label(b):
+    """Label used in tables and figures for a KL weight beta."""
     return "β = 1 (standard VAE)" if b == 1 else f"β = {b:g} (KL-weight experiment)"
 
 
 def vae_dir(L, seed, beta=1.0):
+    """Result folder of a VAE run (beta = 1 runs live in results/, the others in results/b2/)."""
     if beta == 1:
         return R / f"vae_latent{L}_seed{seed}_es80"
     return R / "b2" / f"vae_latent{L}_beta{beta:g}_seed{seed}_es80"
 
 
 def ae_dir(L, seed):
+    """Result folder of the matching conv AE run for latent size L and a seed."""
     if L == 16 and seed == 42:
         return R / "ae_latent16_seed42_es80"
     if L == 16:
@@ -58,22 +61,26 @@ def ae_dir(L, seed):
 
 
 def load_vae(d, L, device):
+    """Load a VAE run: model at its best checkpoint, checkpoint, summary and history rows."""
     ck = torch.load(d / "best.pt", weights_only=False)
     m = vaem.ConvVAE(L).to(device); m.load_state_dict(ck["model"]); m.eval()
     return m, ck, json.loads((d / "summary.json").read_text()), list(csv.DictReader(open(d / "history.csv")))
 
 
 def load_ae(d, L, device):
+    """Load an AE run: model at its best checkpoint, checkpoint and summary."""
     ck = torch.load(d / "best.pt", weights_only=False)
     m = ae.ConvAutoencoder(L).to(device); m.load_state_dict(ck["model"]); m.eval()
     return m, ck, json.loads((d / "summary.json").read_text())
 
 
 def fixed_draws(L):
+    """The same 64 prior draws z ~ N(0, I) (seed SAMPLE_SEED), so samples are comparable across runs."""
     return torch.randn(64, L, generator=torch.Generator().manual_seed(vaem.SAMPLE_SEED))
 
 
 def collapse_check(samples, real):
+    """Detect sample collapse: mean pairwise distance of samples / of real images, and near-duplicate pairs."""
     s = samples.flatten(1).cpu()
     ds = torch.cdist(s, s)[~torch.eye(64, dtype=torch.bool)]
     dr = torch.cdist(real, real)[~torch.eye(len(real), dtype=torch.bool)]
@@ -82,6 +89,7 @@ def collapse_check(samples, real):
 
 
 def ms(v, d):
+    """Format values as 'mean ± sample std' over the seeds."""
     return f"{st.mean(v):.{d}f} ± {st.stdev(v):.{d}f}"
 
 
@@ -92,11 +100,13 @@ def consistent(runs, key, a, b, field):
 
 
 def main():
+    """Part B.2: KL-weight study (beta = 0.5, 1, 2) and the three-seed AE vs VAE latent-size table."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
     def bar(path, groups, values, colors, ylabel, title):
+        """Bar chart of the seed mean with an error bar (std) and the individual seeds as dots."""
         fig, ax = plt.subplots(figsize=(6.5, 4.5))
         for i, (g, v) in enumerate(zip(groups, values)):
             ax.bar(i, st.mean(v), yerr=st.stdev(v), color=colors[i], alpha=0.85, capsize=6)

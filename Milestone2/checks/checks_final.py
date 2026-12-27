@@ -74,6 +74,7 @@ def manual_metrics(model, x, is_vae, bs=2000, noise_seed=1234):
 
 
 def main():
+    """Check the frozen selection and the one-time test evaluation, and that earlier results are unchanged."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--before", default=str(MANIFESTS / "results_snapshot_4_before_test.sha256"))
     args = ap.parse_args()
@@ -81,6 +82,7 @@ def main():
     res, ok = {}, True
 
     def record(name, passed, detail):
+        """Store one check result (pass/fail with a detail text) and print it."""
         nonlocal ok
         ok &= bool(passed)
         res[name] = {"pass": bool(passed), "detail": detail}

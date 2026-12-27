@@ -36,10 +36,12 @@ INDEX_FILE = R / "ae_latent16_seed42" / "reconstruction_indices.json"
 
 
 def run_dirs(L):
+    """Result folders of the seed-42 AE and VAE with latent size L."""
     return R / f"ae_latent{L}_seed42_es80", R / f"vae_latent{L}_seed42_es80"
 
 
 def load_models(L, device):
+    """Load the best checkpoints of the AE and VAE with latent size L (evaluation mode)."""
     ad, vd = run_dirs(L)
     ck_a = torch.load(ad / "best.pt", weights_only=False)
     ck_v = torch.load(vd / "best.pt", weights_only=False)
@@ -49,6 +51,7 @@ def load_models(L, device):
 
 
 def main():
+    """Latent-size study (L = 2, 16, 64, seed 42): validation table, reconstructions, prior samples and 2-D latent plots."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt

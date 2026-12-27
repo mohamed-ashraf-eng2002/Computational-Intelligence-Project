@@ -51,7 +51,9 @@ SAMPLE_SEED = 2026          # fixed prior draws for the sample grids
 
 
 class ConvVAE(nn.Module):
+    """Convolutional VAE: the encoder outputs a mean and a log-variance for each latent dimension."""
     def __init__(self, latent_dim=16):
+        """Build the shared conv features, the mu and log-variance heads and the decoder (same as the AE)."""
         super().__init__()
         self.latent_dim = latent_dim
         self.features = nn.Sequential(
@@ -70,18 +72,22 @@ class ConvVAE(nn.Module):
         )
 
     def encode(self, x):
+        """Image batch -> (mu, logvar) of the approximate posterior q(z|x)."""
         h = self.features(x)
         return self.fc_mu(h), self.fc_logvar(h)
 
     @staticmethod
     def reparameterize(mu, logvar, generator=None):
+        """Reparameterization trick: z = mu + sigma * eps with eps ~ N(0, I), so gradients reach mu and sigma."""
         eps = torch.randn(mu.shape, device=mu.device, generator=generator)
         return mu + torch.exp(0.5 * logvar) * eps
 
     def decode(self, z):
+        """Latent codes z -> images in [0, 1]."""
         return self.decoder(z)
 
     def forward(self, x, generator=None):
+        """Encode, sample z with the reparameterization trick, decode; returns (x_hat, mu, logvar)."""
         mu, logvar = self.encode(x)
         z = self.reparameterize(mu, logvar, generator)
         return self.decode(z), mu, logvar
@@ -129,11 +135,13 @@ def evaluate(model, x, bs=2000, beta=1.0):
 
 
 def sync(device):
+    """Wait for the GPU to finish, so the epoch times are correct."""
     if device.type == "cuda":
         torch.cuda.synchronize()
 
 
 def save_grid(images, path, title, nrow=8):
+    """Save a grid of images (nrow images per row) as a PNG with a title."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -151,6 +159,10 @@ def save_grid(images, path, title, nrow=8):
 
 
 def train(args):
+    """Train one VAE with Adam on BCE + beta * KL and early stopping on the validation objective.
+
+    Saves best.pt, history.csv, summary.json, fixed-z samples and figures.
+    """
     device = get_device()
     out = Path(args.out)
     out = out if out.is_absolute() else REPO / out
@@ -170,6 +182,7 @@ def train(args):
     n_params = sum(p.numel() for p in model.parameters())
 
     def row(epoch, run, tr, va, dt, is_best):
+        """One history.csv row: running and end-of-epoch train/validation terms for this epoch."""
         return dict(epoch=epoch,
                     train_total_running=round(run[0], 4) if run else "", train_bce_running=round(run[1], 4) if run else "",
                     train_kl_running=round(run[2], 4) if run else "",
@@ -181,6 +194,7 @@ def train(args):
                     is_best=int(is_best))
 
     def snapshot(epoch, tag=None):
+        """Decode the 64 fixed prior draws and save them (as .pt and .png)."""
         model.eval()
         imgs = model.sample(z_fixed)
         torch.save(imgs.cpu(), out / "samples" / f"{tag or f'epoch_{epoch:03d}'}.pt")
@@ -193,6 +207,7 @@ def train(args):
     snapshot(0)
     print(f"epoch  0: val total {va['total']:.2f} = BCE {va['bce']:.2f} + KL {va['kl']:.2f}")
     best, since_best, stopped_early = math.inf, 0, False
+    # One epoch = one pass over the 48,000 training images in a new random order (seeded)
     for epoch in range(1, args.epochs + 1):
         model.train()
         perm = torch.randperm(len(xtr), generator=order).to(device)
@@ -212,6 +227,8 @@ def train(args):
         vals = run + [tr["total"], va["total"], va["bce"], va["kl"], va["mse_mean_z"]]
         if not all(math.isfinite(v) for v in vals):
             raise RuntimeError(f"non-finite loss at epoch {epoch}")
+        # Early stopping on the validation objective (BCE + beta * KL), evaluated
+        # with fixed sampling noise so epochs are comparable
         is_best = va["total"] < best
         since_best = 0 if is_best else since_best + 1
         if is_best:
@@ -265,6 +282,7 @@ def train(args):
 
 
 def make_figures(out, history, beta=1.0):
+    """Save the training curves (objective, BCE, KL) and how the fixed-z samples change over the epochs."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -302,6 +320,7 @@ def make_figures(out, history, beta=1.0):
 
 
 def main():
+    """Parse the command line and train one run (see the usage at the top of the file)."""
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--latent", type=int, default=16)
     ap.add_argument("--epochs", type=int, default=80, help="maximum number of epochs")

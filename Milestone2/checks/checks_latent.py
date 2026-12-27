@@ -30,6 +30,7 @@ DIMS = (2, 16, 64)
 
 
 def main():
+    """Run the latent-size study checks (settings, reloads, table recomputation, earlier results unchanged)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--before", default=None)
     args = ap.parse_args()
@@ -37,6 +38,7 @@ def main():
     res, ok = {}, True
 
     def record(name, passed, detail):
+        """Store one check result (pass/fail with a detail text) and print it."""
         nonlocal ok
         ok &= bool(passed)
         res[name] = {"pass": bool(passed), "detail": detail}

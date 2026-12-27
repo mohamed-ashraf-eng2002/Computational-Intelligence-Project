@@ -43,6 +43,7 @@ JITTER_REL = 1e-6                       # used only if the Cholesky factorizatio
 
 
 def load_frozen(key):
+    """Load a frozen latent-16 checkpoint (seed 42) after checking its SHA-256."""
     c = json.loads(RECORD.read_text())["configurations"][key]["checkpoints"][str(SEED)]
     raw = (M2_DIR / c["checkpoint"]).read_bytes()
     if hashlib.sha256(raw).hexdigest() != c["best_pt_sha256"]:
@@ -64,6 +65,7 @@ def training_images():
 
 @torch.no_grad()
 def generate(out):
+    """Fit a Gaussian to the AE's training codes, then decode the same 64 draws with the AE and the VAE."""
     torch.use_deterministic_algorithms(True)
     torch.set_num_threads(1)
     out.mkdir(parents=True, exist_ok=True)
@@ -115,6 +117,7 @@ def generate(out):
 
 
 def main():
+    """Generate the AE and VAE samples once and record the hash of every output file."""
     if (OUT / "sampling_record.json").exists():
         sys.exit(f"{OUT} already exists; refusing to overwrite (run checks_sampling.py to regenerate and compare).")
     rec = generate(OUT)

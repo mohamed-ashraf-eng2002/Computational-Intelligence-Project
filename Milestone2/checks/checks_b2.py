@@ -36,6 +36,7 @@ R = M2_DIR / "results"
 
 
 def main():
+    """Run the Part B.2 checks (KL-weight runs, three-seed table, earlier results unchanged)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--before", default=None)
     args = ap.parse_args()
@@ -43,6 +44,7 @@ def main():
     res, ok = {}, True
 
     def record(name, passed, detail):
+        """Store one check result (pass/fail with a detail text) and print it."""
         nonlocal ok
         ok &= bool(passed)
         res[name] = {"pass": bool(passed), "detail": detail}

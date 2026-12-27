@@ -40,6 +40,7 @@ res, ok = [], True
 
 
 def check(name, passed, detail):
+    """Store one check result (pass/fail with a detail text) and print it."""
     global ok
     ok &= bool(passed)
     res.append({"check": name, "passed": bool(passed), "detail": detail})
@@ -47,10 +48,12 @@ def check(name, passed, detail):
 
 
 def sha(p):
+    """SHA-256 hash of a file."""
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
 def main():
+    """Check the overcomplete study: earlier results unchanged, runs valid, numbers recomputed, test set unused."""
     # 1 earlier results unchanged, additions only under overcomplete/
     if not SNAP.exists():
         check("results before the study unchanged", False, f"required manifest missing: {SNAP.relative_to(M2_DIR.parent)}")

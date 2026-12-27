@@ -30,16 +30,19 @@ KL_FLAG_NATS, ACTIVE_FLAG, DIVERSITY_FLAG = 1.0, 4, 0.5
 
 
 def main():
+    """Run the Stage 2 checks of the extended AE and the VAE and write the JSON report."""
     device = get_device()
     res, ok, flags = {}, True, []
 
     def record(name, passed, detail):
+        """Store one check result (pass/fail with a detail text) and print it."""
         nonlocal ok
         ok &= bool(passed)
         res[name] = {"pass": bool(passed), "detail": detail}
         print(f"[{'PASS' if passed else 'FAIL'}] {name}: {detail}")
 
     def flag(name, raised, detail):
+        """Store a warning for review (not a failure), e.g. near-zero KL or repetitive samples."""
         res[name] = {"flag_for_review": bool(raised), "detail": detail}
         if raised:
             flags.append(name)
@@ -99,6 +102,7 @@ def main():
 
     # determinism
     def short_vae():
+        """Train a fresh seed-42 VAE for 30 steps and return its weights (determinism test)."""
         set_determinism(42)
         mm = vaem.ConvVAE(16).to(device)
         opt = torch.optim.Adam(mm.parameters(), lr=1e-3)
@@ -114,6 +118,7 @@ def main():
 
     # histories
     def num(h, keys):
+        """All non-empty values of the given columns of a history, as floats."""
         return [float(r[k]) for r in h for k in keys if r[k] != ""]
     h_ae = list(csv.DictReader(open(AE_RUN / "history.csv")))
     h_v = list(csv.DictReader(open(VAE_RUN / "history.csv")))
@@ -158,6 +163,7 @@ def main():
     samples = torch.load(VAE_RUN / "samples" / "best.pt").flatten(1)
     real = xva[torch.randperm(len(xva), generator=torch.Generator().manual_seed(0))[:64]].cpu().flatten(1)
     def pairwise(xx):
+        """All pairwise L2 distances between the rows of xx (without the zero diagonal)."""
         dd = torch.cdist(xx, xx)
         return dd[~torch.eye(len(xx), dtype=torch.bool)]
     ds, dr = pairwise(samples), pairwise(real)

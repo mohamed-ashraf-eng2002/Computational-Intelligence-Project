@@ -39,12 +39,14 @@ LABEL = {("conv", "bce"): "conv (BCE)", ("mlp", "bce"): "fully connected (BCE)",
 
 
 def directory(arch, loss, seed):
+    """Result folder of one B.1 run (the conv/BCE seed-42 run is the reused baseline run)."""
     if (arch, loss, seed) == ("conv", "bce", 42):
         return R / "ae_latent16_seed42_es80"            # reused, verified identical
     return run_dir(arch, loss, seed)
 
 
 def load_run(arch, loss, seed, device):
+    """Load one B.1 run: its model at the best checkpoint, summary and history."""
     d = directory(arch, loss, seed)
     s = json.loads((d / "summary.json").read_text())
     ck = torch.load(d / "best.pt", weights_only=False)
@@ -56,16 +58,19 @@ def load_run(arch, loss, seed, device):
 
 @torch.no_grad()
 def per_class_mse(model, x, y):
+    """Mean squared error per pixel for each of the 10 classes."""
     out = torch.cat([model(x[i:i + 2000]) for i in range(0, len(x), 2000)])
     err = (out - x).pow(2).flatten(1).mean(1)
     return [float(err[y == c].mean()) for c in range(10)]
 
 
 def ms(vals, d):
+    """Format values as 'mean ± sample std' over the seeds."""
     return f"{st.mean(vals):.{d}f} ± {st.stdev(vals):.{d}f}"
 
 
 def main():
+    """Part B.1: compare architectures (conv / MLP / deeper conv) and losses (BCE / MSE / L1) on common validation metrics."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -98,6 +103,7 @@ def main():
         w.writerows([{k: r[k] for k in cols} for r in runs])
 
     def group(arch, loss):
+        """The 3 seed runs of one (architecture, loss) pair."""
         return [r for r in runs if r["arch"] == arch and r["loss"] == loss]
 
     summary, md = [], []

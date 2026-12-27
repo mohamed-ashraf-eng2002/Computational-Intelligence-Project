@@ -30,15 +30,18 @@ res = []
 
 
 def check(name, ok, detail=""):
+    """Store one check result (pass/fail with a detail text) and print it."""
     res.append({"check": name, "passed": bool(ok), "detail": detail})
     print(("PASS " if ok else "FAIL ") + name + (f"  [{detail}]" if detail else ""))
 
 
 def h(p):
+    """SHA-256 hash of a file."""
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
 def main():
+    """Check the AE/VAE sampling stage: training-only fit, independent re-fit, regeneration, earlier results."""
     rec = json.loads((OUT / "sampling_record.json").read_text())
     fit, codes, smp = (torch.load(OUT / f, weights_only=False) for f in ("fit.pt", "codes.pt", "samples.pt"))
 
@@ -112,6 +115,7 @@ def main():
 
 
 def finish():
+    """Write checks_sampling.json and exit with an error code if any check failed."""
     ok = all(r["passed"] for r in res)
     (OUT / "checks_sampling.json").write_text(json.dumps({"all_passed": ok, "checks": res}, indent=2))
     print("ALL PASSED" if ok else "SOME CHECKS FAILED")

@@ -36,6 +36,7 @@ RECORD_SHA256 = "bd9e62b71693e8ca8764d13b5e4d1e5282c40058c0d0d772eaff758c79ff196
 
 
 def load_frozen(cfg_key, cfg, seed, device):
+    """Load one frozen checkpoint after checking its SHA-256 against the selection record."""
     c = cfg["checkpoints"][str(seed)]
     raw = (M2_DIR / c["checkpoint"]).read_bytes()
     h = hashlib.sha256(raw).hexdigest()
@@ -68,6 +69,7 @@ def evaluate_frozen(model, x, is_vae, bs=2000):
 
 
 def main():
+    """Evaluate every frozen checkpoint once on the 10,000 test images and save the results (refuses to run twice)."""
     if (OUT / "test_results.json").exists():
         sys.exit("test results already exist; the frozen checkpoints are evaluated only once.")
     if sha256(RECORD) != RECORD_SHA256:
@@ -77,9 +79,11 @@ def main():
     data = load_data(device)
     facts = check_split(data)
     assert facts["split_sha256"] == SPLIT_SHA256 == rec["split_sha256"]
+    # The test images are used here for the first and only time
     xte = data["test"][0]
     assert len(xte) == 10000
 
+    # Evaluate the 3 configurations x 3 seeds, each checkpoint once
     rows = []
     for key, cfg in rec["configurations"].items():
         for seed in rec["seeds"]:
@@ -95,6 +99,7 @@ def main():
     with open(OUT / "test_results_per_seed.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, restval=""); w.writeheader(); w.writerows(rows)
 
+    # Mean ± sample std over the 3 seeds for each configuration
     ms = lambda v, d: f"{st.mean(v):.{d}f} ± {st.stdev(v):.{d}f}"
     summary = {}
     for key, cfg in rec["configurations"].items():
@@ -105,6 +110,7 @@ def main():
             s.update(sampled_bce=ms([r["sampled_bce"] for r in g], 2), kl=ms([r["kl"] for r in g], 2),
                      bce_plus_kl=ms([r["bce_plus_kl"] for r in g], 2), active_dims=[r["active_dims"] for r in g])
         summary[key] = s
+    # Markdown summary of the results
     md = [f"# Test-set results of the frozen checkpoints ({datetime.date.today().isoformat()})", "",
           "10,000 test images; each frozen checkpoint evaluated once; mean ± sample std over seeds 42, 123, 2026. "
           "Results apply to these settings and the 80-epoch maximum; no model is claimed to have converged.", "",

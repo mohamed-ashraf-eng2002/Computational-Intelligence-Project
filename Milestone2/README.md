@@ -426,7 +426,7 @@ the test results were not used to change any selection.
   regeneration, VAE samples equal the stored seed-42 VAE samples up to GPU float noise, earlier/test results unchanged.
 - The test set is not used.
 
-Report: `report/CSE473_Milestone2_Report_v4.pdf` (editable `.docx` alongside).
+Report: `report/CSE473_Milestone2_Report_v5.pdf` (editable `.docx` alongside).
 
 ## Stage 8: undercomplete versus overcomplete AE (validation only; added after the test evaluation)
 

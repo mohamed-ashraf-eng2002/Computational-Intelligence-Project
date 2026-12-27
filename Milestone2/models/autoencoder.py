@@ -39,7 +39,9 @@ from common import CLASSES, M2_DIR, REPO, check_split, get_device, load_data, se
 
 
 class ConvAutoencoder(nn.Module):
+    """Convolutional autoencoder: two stride-2 convolutions -> latent code of size L -> mirrored decoder."""
     def __init__(self, latent_dim=16):
+        """Build the encoder (conv 32, conv 64, linear 3136 -> L) and the mirrored decoder (ending in sigmoid)."""
         super().__init__()
         self.latent_dim = latent_dim
         self.encoder = nn.Sequential(
@@ -57,12 +59,15 @@ class ConvAutoencoder(nn.Module):
         )
 
     def encode(self, x):
+        """Image batch (N, 1, 28, 28) -> latent codes (N, L)."""
         return self.encoder(x)
 
     def decode(self, z):
+        """Latent codes (N, L) -> reconstructed images in [0, 1]."""
         return self.decoder(z)
 
     def forward(self, x):
+        """Encode, then decode: returns the reconstruction of x."""
         return self.decode(self.encode(x))
 
 
@@ -73,6 +78,7 @@ def recon_loss(x_hat, x):
 
 @torch.no_grad()
 def evaluate(model, x, bs=2000):
+    """Mean BCE per image (summed over 784 pixels) and MSE per pixel on x, in batches, without gradients."""
     model.eval()
     bce = mse = 0.0
     for i in range(0, len(x), bs):
@@ -84,11 +90,13 @@ def evaluate(model, x, bs=2000):
 
 
 def sync(device):
+    """Wait for the GPU to finish, so the epoch times are correct."""
     if device.type == "cuda":
         torch.cuda.synchronize()
 
 
 def train(args):
+    """Train one AE with Adam and early stopping on validation BCE; save best.pt, history.csv, summary.json, figures."""
     device = get_device()
     out = Path(args.out)
     out = out if out.is_absolute() else REPO / out
@@ -104,6 +112,7 @@ def train(args):
     order = torch.Generator().manual_seed(args.seed)                 # same batch order for every run with this seed
     n_params = sum(p.numel() for p in model.parameters())
 
+    # Epoch 0: evaluate the untrained model as a reference point
     history = []
     tr_bce, tr_mse = evaluate(model, xtr)
     va_bce, va_mse = evaluate(model, xva)
@@ -111,6 +120,7 @@ def train(args):
                         val_bce=round(va_bce, 4), val_mse=round(va_mse, 6), epoch_time_s="", is_best=0))
     print(f"epoch  0 (before training): train BCE {tr_bce:.2f} | val BCE {va_bce:.2f} | val MSE {va_mse:.5f}")
     best, since_best, stopped_early = math.inf, 0, False
+    # One epoch = one pass over the 48,000 training images in a new random order (seeded)
     for epoch in range(1, args.epochs + 1):
         model.train()
         perm = torch.randperm(len(xtr), generator=order).to(device)
@@ -129,6 +139,8 @@ def train(args):
         va_bce, va_mse = evaluate(model, xva)
         if not all(math.isfinite(v) for v in (run_bce, tr_bce, va_bce, va_mse)):
             raise RuntimeError(f"non-finite loss at epoch {epoch}")
+        # Early stopping: keep the checkpoint with the lowest validation BCE and
+        # stop after `patience` epochs without improvement
         is_best = va_bce < best
         since_best = 0 if is_best else since_best + 1
         if is_best:
@@ -169,6 +181,7 @@ def train(args):
 
 
 def make_figures(out, history, data, args, device):
+    """Save the loss curves and the validation images with their reconstructions by the best checkpoint."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -223,6 +236,7 @@ def make_figures(out, history, data, args, device):
 
 
 def main():
+    """Parse the command line and train one run (see the usage at the top of the file)."""
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--latent", type=int, default=16)
     ap.add_argument("--epochs", type=int, default=30)

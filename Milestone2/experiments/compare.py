@@ -29,6 +29,7 @@ INDEX_FILE = M2_DIR / "results" / "ae_latent16_seed42" / "reconstruction_indices
 
 
 def main():
+    """Load the latent-16 AE and VAE (seed 42), compare their validation reconstructions and save the table and figure."""
     device = get_device()
     OUT.mkdir(parents=True, exist_ok=True)
     data = load_data(device)

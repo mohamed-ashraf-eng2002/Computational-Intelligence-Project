@@ -17,7 +17,7 @@ last two were written here directly for the later overcomplete study (2026-12-25
 | `overcomplete_study.sha256` | 12-25 | 26 | `Milestone2/results/` | every file of `results/overcomplete/` (3 runs, study tables and figures, its check report) |
 
 `final_results_before_report_v2.sha256` keeps its original name; report v2 was a draft that has since been replaced
-by the final report v4.
+by the final report v5.
 
 The time is the file modification time of each copy (preserved with `cp -p`). A manifest only proves that the listed
 files are unchanged since it was written; files created later are not covered by it.

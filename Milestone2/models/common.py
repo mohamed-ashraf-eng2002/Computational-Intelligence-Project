@@ -30,6 +30,7 @@ def set_determinism(seed):
 
 
 def get_device():
+    """Return the GPU if available, otherwise the CPU (with a warning)."""
     if torch.cuda.is_available():
         return torch.device("cuda")
     print("WARNING: CUDA not available, running on CPU (slow)")
@@ -37,6 +38,7 @@ def get_device():
 
 
 def sha256(path):
+    """SHA-256 hash of a file, used to prove that files are unchanged."""
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
